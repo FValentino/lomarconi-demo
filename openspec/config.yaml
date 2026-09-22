@@ -1,0 +1,57 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Next.js 16.3.5 (App Router), React 19.2.8, TypeScript 5 (strict), Tailwind CSS v4
+  Architecture: App Router under src/app; feature-based frontend (src/features, src/shared)
+  Testing: No test runner configured — strict_tdd disabled until a runner is added
+  Quality: ESLint 9 (eslint-config-next core-web-vitals + typescript); type-check via tsc strict; no formatter
+  Conventions: Next.js 16 has breaking changes — read node_modules/next/dist/docs/ before coding
+  Branch: develop (working), main (releases); no CI yet
+  Alias: @/* -> ./src/*
+
+testing:
+  strict_tdd: false
+  runner: none
+  runner_command: ""
+  unit: false
+  integration: false
+  e2e: false
+  coverage: false
+  coverage_command: ""
+  linter: eslint
+  linter_command: "npm run lint"
+  type_checker: typescript
+  type_checker_command: "npx tsc --noEmit"
+  formatter: none
+  formatter_command: ""
+  note: >
+    No test runner or test framework found in package.json at init (2026-09-19).
+    Strict TDD is disabled (decision gate: no runner -> strict_tdd false).
+    To enable: add Vitest (or Jest) + React Testing Library, add test scripts,
+    then flip testing.strict_tdd and apply.tdd to true.
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+    - Respect the 400-line review budget; flag chained PRs when at risk
+  apply:
+    - Follow existing code patterns
+    - Keep files within 200-300 lines; extract hooks/utils when over 300
+    - Complex modules get a companion .md in their folder
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "npm run build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

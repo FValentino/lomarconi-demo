@@ -15,7 +15,6 @@ export const hero = {
   subcopy:
     "Creaciones únicas realizadas con dedicación, paciencia y amor para acompañar momentos especiales.",
   ctas: [
-    // /catalogo arrives with Slice C (PR 3) — intentionally not wired yet, not a bug mid-chain
     { label: "Ver catálogo", href: "/catalogo", variant: "primary" },
     { label: "Consultar por WhatsApp", href: heroWhatsappLink, variant: "secondary" },
   ],

@@ -31,7 +31,7 @@ export function SectionHeading({
         {title}
       </h2>
       {lead ? (
-        <p className={`${centered ? "mx-auto " : ""}mt-3 max-w-2xl text-ink/70`}>
+        <p className={`${centered ? "mx-auto " : ""}mt-3 max-w-2xl text-ink/80`}>
           {lead}
         </p>
       ) : null}

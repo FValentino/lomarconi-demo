@@ -4,7 +4,7 @@ export function CatalogHero() {
   return (
     <section aria-labelledby="catalogo-heading" className="texture-linen">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-24">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-ink/60">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-ink/80">
           Nuestros tejidos
         </p>
         <h1

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CatalogHero } from "@/features/catalogo/CatalogHero";
+import { CustomOrderCta } from "@/features/catalogo/CustomOrderCta";
 import { ProductGrid } from "@/features/catalogo/ProductGrid";
 
 // lang="es" is inherited from the root layout; the title template appends
@@ -15,6 +16,7 @@ export default function CatalogoPage() {
     <main>
       <CatalogHero />
       <ProductGrid />
+      <CustomOrderCta />
     </main>
   );
 }

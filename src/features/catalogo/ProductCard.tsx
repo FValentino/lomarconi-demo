@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p id={`${product.id}-description`} className="mt-2 text-sm leading-relaxed text-ink/80">
           {product.description}
         </p>
-        <p id={`${product.id}-price`} className="mt-4 text-sm font-medium text-ink/70">
+        <p id={`${product.id}-price`} className="mt-4 text-sm font-medium text-ink/80">
           {formatPriceFrom(product.priceFrom)}
         </p>
       </div>

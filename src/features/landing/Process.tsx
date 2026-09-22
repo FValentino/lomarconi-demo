@@ -74,7 +74,7 @@ export function Process() {
               <div className="flex size-12 items-center justify-center rounded-2xl bg-accent/15 text-ink">
                 {STEP_ICONS[step.id]}
               </div>
-              <p className="mt-5 text-sm font-medium uppercase tracking-[0.2em] text-ink/50">
+              <p className="mt-5 text-sm font-medium uppercase tracking-[0.2em] text-ink/80">
                 {step.step}
               </p>
               <h3 className="mt-2 font-display text-xl font-semibold text-ink">

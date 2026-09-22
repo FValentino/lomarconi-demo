@@ -49,7 +49,9 @@
 }
 
 /* reveal states are toggled by the use-reveal island (Slice B); reduced motion forces visible */
-.reveal {
+/* Hidden state is gated behind .js on <html> (added pre-paint by the root layout script):
+   no-JS renders fully visible — content can never stay permanently hidden. */
+.js .reveal {
   opacity: 0;
   transform: translateY(1.5rem);
   transition:
@@ -58,13 +60,13 @@
   will-change: opacity, transform;
 }
 
-.reveal.reveal-visible {
+.js .reveal.reveal-visible {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;

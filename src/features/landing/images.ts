@@ -18,12 +18,17 @@ export interface LandingImage {
 }
 
 // Photo swap = edit one entry here; no component changes (brand-foundation "Image Registry")
+// Keys are a closed union of product ids so a mistyped id (copy.ts, components)
+// is a compile error instead of a runtime undefined.
 export const productImages = {
   amigurumis: { src: productAmigurumis, alt: "Oso amigurumi tejido a mano en tonos crema", aspect: "4/5" },
   sonajeros: { src: productSonajeros, alt: "Sonajero tejido a mano para bebés", aspect: "4/5" },
   regalos: { src: productRegalos, alt: "Regalo personalizado tejido a mano", aspect: "4/5" },
   bebes: { src: productBebes, alt: "Productos tejidos a mano para bebés", aspect: "4/5" },
-} satisfies Record<string, LandingImage>;
+} satisfies Record<"amigurumis" | "sonajeros" | "regalos" | "bebes", LandingImage>;
+
+/** closed union of product ids — shared by copy.ts and components that index the registry */
+export type ProductImageKey = keyof typeof productImages;
 
 // Varied aspects feed the CSS-columns masonry (gallery section, Slice 2b)
 // Swap a photo = edit one entry here; no component or data changes.

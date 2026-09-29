@@ -29,6 +29,11 @@
 }
 
 @layer base {
+  html {
+    /* hash targets stay clear of the sticky navbar (~68px bar) */
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-background font-sans text-ink;
   }
@@ -70,5 +75,42 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* — navbar: mobile menu gated behind .js exactly like .reveal —
+   No-JS: toggle hidden, panel always rendered (full link list reachable).
+   JS: toggle appears, panel collapses until opened (is-open class toggled by
+   MobileMenu). Desktop never shows either — inline links take over. */
+.nav-toggle {
+  display: none;
+}
+
+.js .nav-toggle {
+  display: inline-flex;
+}
+
+.js .nav-panel {
+  display: none;
+}
+
+.js .nav-panel.is-open {
+  display: block;
+}
+
+@media (min-width: 48rem) {
+  .nav-toggle,
+  .js .nav-toggle {
+    display: none;
+  }
+
+  /* desktop: hide the panel even without JS — the .js rules above only match once JS is on */
+  .nav-panel {
+    display: none;
+  }
+
+  .js .nav-panel,
+  .js .nav-panel.is-open {
+    display: none;
   }
 }

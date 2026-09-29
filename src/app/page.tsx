@@ -9,7 +9,7 @@ import { FinalCta } from "@/features/landing/FinalCta";
 // Section order fixed by the landing-page spec (hero → ... → CTA final); Hero owns the only h1
 export default function Home() {
   return (
-    <main>
+    <main id="contenido" tabIndex={-1}>
       <Hero />
       <BrandStory />
       <FeaturedProducts />

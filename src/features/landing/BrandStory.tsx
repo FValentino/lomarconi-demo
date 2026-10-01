@@ -26,7 +26,7 @@ export function BrandStory() {
         <Image
           src={creatorPhoto.src}
           alt={creatorPhoto.alt}
-          className="w-full rounded-radius-card shadow-soft"
+          className="w-[80%] mx-auto rounded-radius-card shadow-soft"
         />
       </Reveal>
     </Section>

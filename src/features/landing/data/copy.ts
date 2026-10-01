@@ -62,10 +62,11 @@ export interface SectionCopyData {
 export const brandStory: SectionCopyData & { body: string[] } = {
   eyebrow: "Sobre la marca",
   title: "Nuestra historia",
-  lead: "Abrazo de Oso nació con una aguja, un ovillo y ganas de regalar calidez: cada amigurumi se teje a mano, uno por uno.",
+  lead: "Abrazo de Oso nace con la idea de acompañar a las infancias con muñecos de apego, hechos a mano y con mucho amor.",
   body: [
-    "Cada pieza arranca con la elección de la lana y termina con un abrazo. Entre esos dos momentos hay horas de tejido, atención al detalle y mucho cariño.",
-    "No hay producción en serie: cada amigurumi es único, con sus propios colores, sus propios detalles y una historia pensada para quien lo recibe.",
+    "Creamos muñecos personalizados, porque creemos en el valor de tener algo único, hecho especialmente para cada persona. Cada muñeco lleva su tiempo, dedicación y muchas puntadas, porque cada detalle importa.",
+    "Nos gusta crear piezas fuera de serie, que con el tiempo, pueden convertirse en un recuerdo especial de la infancia.",
+    "Tejidos a mano, punto por punto y con mucho amor.",
   ],
 };
 

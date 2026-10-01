@@ -6,8 +6,8 @@ import { productImages } from "@/features/landing/images";
 // First section of the page — carries the document's only h1 (landing-page spec)
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="texture-linen">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:flex-row lg:items-center lg:gap-16 lg:py-28">
+    <section aria-labelledby="hero-heading" className="texture-linen hero-cream">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4  sm:px-6 py-8 lg:flex-row lg:items-center lg:gap-16 ">
         <div className="max-w-2xl">
           <h1
             id="hero-heading"

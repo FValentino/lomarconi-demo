@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import productAmigurumis from "./assets/product-amigurumis.webp";
+import productAmigurumis from "./assets/three-bunnies.jpeg";
 import productBebes from "./assets/product-bebes.webp";
 import productRegalos from "./assets/product-regalos.webp";
 import productSonajeros from "./assets/product-sonajeros.webp";
@@ -21,7 +21,7 @@ export interface LandingImage {
 // Keys are a closed union of product ids so a mistyped id (copy.ts, components)
 // is a compile error instead of a runtime undefined.
 export const productImages = {
-  amigurumis: { src: productAmigurumis, alt: "Oso amigurumi tejido a mano en tonos crema", aspect: "4/5" },
+  amigurumis: { src: productAmigurumis, alt: "conejos de distintos colores tejidos", aspect: "4/5" },
   sonajeros: { src: productSonajeros, alt: "Sonajero tejido a mano para bebés", aspect: "4/5" },
   regalos: { src: productRegalos, alt: "Regalo personalizado tejido a mano", aspect: "4/5" },
   bebes: { src: productBebes, alt: "Productos tejidos a mano para bebés", aspect: "4/5" },

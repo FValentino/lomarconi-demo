@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buildWaLink } from "@/shared/whatsapp";
-import type { Product } from "@/features/catalogo/products";
+import { getProductAvailabilityText, type Product } from "@/features/catalogo/products";
 import { formatPriceFrom } from "@/features/catalogo/format";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
 
@@ -28,6 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p id={`${product.id}-price`} className="mt-4 text-sm font-medium text-ink/80">
           {formatPriceFrom(product.priceFrom)}
         </p>
+        <p className="mt-2 text-sm text-ink/70">{getProductAvailabilityText(product)}</p>
         <div className="mt-auto flex flex-col gap-2 pt-5">
           <Link
             href={`/catalogo/${product.id}`}

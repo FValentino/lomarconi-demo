@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildWaLink } from "@/shared/whatsapp";
 import { formatPrice, formatPriceFrom } from "@/features/catalogo/format";
+import { getProductAvailabilityText } from "@/features/catalogo/products";
 import { useCart } from "@/features/catalogo/CartProvider";
 
 const CART_MESSAGE_PREFIX = "hola vengo desde la web y quiero consultar por estos productos: ";
@@ -23,7 +24,7 @@ export function CartPage() {
   const orderMessage = `${CART_MESSAGE_PREFIX}\n${items
     .map(({ product, quantity }) => {
       const unitPrice = product.priceFrom && product.priceFrom > 0 ? ` - desde ${formatPrice(product.priceFrom)} c/u` : " - Precio a consultar";
-      return `- ${product.name} x ${quantity}${unitPrice}`;
+      return `- ${product.name} x ${quantity}${unitPrice}\n  ${getProductAvailabilityText(product)}`;
     })
     .join("\n")}\n\nSubtotal estimado desde: ${
       estimatedSubtotal > 0 ? formatPrice(estimatedSubtotal) : "consultar con el negocio"
@@ -67,6 +68,7 @@ export function CartPage() {
                           ? `desde ${formatPrice(product.priceFrom * quantity)}`
                           : "a consultar"}
                       </p>
+                      <p className="mt-1 text-sm text-ink/70">{getProductAvailabilityText(product)}</p>
                     </div>
                     <div className="flex items-center gap-2" aria-label={`Cantidad de ${product.name}`}>
                       <button

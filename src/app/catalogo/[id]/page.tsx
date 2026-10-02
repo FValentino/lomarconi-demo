@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products } from "@/features/catalogo/products";
+import { getProductAvailabilityText, products } from "@/features/catalogo/products";
 import { formatPriceFrom } from "@/features/catalogo/format";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
 import { buildWaLink } from "@/shared/whatsapp";
@@ -42,6 +42,7 @@ export default async function ProductPage({ params }: PageProps<"/catalogo/[id]"
             </h1>
             <p className="mt-5 leading-relaxed text-ink/80">{product.description}</p>
             <p className="mt-6 text-lg font-medium text-ink">{formatPriceFrom(product.priceFrom)}</p>
+            <p className="mt-3 text-sm font-medium text-ink/80">{getProductAvailabilityText(product)}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={buildWaLink(product.whatsappMessage)}

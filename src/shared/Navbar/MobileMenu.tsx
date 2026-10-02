@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NavLinks } from "./NavLinks";
-import { WaCtaLink } from "./wa-cta";
 
 const PANEL_ID = "nav-menu-panel";
 
@@ -74,7 +73,6 @@ export function MobileMenu() {
         }`}
       >
         <NavLinks layout="panel" onNavigate={() => setOpen(false)} />
-        <WaCtaLink label="short" className="mt-3 w-full" />
       </div>
     </>
   );

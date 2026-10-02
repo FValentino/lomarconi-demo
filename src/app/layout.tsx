@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Navbar } from "@/shared/Navbar";
+import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
+import { CartProvider } from "@/features/catalogo/CartProvider";
+import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,17 +35,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Navbar />
-        {children}
-        {/* confirms JS pre-paint so .js .reveal can gate the hidden state (no-JS stays visible) */}
-        <Script
-          id="confirm-js"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add("js")`,
-          }}
-        />
+      <body suppressHydrationWarning className="min-h-full flex flex-col">
+        <CartProvider>
+          <Navbar />
+          {children}
+          <CartDrawerController />
+          <FloatingWhatsApp />
+          {/* confirms JS pre-paint so .js .reveal can gate the hidden state (no-JS stays visible) */}
+          <Script
+            id="confirm-js"
+            strategy="beforeInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `document.documentElement.classList.add("js")`,
+            }}
+          />
+        </CartProvider>
       </body>
     </html>
   );

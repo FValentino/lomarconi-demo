@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
-import { WaCtaLink } from "./wa-cta";
 
 // Static shell stays on the server (zero hydration risk); only NavLinks
 // (pathname) and MobileMenu (toggle) run as client islands.
@@ -25,7 +24,6 @@ export function Navbar() {
           Abrazo de Oso
         </Link>
         <NavLinks layout="bar" />
-        <WaCtaLink className="hidden md:inline-flex" />
         <MobileMenu />
       </nav>
     </header>

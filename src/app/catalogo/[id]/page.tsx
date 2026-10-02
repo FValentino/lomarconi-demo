@@ -1,0 +1,61 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { products } from "@/features/catalogo/products";
+import { formatPriceFrom } from "@/features/catalogo/format";
+import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
+import { buildWaLink } from "@/shared/whatsapp";
+
+export function generateStaticParams() {
+  return products.map((product) => ({ id: product.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/catalogo/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const product = products.find((entry) => entry.id === id);
+  return { title: product?.name ?? "Producto", description: product?.description };
+}
+
+export default async function ProductPage({ params }: PageProps<"/catalogo/[id]">) {
+  const { id } = await params;
+  const product = products.find((entry) => entry.id === id);
+  if (!product) notFound();
+
+  return (
+    <main id="contenido" tabIndex={-1}>
+      <section aria-labelledby="product-heading" className="py-12 sm:py-16">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <Image
+            src={product.image}
+            alt={product.alt}
+            className="w-full rounded-radius-card object-cover shadow-soft"
+            style={{ aspectRatio: product.aspect }}
+            priority
+          />
+          <div>
+            <Link href="/catalogo" className="text-sm font-medium text-ink/70 underline underline-offset-4">
+              Volver al catálogo
+            </Link>
+            <h1 id="product-heading" className="mt-5 font-display text-4xl font-semibold text-ink sm:text-5xl">
+              {product.name}
+            </h1>
+            <p className="mt-5 leading-relaxed text-ink/80">{product.description}</p>
+            <p className="mt-6 text-lg font-medium text-ink">{formatPriceFrom(product.priceFrom)}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href={buildWaLink(product.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-radius-button bg-primary px-5 py-2.5 font-medium text-on-primary hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Consultar por WhatsApp
+              </a>
+              <AddToCartButton productId={product.id} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

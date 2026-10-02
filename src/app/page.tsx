@@ -1,4 +1,5 @@
 import { Hero } from "@/features/landing/Hero";
+import { Promociones } from "@/features/landing/Promociones";
 import { BrandStory } from "@/features/landing/BrandStory";
 import { FeaturedProducts } from "@/features/landing/FeaturedProducts";
 import { Process } from "@/features/landing/Process";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
       <Hero />
+      <Promociones />
       <BrandStory />
       <FeaturedProducts />
       <Process />

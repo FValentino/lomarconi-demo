@@ -6,9 +6,16 @@ import type { ProductImageKey } from "@/features/catalogo/images";
 // Domain contract from design.md. image/alt/aspect resolve from the images
 // registry so a photo swap (one edit in images.ts) never touches this module
 // or any component.
+export type ProductCategory =
+  | "Amigurumis"
+  | "Sonajeros"
+  | "Regalos personalizados"
+  | "Bebés";
+
 export interface Product {
   id: string;
   name: string;
+  category: ProductCategory;
   description: string;
   priceFrom?: number;
   image: StaticImageData;
@@ -28,6 +35,7 @@ const drafts: ProductDraft[] = [
   {
     id: "oso-clasico",
     imageKey: "oso-clasico",
+    category: "Amigurumis",
     name: "Oso Amigurumi Clásico",
     description:
       "El clásico que abraza de verdad: tejido a mano, puntada por puntada, con lana súper suave.",
@@ -36,6 +44,7 @@ const drafts: ProductDraft[] = [
   {
     id: "conejita-luna",
     imageKey: "conejita-luna",
+    category: "Amigurumis",
     name: "Conejita Luna",
     description:
       "Una conejita de orejas largas, ideal para regalar y que la abracen cada noche.",
@@ -44,6 +53,7 @@ const drafts: ProductDraft[] = [
   {
     id: "dinosaurio-tejido",
     imageKey: "dinosaurio-tejido",
+    category: "Amigurumis",
     name: "Dinosaurio Tejido",
     description:
       "Un dinosaurio amigable con detalles bordados a mano: un compañero de juegos único.",
@@ -53,6 +63,7 @@ const drafts: ProductDraft[] = [
   {
     id: "sonajero-estrella",
     imageKey: "sonajero-estrella",
+    category: "Sonajeros",
     name: "Sonajero Estrella",
     description:
       "Su sonido suave acompaña la exploración de los más chicos, con una textura que invita a tocar.",
@@ -61,6 +72,7 @@ const drafts: ProductDraft[] = [
   {
     id: "sonajero-ovejita",
     imageKey: "sonajero-ovejita",
+    category: "Sonajeros",
     name: "Sonajero Ovejita",
     description:
       "Una ovejita lanuda con cascabel: cada pieza se teje por encargo según la historia de la familia.",
@@ -69,6 +81,7 @@ const drafts: ProductDraft[] = [
   {
     id: "amigurumi-personalizado",
     imageKey: "amigurumi-personalizado",
+    category: "Regalos personalizados",
     name: "Amigurumi a Pedido",
     description:
       "Contanos la idea: personaje, colores y tamaño. Lo tejemos especialmente para vos.",
@@ -76,6 +89,7 @@ const drafts: ProductDraft[] = [
   {
     id: "kit-abrazo-doble",
     imageKey: "kit-abrazo-doble",
+    category: "Regalos personalizados",
     name: "Kit Abrazo Doble",
     description:
       "Dos amigurumis a juego para regalar en dúo: hermanitos de lana listos para abrazarse.",
@@ -85,6 +99,7 @@ const drafts: ProductDraft[] = [
   {
     id: "manta-bebe",
     imageKey: "manta-bebe",
+    category: "Bebés",
     name: "Manta Para Bebés",
     description:
       "Manta tejida a mano en punto calado, suave y cálida, perfecta para los primeros meses.",
@@ -93,6 +108,7 @@ const drafts: ProductDraft[] = [
   {
     id: "movil-cuna",
     imageKey: "movil-cuna",
+    category: "Bebés",
     name: "Móvil de Cuna",
     description:
       "Móvil con amigurumis colgantes que giran con el aire: acompaña las siestas con calma.",
@@ -101,6 +117,7 @@ const drafts: ProductDraft[] = [
   {
     id: "pelota-blandita",
     imageKey: "pelota-blandita",
+    category: "Bebés",
     name: "Pelota Blandita",
     description:
       "Una pelota tejida, liviana y aferrable, para jugar adentro sin miedo.",

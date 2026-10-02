@@ -9,18 +9,25 @@ import { useCart } from "@/features/catalogo/CartProvider";
 const CART_MESSAGE_PREFIX = "hola vengo desde la web y quiero consultar por estos productos: ";
 
 export function CartPage() {
-  const { items, subtotal, setQuantity, removeItem } = useCart();
-  const totalItemsWithPrice = items.filter(
+  const { items, setQuantity, removeItem } = useCart();
+  const itemsWithPrice = items.filter(
     ({ product }) => typeof product.priceFrom === "number" && product.priceFrom > 0,
+  );
+  const itemsWithoutPrice = items.filter(
+    ({ product }) => typeof product.priceFrom !== "number" || product.priceFrom <= 0,
+  );
+  const estimatedSubtotal = itemsWithPrice.reduce(
+    (total, { product, quantity }) => total + (product.priceFrom ?? 0) * quantity,
+    0,
   );
   const orderMessage = `${CART_MESSAGE_PREFIX}\n${items
     .map(({ product, quantity }) => {
-      const unitPrice = product.priceFrom && product.priceFrom > 0 ? ` - ${formatPrice(product.priceFrom)} c/u` : " - Precio a consultar";
+      const unitPrice = product.priceFrom && product.priceFrom > 0 ? ` - desde ${formatPrice(product.priceFrom)} c/u` : " - Precio a consultar";
       return `- ${product.name} x ${quantity}${unitPrice}`;
     })
-    .join("\n")}\n\nTotal estimado: ${
-      totalItemsWithPrice.length > 0 ? formatPrice(subtotal) : "consultar con el negocio"
-    }`;
+    .join("\n")}\n\nSubtotal estimado desde: ${
+      estimatedSubtotal > 0 ? formatPrice(estimatedSubtotal) : "consultar con el negocio"
+    }${itemsWithoutPrice.length > 0 ? `\n${itemsWithoutPrice.length} producto(s) con precio a consultar, no incluido(s) en el subtotal.` : ""}\nEnvío a coordinar con el negocio.`;
 
   return (
     <main id="contenido" tabIndex={-1}>
@@ -55,6 +62,11 @@ export function CartPage() {
                         {product.name}
                       </Link>
                       <p className="mt-1 text-sm text-ink/70">{formatPriceFrom(product.priceFrom)}</p>
+                      <p className="mt-2 text-sm text-ink/70">
+                        Importe estimado: {product.priceFrom && product.priceFrom > 0
+                          ? `desde ${formatPrice(product.priceFrom * quantity)}`
+                          : "a consultar"}
+                      </p>
                     </div>
                     <div className="flex items-center gap-2" aria-label={`Cantidad de ${product.name}`}>
                       <button
@@ -89,16 +101,19 @@ export function CartPage() {
 
               <div className="mt-8 rounded-radius-card bg-secondary/30 p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4 text-sm sm:text-base">
-                  <span className="font-medium text-ink/80">Importe estimado</span>
+                  <span className="font-medium text-ink/80">Subtotal estimado desde</span>
                   <strong className="font-display text-2xl text-ink">
-                    {totalItemsWithPrice.length > 0 ? formatPrice(subtotal) : "Consultar con el negocio"}
+                    {estimatedSubtotal > 0 ? formatPrice(estimatedSubtotal) : "A consultar"}
                   </strong>
                 </div>
-                {items.some(({ product }) => !product.priceFrom || product.priceFrom <= 0) ? (
+                {itemsWithoutPrice.length > 0 ? (
                   <p className="mt-2 text-sm text-ink/70">
-                    Algunos productos tienen precio a consultar; el total final se acuerda por WhatsApp.
+                    {itemsWithoutPrice.length} {itemsWithoutPrice.length === 1 ? "producto tiene" : "productos tienen"} precio a consultar y no está incluido en este subtotal.
                   </p>
                 ) : null}
+                <p className="mt-2 text-sm text-ink/70">
+                  El precio final y el envío se confirman con el negocio por WhatsApp.
+                </p>
               </div>
 
               <div className="mt-8 flex flex-col-reverse items-stretch justify-between gap-4 sm:flex-row sm:items-center">

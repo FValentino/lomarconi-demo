@@ -102,6 +102,10 @@
   display: block;
 }
 
+button{
+  cursor: pointer;
+}
+
 @media (min-width: 48rem) {
   .nav-toggle,
   .js .nav-toggle {

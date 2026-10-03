@@ -18,14 +18,14 @@ export function FeaturedProducts() {
     >
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {featuredProducts.map((product) => {
-          const image = productImages[product.id];
+          const image = productImages[product.imageKey];
           return (
             <Reveal as="li" key={product.id}>
               <article className="h-full overflow-hidden rounded-radius-card bg-secondary/30 shadow-soft">
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  className="w-full object-cover"
+                  className="w-full object-cover rounded"
                   style={{ aspectRatio: image.aspect }}
                 />
                 <div className="p-5">

@@ -21,33 +21,33 @@ export const hero = {
 } satisfies { heading: string; subcopy: string; ctas: CtaData[] };
 
 export interface FeaturedProductData {
-  /** must be an existing key of the productImages registry — compile-checked */
-  id: ProductImageKey;
+  id: string;
+  imageKey: ProductImageKey;
   name: string;
   description: string;
 }
 
-// Names verbatim from the spec; descriptions are supporting copy in the same tone
 export const featuredProducts: FeaturedProductData[] = [
-  { id: "amigurumis", name: "Amigurumis", description: "Personajes y ositos tejidos a mano, listos para acompañar y abrazar." },
-  { id: "sonajeros", name: "Sonajeros", description: "Juguetes suaves que acompañan los sentidos de los más chicos." },
-  { id: "regalos", name: "Regalos personalizados", description: "Un regalo único, tejido para esa persona que querés sorprender." },
-  { id: "bebes", name: "Productos para bebés", description: "Mantas, móviles y compañeros de cuna tejidos con lana suave." },
+  { id: "destacado-1", imageKey: "destacado-1", name: "Set personalizado Dante", description: "Un set tejido a mano con nombre personalizado, sonajero y portachupete a juego." },
+  { id: "destacado-2", imageKey: "destacado-2", name: "Móvil y accesorios de bebé", description: "Accesorios tejidos a mano para acompañar los primeros momentos." },
+  { id: "destacado-3", imageKey: "destacado-3", name: "Set de zorrito", description: "Un zorrito tejido a mano junto con su sonajero y accesorios a juego." },
+  { id: "destacado-4", imageKey: "destacado-4", name: "Set personalizado Camila", description: "Un set tejido a mano con nombre personalizado, sonajero y portachupete a juego." },
 ];
 
 export interface ProcessStepData {
   /** stable id shared with the STEP_ICONS registry in Process.tsx */
   id: "design" | "handmade" | "delivery";
   step: string;
+  stepName: string;
   title: string;
   description: string;
 }
 
 // Titles verbatim from the spec; descriptions are supporting copy
 export const processSteps: ProcessStepData[] = [
-  { id: "design", step: "01", title: "Elegís tu diseño", description: "Contanos la idea: personaje, colores, tamaño y detalles." },
-  { id: "handmade", step: "02", title: "Se confecciona a mano", description: "Cada puntada se teje con dedicación, paciencia y amor." },
-  { id: "delivery", step: "03", title: "Se entrega o envía", description: "Lo recibís listo para abrazar, estés donde estés." },
+  { id: "design", step: "01", stepName: "Diseño", title: "Elegís tu diseño", description: "Contanos la idea: personaje, colores, tamaño y detalles." },
+  { id: "handmade", step: "02", stepName: "Confección", title: "Se confecciona a mano", description: "Cada puntada se teje con dedicación, paciencia y amor." },
+  { id: "delivery", step: "03", stepName: "Entrega", title: "Se entrega o envía", description: "Lo recibís listo para abrazar, estés donde estés." },
 ];
 
 export interface SectionCopyData {
@@ -85,7 +85,7 @@ export const processSection: SectionCopyData = {
 export const gallerySection: SectionCopyData = {
   eyebrow: "Galería",
   title: "Nuestros tejidos",
-  lead: "Un vistazo al taller y a los últimos amigurumis.",
+  lead: "Un vistazo al taller y nuestros productos.",
 };
 
 export const testimonialsSection: SectionCopyData = {

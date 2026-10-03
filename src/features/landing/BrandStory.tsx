@@ -2,10 +2,10 @@ import Image from "next/image";
 import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
 import { brandStory } from "@/features/landing/data/copy";
-import { galleryImages } from "@/features/landing/images";
+import { brandHistoryImage } from "@/features/landing/images";
 
 // Stand-in for the creator working (registry swap = one edit once a real photo exists)
-const creatorPhoto = galleryImages["gallery-03"];
+const creatorPhoto = brandHistoryImage;
 
 export function BrandStory() {
   return (
@@ -26,7 +26,7 @@ export function BrandStory() {
         <Image
           src={creatorPhoto.src}
           alt={creatorPhoto.alt}
-          className="w-[80%] mx-auto rounded-radius-card shadow-soft"
+          className="w-[90%] mx-auto rounded shadow-soft"
         />
       </Reveal>
     </Section>

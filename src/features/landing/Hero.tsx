@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PrimaryButton, SecondaryButton } from "@/shared/Button";
 import { hero } from "@/features/landing/data/copy";
-import { productImages } from "@/features/landing/images";
+import { heroImage } from "@/features/landing/images";
 
 // First section of the page — carries the document's only h1 (landing-page spec)
 export function Hero() {
@@ -33,9 +33,9 @@ export function Hero() {
           </div>
         </div>
         <Image
-          src={productImages.amigurumis.src}
-          alt={productImages.amigurumis.alt}
-          className="w-full rounded-radius-card shadow-soft sm:max-w-md lg:w-1/2 lg:max-w-none"
+          src={heroImage.src}
+          alt={heroImage.alt}
+          className="w-full rounded shadow-soft sm:max-w-md lg:w-1/2 lg:max-w-none"
           priority
         />
       </div>

@@ -63,7 +63,7 @@ export function Section({
   return (
     <section
       aria-labelledby={headingId}
-      className={`py-16 sm:py-24 ${className}`.trim()}
+      className={`py-8 sm:py-24 ${className}`.trim()}
       {...rest}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">

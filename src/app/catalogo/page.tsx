@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function CatalogoPage() {
   return (
     <main id="contenido" tabIndex={-1}>
-      <CatalogHero />
+
       <ProductGrid />
       <CustomOrderCta />
     </main>

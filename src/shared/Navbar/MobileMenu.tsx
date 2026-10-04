@@ -68,7 +68,7 @@ export function MobileMenu() {
       </button>
       <div
         id={PANEL_ID}
-        className={`nav-panel w-full border-t border-ink/10 pb-2 pt-3 ${
+        className={`nav-panel mt-1 w-full rounded-md border border-ink/10 bg-background px-2 py-2 shadow-soft ${
           open ? "is-open" : ""
         }`}
       >

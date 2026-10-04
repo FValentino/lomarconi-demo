@@ -41,7 +41,7 @@ export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
               href={item.href}
               onClick={onNavigate}
               aria-current={current ? "page" : undefined}
-              className={current ? `${baseLinkClasses} ${currentLinkClasses}` : baseLinkClasses}
+              className={`${baseLinkClasses} ${layout === "panel" ? "min-h-11 w-full px-4" : ""} ${current ? currentLinkClasses : ""}`}
             >
               {item.label}
             </Link>

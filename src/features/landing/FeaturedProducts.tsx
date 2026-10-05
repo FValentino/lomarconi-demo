@@ -6,8 +6,10 @@ import {
   featuredSection,
 } from "@/features/landing/data/copy";
 import { productImages } from "@/features/landing/images";
+import type { Product } from "@/features/catalogo/products";
+import { ProductCard } from "@/features/catalogo/ProductCard";
 
-export function FeaturedProducts() {
+export function FeaturedProducts({ products }: { products?: Product[] }) {
   return (
     <Section
       headingId="featured-heading"
@@ -17,7 +19,11 @@ export function FeaturedProducts() {
       align="center"
     >
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {featuredProducts.map((product) => {
+        {products !== undefined ? products.map((product) => (
+          <Reveal as="li" key={product.id}>
+            <ProductCard product={product} />
+          </Reveal>
+        )) : featuredProducts.map((product) => {
           const image = productImages[product.imageKey];
           return (
             <Reveal as="li" key={product.id}>

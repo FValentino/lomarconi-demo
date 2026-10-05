@@ -4,38 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Section } from "@/shared/Section";
-//import { promociones } from "@/features/landing/data/promociones";
+import type { PublicPromotion } from "@/features/landing/public-content";
 
-
-const promociones = [
-  {
-    "id": "promo-amigurumis",
-    "titulo": "Un abrazo especial",
-    "descripcion": "10% de descuento en amigurumis seleccionados.",
-    "detalle": "Promoción válida hasta agotar stock.",
-    "imagen": {
-      "src": "/promociones/amigurumis.jpg",
-      "alt": "Amigurumis tejidos a mano en distintos colores"
-    },
-    "href": "/catalogo",
-    "textoCta": "Ver productos",
-    "activa": true
-  },
-  {
-    "id": "promo-regalos",
-    "titulo": "Un regalo hecho especialmente para vos",
-    "descripcion": "Consultá por nuestros muñecos personalizados.",
-    "detalle": "Cada pieza se teje por encargo.",
-    "href": "/catalogo",
-    "textoCta": "Consultar",
-    "activa": true
-  }
-]
-
-
-export function Promociones() {
+export function Promociones({ promociones }: { promociones: PublicPromotion[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activePromociones = promociones.filter((promocion) => promocion.activa);
+  const activePromociones = promociones;
   const currentPromocion = activePromociones.length
     ? activePromociones[activeIndex % activePromociones.length]
     : null;
@@ -62,35 +35,41 @@ export function Promociones() {
           <article
             aria-label={`Promoción ${activeIndex + 1} de ${activePromociones.length}`}
             aria-roledescription="diapositiva"
-            className={`grid min-h-64 overflow-hidden rounded-radius-card bg-background shadow-soft sm:min-h-80 ${currentPromocion.imagen ? "grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid-cols-1"}`}
+            className={`grid min-h-64 overflow-hidden rounded-radius-card bg-background shadow-soft sm:min-h-80 ${currentPromocion.imageUrl ? "grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid-cols-1"}`}
           >
-            {currentPromocion.imagen ? (
+            {currentPromocion.imageUrl ? (
               <div className="relative min-h-full">
                 <Image
-                  src={currentPromocion.imagen.src}
-                  alt={currentPromocion.imagen.alt}
+                  src={currentPromocion.imageUrl}
+                  alt={currentPromocion.imageAlt}
                   fill
                   sizes="(min-width: 640px) 32vw, 35vw"
                   className="object-cover"
+                  unoptimized
                 />
               </div>
             ) : null}
             <div className="flex flex-col items-start justify-center p-4 sm:p-10">
               <p className="text-xs font-medium uppercase text-ink/70 sm:text-sm">Oferta especial</p>
+              {currentPromocion.discountPercent > 0 ? (
+                <p className="mt-2 rounded-md bg-ink px-3 py-1.5 text-sm font-bold text-white">
+                  {currentPromocion.discountPercent}% de descuento en productos seleccionados
+                </p>
+              ) : null}
               <h3 className="mt-2 font-display text-xl font-semibold text-ink sm:mt-3 sm:text-3xl">
-                {currentPromocion.titulo}
+                {currentPromocion.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/80 sm:mt-4 sm:text-base">
-                {currentPromocion.descripcion}
+                {currentPromocion.description}
               </p>
-              {currentPromocion.detalle ? (
-                <p className="mt-2 text-xs text-ink/70 sm:mt-3 sm:text-sm">{currentPromocion.detalle}</p>
+              {currentPromocion.detail ? (
+                <p className="mt-2 text-xs text-ink/70 sm:mt-3 sm:text-sm">{currentPromocion.detail}</p>
               ) : null}
               <a
                 href={currentPromocion.href}
                 className="mt-4 inline-flex min-h-11 items-center justify-center rounded-radius-button bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-colors hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:mt-6 sm:px-5 sm:text-base"
               >
-                {currentPromocion.textoCta}
+                {currentPromocion.ctaText}
               </a>
             </div>
           </article>

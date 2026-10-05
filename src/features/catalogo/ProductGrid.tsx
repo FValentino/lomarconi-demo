@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
-import { products, type Product } from "@/features/catalogo/products";
+import type { Product } from "@/features/catalogo/products";
 import { ProductCard } from "@/features/catalogo/ProductCard";
 
 type SortOption =
@@ -27,13 +27,12 @@ const DEFAULT_FILTERS: FilterValues = {
   priceFilter: "all",
 };
 
-const categories = ["Todos", ...new Set(products.map((product) => product.category))];
-
 function getPriceValue(product: Product) {
   return typeof product.priceFrom === "number" && product.priceFrom > 0 ? product.priceFrom : Number.POSITIVE_INFINITY;
 }
 
-export function ProductGrid() {
+export function ProductGrid({ products }: { products: Product[] }) {
+  const categories = ["Todos", ...new Set(products.map((product) => product.category))];
   const [search, setSearch] = useState(DEFAULT_FILTERS.search);
   const [sortOption, setSortOption] = useState<SortOption>(DEFAULT_FILTERS.sortOption);
   const [selectedCategory, setSelectedCategory] = useState(DEFAULT_FILTERS.selectedCategory);
@@ -97,7 +96,7 @@ export function ProductGrid() {
           return a.name.localeCompare(b.name, "es");
       }
     });
-  }, [priceFilter, search, selectedCategory, sortOption]);
+  }, [priceFilter, products, search, selectedCategory, sortOption]);
 
   const hasFilters = search.trim().length > 0 || selectedCategory !== "Todos" || priceFilter !== "all";
   const activeFilterCount = [

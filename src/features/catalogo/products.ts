@@ -6,11 +6,7 @@ import type { ProductImageKey } from "@/features/catalogo/images";
 // Domain contract from design.md. image/alt/aspect resolve from the images
 // registry so a photo swap (one edit in images.ts) never touches this module
 // or any component.
-export type ProductCategory =
-  | "Amigurumis"
-  | "Sonajeros"
-  | "Regalos personalizados"
-  | "Bebés";
+export type ProductCategory = string;
 
 export type ProductAvailability = "por-encargo" | "a-confirmar";
 
@@ -22,10 +18,14 @@ export interface Product {
   priceFrom?: number;
   availability: ProductAvailability;
   productionTime?: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   alt: string;
   aspect: string;
   whatsappMessage: string;
+  stock?: number;
+  isFeatured?: boolean;
+  originalPrice?: number;
+  discountPercent?: number;
 }
 
 // Catalog identity only; the registry stays the single source for image/alt/aspect.
@@ -151,13 +151,24 @@ export const products: Product[] = drafts.map(({ imageKey, ...rest }) => {
   };
 });
 
-export function getProductAvailabilityText(product: Pick<Product, "availability" | "productionTime">) {
-  const status = product.availability === "por-encargo" ? "Por encargo" : "Disponibilidad a confirmar";
+export function isProductOutOfStock(product: Pick<Product, "stock">) {
+  return typeof product.stock === "number" && product.stock <= 0;
+}
+
+export function getProductAvailabilityText(product: Pick<Product, "availability" | "productionTime" | "stock">) {
+  const outOfStock = isProductOutOfStock(product);
+  const status = outOfStock
+    ? "Sin stock"
+    : product.availability === "por-encargo"
+      ? "Por encargo"
+      : "Disponibilidad a confirmar";
   const timing = product.productionTime
     ? `elaboración estimada: ${product.productionTime}`
-    : product.availability === "por-encargo"
-      ? "plazo a coordinar"
-      : "plazo a confirmar";
+    : outOfStock
+      ? "consultá por disponibilidad"
+      : product.availability === "por-encargo"
+        ? "plazo a coordinar"
+        : "plazo a confirmar";
 
   return `${status} · ${timing}`;
 }

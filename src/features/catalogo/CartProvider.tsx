@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
-import { products, type Product } from "@/features/catalogo/products";
+import { products as fallbackProducts, type Product } from "@/features/catalogo/products";
+import { waNumber as defaultWhatsappNumber } from "@/shared/whatsapp";
 
 const STORAGE_KEY = "abrazo-de-oso-cart";
 const EMPTY_CART: StoredCartItem[] = [];
@@ -16,6 +17,8 @@ export interface CartItem extends StoredCartItem {
 }
 
 interface CartContextValue {
+  products: Product[];
+  whatsappNumber: string;
   items: CartItem[];
   count: number;
   subtotal: number;
@@ -30,7 +33,7 @@ let cachedSerialized: string | null = null;
 let cachedItems: StoredCartItem[] = EMPTY_CART;
 const listeners = new Set<() => void>();
 
-function getStoredItems() {
+function getStoredItems(products: Product[]) {
   if (typeof window === "undefined") return EMPTY_CART;
 
   const serialized = localStorage.getItem(STORAGE_KEY);
@@ -76,15 +79,35 @@ function writeStoredItems(items: StoredCartItem[]) {
   listeners.forEach((listener) => listener());
 }
 
-export function CartProvider({ children }: { children: ReactNode }) {
-  const storedItems = useSyncExternalStore(subscribeToCart, getStoredItems, () => EMPTY_CART);
+export function CartProvider({
+  children,
+  products = fallbackProducts,
+  whatsappNumber = defaultWhatsappNumber,
+}: {
+  children: ReactNode;
+  products?: Product[];
+  whatsappNumber?: string;
+}) {
+  const storedItems = useSyncExternalStore(
+    subscribeToCart,
+    () => getStoredItems(products),
+    () => EMPTY_CART,
+  );
 
   function addItem(productId: string) {
-    const items = getStoredItems();
+    const items = getStoredItems(products);
+    const product = products.find((entry) => entry.id === productId);
+    const stock = typeof product?.stock === "number" ? product.stock : Number.POSITIVE_INFINITY;
+
+    if (stock <= 0) return;
+
     const existing = items.find((item) => item.productId === productId);
+    const nextQuantity = (existing?.quantity ?? 0) + 1;
+    if (nextQuantity > stock) return;
+
     const nextItems = existing
       ? items.map((item) =>
-          item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
+          item.productId === productId ? { ...item, quantity: nextQuantity } : item,
         )
       : [...items, { productId, quantity: 1 }];
 
@@ -94,15 +117,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
   function setQuantity(productId: string, quantity: number) {
     if (!Number.isInteger(quantity) || quantity < 0) return;
 
-    const nextItems = getStoredItems()
-      .map((item) => (item.productId === productId ? { ...item, quantity } : item))
+    const product = products.find((entry) => entry.id === productId);
+    const stock = typeof product?.stock === "number" ? product.stock : Number.POSITIVE_INFINITY;
+    const nextQuantity = Number.isFinite(stock) ? Math.min(quantity, stock) : quantity;
+
+    const nextItems = getStoredItems(products)
+      .map((item) => (item.productId === productId ? { ...item, quantity: nextQuantity } : item))
       .filter((item) => item.quantity > 0);
 
     writeStoredItems(nextItems);
   }
 
   function removeItem(productId: string) {
-    const nextItems = getStoredItems().filter((item) => item.productId !== productId);
+    const nextItems = getStoredItems(products).filter((item) => item.productId !== productId);
     writeStoredItems(nextItems);
   }
 
@@ -118,6 +145,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return (
     <CartContext.Provider
       value={{
+        products,
+        whatsappNumber,
         items,
         count: items.reduce((total, item) => total + item.quantity, 0),
         subtotal,

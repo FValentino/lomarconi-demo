@@ -4,8 +4,8 @@ const DEFAULT_NUMBER = "5491100000000";
 export const waNumber =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? DEFAULT_NUMBER;
 
-export const buildWaLink = (message: string) =>
-  `https://wa.me/${waNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+export const buildWaLink = (message: string, number = waNumber) =>
+  `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 
 export const waMessages = {
   general: "¡Hola! Quiero consultar por sus amigurumis.",

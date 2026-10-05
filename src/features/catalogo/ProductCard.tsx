@@ -2,27 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildWaLink } from "@/shared/whatsapp";
 import { getProductAvailabilityText, type Product } from "@/features/catalogo/products";
-import { formatPriceFrom } from "@/features/catalogo/format";
+import { DiscountedPrice, DiscountFlag } from "@/features/catalogo/DiscountedPrice";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
+import { useCart } from "@/features/catalogo/CartProvider";
 
 export function ProductCard({ product }: { product: Product }) {
+  const { whatsappNumber } = useCart();
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-radius-card border border-ink/10 bg-background shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
         href={`/catalogo/${product.id}`}
         aria-label={`Ver producto: ${product.name}`}
-        className="relative block aspect-[4/5] overflow-hidden bg-secondary/30"
+          className="relative block aspect-[4/5] overflow-hidden bg-secondary/30"
       >
         <Image
           src={product.image}
           alt={product.alt}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+          unoptimized={typeof product.image === "string"}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
         />
         <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-xs font-medium text-ink shadow-sm">
           {product.category}
         </span>
+        <DiscountFlag percent={product.discountPercent} />
       </Link>
       <div className="flex grow flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
@@ -31,9 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
               {product.name}
             </Link>
           </h3>
-          <p id={`${product.id}-price`} className="shrink-0 pt-1 text-sm font-semibold text-ink">
-            {formatPriceFrom(product.priceFrom)}
-          </p>
+          <DiscountedPrice product={product} className="shrink-0 pt-1 text-right text-sm font-semibold text-ink" />
         </div>
         <p id={`${product.id}-description`} className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">
           {product.description}
@@ -49,7 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
             Ver detalles
           </Link>
           <a
-            href={buildWaLink(product.whatsappMessage)}
+            href={buildWaLink(product.whatsappMessage, whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Consultar por WhatsApp: ${product.name}`}
@@ -60,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
             </svg>
             Consultar
           </a>
-          <AddToCartButton productId={product.id} />
+          <AddToCartButton productId={product.id} productName={product.name} stock={product.stock} />
         </div>
       </div>
     </article>

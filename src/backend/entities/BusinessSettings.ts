@@ -1,0 +1,37 @@
+import { Column, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+
+@Entity("business_settings")
+export class BusinessSettings {
+  @PrimaryGeneratedColumn("uuid")
+  id: string;
+
+  @Column("varchar", { unique: true, default: "localhost" })
+  domain: string;
+
+  @Column("boolean", { default: true })
+  is_active: boolean;
+
+  @Column("varchar", { default: "Abrazo de Oso" })
+  business_name: string;
+
+  @Column("varchar", { nullable: true })
+  whatsapp_number: string | null;
+
+  @Column("varchar", { nullable: true })
+  instagram_url: string | null;
+
+  @Column("varchar", { nullable: true })
+  facebook_url: string | null;
+
+  @Column("text", { nullable: true })
+  business_hours: string | null;
+
+  @Column("text", { nullable: true })
+  address: string | null;
+
+  @Column("text", { nullable: true })
+  description: string | null;
+
+  @UpdateDateColumn({ type: "timestamptz" })
+  updated_at: Date;
+}

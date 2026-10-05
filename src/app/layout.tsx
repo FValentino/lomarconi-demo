@@ -6,6 +6,7 @@ import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
 import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
 import { getPublicProducts } from "@/features/catalogo/public-catalog";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,10 +21,8 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: getSiteUrl(),
   applicationName: "Abrazo de Oso",
   title: {
     default: "Abrazo de Oso — Amigurumis tejidos a mano",

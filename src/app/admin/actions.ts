@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isAppError, toUserMessage } from "@/backend/errors/app-error";
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
 import { PromotionService } from "@/backend/services/promotion.service";
@@ -17,6 +18,23 @@ export interface LoginState {
 
 type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion";
 
+const SERVER_UNREACHABLE = "No pudimos conectar con el servidor. Intentá de nuevo en un momento.";
+const MISSING_AUTH_SECRET = "Falta configurar AUTH_SECRET en el entorno del servidor.";
+
+function loginFailureMessage(error: unknown): string {
+  if (!isAppError(error)) return SERVER_UNREACHABLE;
+
+  switch (error.code) {
+    case "AUTH_INVALID_CREDENTIALS":
+    case "AUTH_USER_DISABLED":
+      return toUserMessage(error, SERVER_UNREACHABLE);
+    case "AUTH_CONFIG_MISSING":
+      return MISSING_AUTH_SECRET;
+    default:
+      return SERVER_UNREACHABLE;
+  }
+}
+
 export async function loginAction(_previous: LoginState, formData: FormData): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
@@ -28,10 +46,9 @@ export async function loginAction(_previous: LoginState, formData: FormData): Pr
     const admin = await UserService.login(email, password, tenant.id);
     await createAdminSession(admin.id);
   } catch (error) {
-    if (error instanceof Error && error.message.includes("AUTH_SECRET")) {
-      return { error: "Falta configurar AUTH_SECRET en el entorno del servidor." };
-    }
-    return { error: "No se pudo iniciar sesión. Revisá tus credenciales y la conexión." };
+    const reason = isAppError(error) ? error.code : error instanceof Error ? error.name : typeof error;
+    console.error(`[loginAction] login failed for "${email}": ${reason}`, error);
+    return { error: loginFailureMessage(error) };
   }
 
   redirect("/admin");

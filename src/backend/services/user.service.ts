@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { AppError } from "@/backend/errors/app-error";
 import { UserRepository } from "@/backend/repositories/user.repository";
 import { UserRole } from "@/backend/entities/user-role";
 import type { UserDTO } from "@/backend/types/user.type";
@@ -30,17 +31,19 @@ export class UserService {
     const user = await UserRepository.findByEmail(email, tenantId);
 
     if (!user) {
-      throw new Error("Credenciales inválidas");
+      throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
     }
 
     if (!user.is_active || user.role !== UserRole.ADMIN) {
-      throw new Error("Usuario deshabilitado");
+      throw new AppError("AUTH_USER_DISABLED", "Usuario deshabilitado", { expose: true });
     }
 
     const passwordMatch = await bcrypt.compare(password, user.password);
 
     if (!passwordMatch) {
-      throw new Error("Credenciales inválidas");
+      // Same code and message as the unknown-email branch on purpose: a different message would
+      // tell an attacker which emails exist.
+      throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
     }
 
     return {

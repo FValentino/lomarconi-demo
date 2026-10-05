@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { AppError } from "@/backend/errors/app-error";
 import { UserService } from "@/backend/services/user.service";
 import { UserRole } from "@/backend/entities/user-role";
 import { getCurrentTenant } from "@/lib/current-tenant";
@@ -17,7 +18,7 @@ interface SessionPayload {
 
 function getSecret() {
   const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) throw new Error("AUTH_SECRET debe tener al menos 32 caracteres");
+  if (!secret || secret.length < 32) throw new AppError("AUTH_CONFIG_MISSING", "AUTH_SECRET debe tener al menos 32 caracteres", { expose: true });
   return secret;
 }
 
@@ -69,6 +70,6 @@ export async function getAdminUser(): Promise<(UserDTO & { tenant_id: string }) 
 
 export async function requireAdmin(): Promise<UserDTO & { tenant_id: string }> {
   const user = await getAdminUser();
-  if (!user) throw new Error("No autorizado");
+  if (!user) throw new AppError("AUTH_FORBIDDEN", "No autorizado", { expose: false });
   return user;
 }

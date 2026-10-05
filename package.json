@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:tenant-isolation": "tsx -r tsconfig-paths/register scripts/test-tenant-isolation.ts",
+    "test:errors": "tsx -r tsconfig-paths/register scripts/test-error-mapping.ts",
     "admin:create": "tsx -r tsconfig-paths/register scripts/admin.ts create-admin",
     "db:generate": "tsx scripts/db.ts generate",
     "db:migrate": "tsx scripts/db.ts migrate",

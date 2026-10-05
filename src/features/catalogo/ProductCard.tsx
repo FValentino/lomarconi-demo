@@ -4,10 +4,8 @@ import { buildWaLink } from "@/shared/whatsapp";
 import { getProductAvailabilityText, type Product } from "@/features/catalogo/products";
 import { DiscountedPrice, DiscountFlag } from "@/features/catalogo/DiscountedPrice";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
-import { useCart } from "@/features/catalogo/CartProvider";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { whatsappNumber } = useCart();
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-radius-card border border-ink/10 bg-background shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
@@ -51,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
             Ver detalles
           </Link>
           <a
-            href={buildWaLink(product.whatsappMessage, whatsappNumber)}
+            href={buildWaLink(product.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Consultar por WhatsApp: ${product.name}`}

@@ -1,9 +1,9 @@
-import { getDatabase } from "../src/lib/data-source";
+import { createMigrationDataSource } from "../src/lib/data-source";
 import { argv } from "process";
 
 async function run() {
   const cmd = argv[2];
-  let dataSource: Awaited<ReturnType<typeof getDatabase>> | undefined;
+  let dataSource: ReturnType<typeof createMigrationDataSource> | undefined;
 
   try {
     if (cmd !== "migrate" && cmd !== "revert" && cmd !== "show" && !(cmd === "generate" && argv[3])) {
@@ -12,7 +12,7 @@ async function run() {
       return;
     }
 
-    dataSource = await getDatabase();
+    dataSource = await createMigrationDataSource().initialize();
     if (cmd === "generate" && argv[3]) {
       await dataSource.runMigrations();
     } else if (cmd === "migrate") {

@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
+import pg from "pg";
 import { Category } from "@/backend/entities/Category";
 import { Product } from "@/backend/entities/Product";
 import { ProductImage } from "@/backend/entities/ProductImage";
@@ -9,7 +10,9 @@ import { BusinessSettings } from "@/backend/entities/BusinessSettings";
 
 let databasePromise: Promise<DataSource> | null = null;
 
-function createDataSource() {
+const MIGRATIONS_GLOB = ["src/backend/migrations/**/*.{ts,js}"];
+
+function createDataSource(overrides: { migrations?: string[] } = {}) {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
     throw new Error("DATABASE_URL no está configurada. Agregala al entorno del servidor para habilitar el backend.");
@@ -19,13 +22,19 @@ function createDataSource() {
   return new DataSource({
     type: "postgres",
     url: databaseUrl,
+    driver: pg,
     ssl: isLocalPostgres ? false : { rejectUnauthorized: false },
     synchronize: false,
     logging: false,
     entities: [Category, Product, ProductImage, User, Promotion, BusinessSettings],
-    migrations: ["src/backend/migrations/**/*.{ts,js}"],
     subscribers: [],
+    ...overrides,
   });
+}
+
+/** Migration-aware DataSource for CLI tooling only; never imported by app code. */
+export function createMigrationDataSource(): DataSource {
+  return createDataSource({ migrations: MIGRATIONS_GLOB });
 }
 
 /** Create the TypeORM driver only when a request actually needs the database. */

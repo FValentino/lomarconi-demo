@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Navbar } from "@/shared/Navbar";
-import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
-import { CartProvider } from "@/features/catalogo/CartProvider";
-import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
-import { getPublicProducts } from "@/features/catalogo/public-catalog";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -21,49 +15,10 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
+// Only cross-cutting metadata lives here. Storefront titles/OG and the admin title are set by the
+// segment layouts, so this root stays valid for /admin without leaking marketing copy into it.
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
-  applicationName: "Abrazo de Oso",
-  title: {
-    default: "Abrazo de Oso — Amigurumis tejidos a mano",
-    template: "%s — Abrazo de Oso",
-  },
-  description:
-    "Amigurumis tejidos a mano que cuentan historias. Regalos únicos hechos con amor, listos para abrazar.",
-  keywords: [
-    "amigurumis",
-    "tejidos a mano",
-    "regalos personalizados",
-    "manta para bebés",
-    "productos tejidos",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Abrazo de Oso",
-    description:
-      "Amigurumis y regalos tejidos a mano con un estilo cálido, personal y único.",
-    url: "/",
-    siteName: "Abrazo de Oso",
-    locale: "es_AR",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Abrazo de Oso — amigurumis tejidos a mano",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Abrazo de Oso",
-    description:
-      "Amigurumis tejidos a mano, regalos personalizados y piezas hechas con cariño.",
-    images: ["/og-image.svg"],
-  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -71,8 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const products = await getPublicProducts();
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
@@ -80,20 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <CartProvider products={products}>
-          <Navbar />
-          {children}
-          <CartDrawerController />
-          <FloatingWhatsApp />
-          {/* confirms JS pre-paint so .js .reveal can gate the hidden state (no-JS stays visible) */}
-          <Script
-            id="confirm-js"
-            strategy="beforeInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `document.documentElement.classList.add("js")`,
-            }}
-          />
-        </CartProvider>
+        {children}
       </body>
     </html>
   );

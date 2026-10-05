@@ -2,7 +2,7 @@ import "server-only";
 
 import { connection } from "next/server";
 import { PromotionService } from "@/backend/services/promotion.service";
-import { getCurrentTenant } from "@/lib/current-tenant";
+import { lookupCurrentTenant } from "@/lib/current-tenant";
 
 export interface PublicPromotion {
   id: string | number;
@@ -45,18 +45,31 @@ export async function getPublicPromotions(tenantId?: string): Promise<PublicProm
   await connection();
   if (!process.env.DATABASE_URL) return fallbackPromotions;
 
-  const resolvedTenantId = tenantId ?? (await getCurrentTenant())?.id;
-  if (!resolvedTenantId) return [];
+  try {
+    let resolvedTenantId = tenantId;
+    if (!resolvedTenantId) {
+      const lookup = await lookupCurrentTenant();
+      // An unreachable database serves the fallback promotions; only a reachable database with no
+      // tenant for this host is a legitimate empty state.
+      if (!lookup.reachable) return fallbackPromotions;
+      resolvedTenantId = lookup.tenant?.id;
+    }
+    if (!resolvedTenantId) return [];
 
-  return (await PromotionService.getAllForTenant(resolvedTenantId, true)).map((promotion) => ({
-    id: promotion.id,
-    title: promotion.title,
-    description: promotion.description,
-    detail: promotion.detail,
-    imageUrl: promotion.image_url,
-    imageAlt: promotion.image_alt ?? "",
-    href: promotion.href,
-    ctaText: promotion.cta_text,
-    discountPercent: promotion.discount_percent,
-  }));
+    return (await PromotionService.getAllForTenant(resolvedTenantId, true)).map((promotion) => ({
+      id: promotion.id,
+      title: promotion.title,
+      description: promotion.description,
+      detail: promotion.detail,
+      imageUrl: promotion.image_url,
+      imageAlt: promotion.image_alt ?? "",
+      href: promotion.href,
+      ctaText: promotion.cta_text,
+      discountPercent: promotion.discount_percent,
+    }));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`[public-content] promotions query failed, serving fallback promotions: ${message}`, error);
+    return fallbackPromotions;
+  }
 }

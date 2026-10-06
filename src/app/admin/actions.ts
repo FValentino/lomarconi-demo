@@ -16,6 +16,7 @@ export interface LoginState {
 }
 
 type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion";
+type AdminCreatePath = "/admin/productos/nuevo" | "/admin/categorias/nuevo" | "/admin/promociones/nuevo";
 
 const SERVER_UNREACHABLE = "No pudimos conectar con el servidor. Intentá de nuevo en un momento.";
 const MISSING_AUTH_SECRET = "Falta configurar AUTH_SECRET en el entorno del servidor.";
@@ -58,14 +59,23 @@ export async function logoutAction() {
   redirect("/admin/login");
 }
 
-async function performAdminAction(path: AdminPath, task: (tenantId: string) => Promise<void>, refreshPublic = true) {
+// El exito siempre vuelve al listado. El error puede necesitar volver al formulario:
+// si el create falla y el usuario cae en la lista, pierde todo lo que escribio.
+async function performAdminAction(
+  path: AdminPath,
+  task: (tenantId: string) => Promise<void>,
+  { refreshPublic = true, errorPath = path }: {
+    refreshPublic?: boolean;
+    errorPath?: AdminPath | AdminCreatePath;
+  } = {}
+) {
   const admin = await requireAdmin();
   let message = "Cambios guardados.";
   try {
     await task(admin.tenant_id);
   } catch (error) {
     message = error instanceof Error ? error.message : "No se pudo completar la operación.";
-    redirect(`${path}?error=${encodeURIComponent(message)}`);
+    redirect(`${errorPath}?error=${encodeURIComponent(message)}`);
   }
   revalidatePath(path);
   if (refreshPublic) {
@@ -123,7 +133,7 @@ export async function createProductAction(formData: FormData) {
     // El slug final lo decide el servicio, así que las imágenes se anexan al id devuelto
     // y no a una re-consulta por slug, que ya no es calculable desde acá.
     await ProductService.update(tenantId, created.id, {}, imagesFrom(formData));
-  });
+  }, { errorPath: "/admin/productos/nuevo" });
 }
 
 export async function updateProductAction(formData: FormData) {
@@ -170,7 +180,7 @@ export async function createCategoryAction(formData: FormData) {
       image: optionalText(formData, "image"),
       is_active: checked(formData, "is_active"),
     }, tenantId);
-  });
+  }, { errorPath: "/admin/categorias/nuevo" });
 }
 
 export async function updateCategoryAction(formData: FormData) {
@@ -213,7 +223,7 @@ export async function createPromotionAction(formData: FormData) {
       product_ids: formData.getAll("product_ids").map((value) => String(value)),
       category_id: optionalText(formData, "category_id") ? stringField(formData, "category_id") : null,
     }, tenantId);
-  });
+  }, { errorPath: "/admin/promociones/nuevo" });
 }
 
 export async function updatePromotionAction(formData: FormData) {

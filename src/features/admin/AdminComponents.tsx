@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 export function AdminPageHeader({ eyebrow, title, description, action }: {
   eyebrow: string;
@@ -88,6 +89,22 @@ export function AdminSubmit({ label }: { label: string }) {
     <button type="submit" className="min-h-11 rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-ink/85">
       {label}
     </button>
+  );
+}
+
+export function AdminLinkButton({ href, children, tone = "primary" }: {
+  href: string;
+  children: ReactNode;
+  tone?: "primary" | "ghost";
+}) {
+  const tones = {
+    primary: "bg-ink text-white hover:bg-ink/85",
+    ghost: "border border-ink/20 text-ink hover:bg-secondary/40",
+  };
+  return (
+    <Link href={href} className={`inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium ${tones[tone]}`}>
+      {children}
+    </Link>
   );
 }
 

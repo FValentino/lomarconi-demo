@@ -1,21 +1,8 @@
 import type { CategoryDTO } from "@/backend/types/category.type";
-import { createCategoryAction, deleteCategoryAction, toggleCategoryActiveAction, updateCategoryAction } from "@/app/admin/actions";
-import { AdminCheckbox, AdminField, AdminNotice, AdminPanel, AdminPageHeader, AdminSubmit } from "@/features/admin/AdminComponents";
+import { deleteCategoryAction, toggleCategoryActiveAction } from "@/app/admin/actions";
+import { AdminLinkButton, AdminNotice, AdminPanel, AdminPageHeader } from "@/features/admin/AdminComponents";
+import { CategoryForm } from "@/features/admin/CategoryForm";
 import { ConfirmDeleteForm } from "@/features/admin/ConfirmDeleteForm";
-
-function CategoryForm({ category }: { category?: CategoryDTO }) {
-  return (
-    <form action={category ? updateCategoryAction : createCategoryAction} className="grid gap-4 sm:grid-cols-2">
-      {category ? <input type="hidden" name="id" value={category.id} /> : null}
-      <AdminField label="Nombre" name="name" defaultValue={category?.name} required />
-      <AdminField label="Imagen (URL)" name="image" defaultValue={category?.image} />
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <AdminCheckbox label="Visible en catálogo" name="is_active" defaultChecked={category?.is_active ?? true} />
-        <AdminSubmit label={category ? "Guardar" : "Crear categoría"} />
-      </div>
-    </form>
-  );
-}
 
 export function CategoryManagement({ categories, notice, error }: {
   categories: CategoryDTO[];
@@ -24,12 +11,13 @@ export function CategoryManagement({ categories, notice, error }: {
 }) {
   return (
     <AdminPanel>
-      <AdminPageHeader eyebrow="Catálogo" title="Categorías" description="Organizá productos en grupos fáciles de explorar." />
+      <AdminPageHeader
+        eyebrow="Catálogo"
+        title="Categorías"
+        description="Organizá productos en grupos fáciles de explorar."
+        action={<AdminLinkButton href="/admin/categorias/nuevo">Nueva categoría</AdminLinkButton>}
+      />
       <AdminNotice notice={notice} error={error} />
-      <section aria-label="Crear categoría" className="mb-8 border-y border-ink/15 py-5">
-        <h2 className="mb-4 font-semibold text-ink">Nueva categoría</h2>
-        <CategoryForm />
-      </section>
       <div className="divide-y divide-ink/10 border-y border-ink/10">
         {categories.map((category) => (
           <details key={category.id} className="group py-4">

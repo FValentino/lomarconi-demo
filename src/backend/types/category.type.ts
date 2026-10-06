@@ -9,7 +9,7 @@ export interface CategoryDTO {
 
 export interface CreateCategoryDTO {
   name: string;
-  slug: string;
+  slug?: string;
   image?: string | null;
   is_active?: boolean | null;
 }

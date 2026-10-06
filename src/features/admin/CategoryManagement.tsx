@@ -8,7 +8,6 @@ function CategoryForm({ category }: { category?: CategoryDTO }) {
     <form action={category ? updateCategoryAction : createCategoryAction} className="grid gap-4 sm:grid-cols-2">
       {category ? <input type="hidden" name="id" value={category.id} /> : null}
       <AdminField label="Nombre" name="name" defaultValue={category?.name} required />
-      <AdminField label="Slug (opcional)" name="slug" defaultValue={category?.slug} placeholder="Se genera desde el nombre" />
       <AdminField label="Imagen (URL)" name="image" defaultValue={category?.image} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <AdminCheckbox label="Visible en catálogo" name="is_active" defaultChecked={category?.is_active ?? true} />

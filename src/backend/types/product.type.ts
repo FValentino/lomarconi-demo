@@ -65,7 +65,7 @@ export interface CreateProductDTO {
   is_feature?: boolean | null;
   in_sale?: boolean | null;
   sale?: number | null;
-  slug: string;
+  slug?: string;
 }
 
 export interface UpdateProductDTO {

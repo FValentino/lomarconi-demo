@@ -16,7 +16,6 @@ export function ProductForm({ categories, product, compact = false }: {
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label="Nombre" name="name" defaultValue={product?.name} required />
-        <AdminField label="Slug (opcional)" name="slug" defaultValue={product?.slug} placeholder="Se genera desde el nombre" />
         <AdminField label="Precio base" name="price" type="number" min={0.01} step={0.01} defaultValue={product?.price} required />
         <AdminField label="Stock" name="stock" type="number" min={0} step={1} defaultValue={product?.stock ?? 0} required />
         <AdminSelect

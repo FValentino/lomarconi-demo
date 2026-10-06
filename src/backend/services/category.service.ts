@@ -8,6 +8,7 @@ import {
   UpdateCategoryDTO,
   CategoryDTO,
 } from "@/backend/types/category.type";
+import { makeUniqueSlug } from "@/backend/utils/slug";
 
 
 export class CategoryService {
@@ -47,12 +48,21 @@ export class CategoryService {
   // CREATE
   // =========================
   static async create(data: CreateCategoryDTO, tenantId: string): Promise<CategoryDTO> {
-    const existing = await CategoryRepository.findBySlug(data.slug, tenantId);
-    if (existing) {
-      throw new Error("Ya existe una categoría con ese slug");
+    const explicitSlug = data.slug?.trim();
+    let slug = explicitSlug;
+    if (explicitSlug) {
+      // Un slug explícito conserva el contrato estricto para seeds y scripts.
+      const existing = await CategoryRepository.findBySlug(explicitSlug, tenantId);
+      if (existing) {
+        throw new Error("Ya existe una categoría con ese slug");
+      }
+    } else {
+      slug = await makeUniqueSlug(data.name, (candidate) =>
+        CategoryRepository.findBySlug(candidate, tenantId)
+      );
     }
 
-    const category = await CategoryRepository.create(data, tenantId);
+    const category = await CategoryRepository.create({ ...data, slug }, tenantId);
     return mapCategoryToDTO(category);
   }
 
@@ -64,14 +74,31 @@ export class CategoryService {
     data: UpdateCategoryDTO,
     tenantId: string
   ): Promise<CategoryDTO> {
-    if (data.slug) {
-      const existing = await CategoryRepository.findBySlug(data.slug, tenantId);
+    if (data.slug?.trim()) {
+      const existing = await CategoryRepository.findBySlug(data.slug.trim(), tenantId);
       if (existing && existing.id !== id) {
         throw new Error("Ya existe una categoría con ese slug");
       }
     }
 
-    const category = await CategoryRepository.update(tenantId, id, data);
+    // Sin slug explícito el nombre manda, igual que antes, pero con sufijo
+    // automático y sin poder empujarse a sí mismo.
+    const explicitSlug = data.slug?.trim();
+    const slug =
+      explicitSlug ??
+      (data.name
+        ? await makeUniqueSlug(
+            data.name,
+            (candidate) => CategoryRepository.findBySlug(candidate, tenantId),
+            id
+          )
+        : undefined);
+
+    const category = await CategoryRepository.update(
+      tenantId,
+      id,
+      { ...data, ...(slug ? { slug } : {}) }
+    );
 
     if (!category) {
       throw new Error("Category not found");

@@ -10,7 +10,6 @@ import { BusinessSettingsService } from "@/backend/services/business-settings.se
 import { UserService } from "@/backend/services/user.service";
 import { createAdminSession, clearAdminSession, requireAdmin } from "@/lib/admin-auth";
 import { getCurrentTenant } from "@/lib/current-tenant";
-import { makeSlug } from "@/backend/utils/slug";
 
 export interface LoginState {
   error?: string;
@@ -112,9 +111,8 @@ function imagesFrom(formData: FormData) {
 export async function createProductAction(formData: FormData) {
   return performAdminAction("/admin/productos", async (tenantId) => {
     const name = text(formData, "name");
-    await ProductService.create({
+    const created = await ProductService.create({
       name,
-      slug: makeSlug(text(formData, "slug") || name),
       description: text(formData, "description"),
       price: numberField(formData, "price"),
       stock: numberField(formData, "stock"),
@@ -122,8 +120,9 @@ export async function createProductAction(formData: FormData) {
       is_active: checked(formData, "is_active"),
       is_feature: checked(formData, "is_feature"),
     }, tenantId);
-    const product = await ProductService.getBySlug(makeSlug(text(formData, "slug") || name), tenantId);
-    if (product) await ProductService.update(tenantId, product.id, {}, imagesFrom(formData));
+    // El slug final lo decide el servicio, así que las imágenes se anexan al id devuelto
+    // y no a una re-consulta por slug, que ya no es calculable desde acá.
+    await ProductService.update(tenantId, created.id, {}, imagesFrom(formData));
   });
 }
 
@@ -135,7 +134,6 @@ export async function updateProductAction(formData: FormData) {
     const name = text(formData, "name");
     await ProductService.update(tenantId, id, {
       name,
-      slug: makeSlug(text(formData, "slug") || name),
       description: text(formData, "description"),
       price: numberField(formData, "price"),
       stock: numberField(formData, "stock"),
@@ -169,7 +167,6 @@ export async function createCategoryAction(formData: FormData) {
     const name = text(formData, "name");
     await CategoryService.create({
       name,
-      slug: makeSlug(text(formData, "slug") || name),
       image: optionalText(formData, "image"),
       is_active: checked(formData, "is_active"),
     }, tenantId);
@@ -182,7 +179,6 @@ export async function updateCategoryAction(formData: FormData) {
     const name = text(formData, "name");
     await CategoryService.update(id, {
       name,
-      slug: makeSlug(text(formData, "slug") || name),
       image: optionalText(formData, "image"),
       is_active: checked(formData, "is_active"),
     }, tenantId);

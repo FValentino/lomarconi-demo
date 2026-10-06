@@ -7,6 +7,7 @@ import {
 } from "@/backend/types/product.type";
 import { ProductImageService } from "@/backend/services/productImage.service";
 import { mapProductToDTO } from "@/backend/mappers/product.mapper";
+import { makeUniqueSlug } from "@/backend/utils/slug";
 
 export class ProductService {
   /* =========================
@@ -43,16 +44,24 @@ export class ProductService {
 
   static async create(data: CreateProductDTO, tenantId: string): Promise<ProductDTO> {
     if (!data.name?.trim()) throw new Error("El nombre del producto es obligatorio");
-    if (!data.slug?.trim()) throw new Error("El slug es obligatorio");
     if (data.price <= 0) throw new Error("El precio debe ser mayor a 0");
     if (data.sale !== undefined && data.sale !== null && (data.sale < 0 || data.sale >= 100)) {
       throw new Error("El descuento heredado debe estar entre 0% y 99,99%");
     }
 
-    const existing = await ProductRepository.findBySlug(data.slug, tenantId);
-    if (existing) throw new Error("Ya existe un producto con ese slug");
+    const explicitSlug = data.slug?.trim();
+    let slug = explicitSlug;
+    if (explicitSlug) {
+      // Un slug explícito conserva el contrato estricto para seeds y scripts.
+      const existing = await ProductRepository.findBySlug(explicitSlug, tenantId);
+      if (existing) throw new Error("Ya existe un producto con ese slug");
+    } else {
+      slug = await makeUniqueSlug(data.name, (candidate) =>
+        ProductRepository.findBySlug(candidate, tenantId)
+      );
+    }
 
-    const product = await ProductRepository.create(data, tenantId);
+    const product = await ProductRepository.create({ ...data, slug }, tenantId);
     return mapProductToDTO(product);
   }
 
@@ -60,12 +69,12 @@ export class ProductService {
       UPDATE
      ========================= */
 
-static async update(
-  tenantId: string,
-    id: string, 
+  static async update(
+    tenantId: string,
+    id: string,
     data: UpdateProductDTO,
     newImages: UploadedProductImage[] = [],
-  deletedImageIds: string[] = []
+    deletedImageIds: string[] = []
   ): Promise<ProductDTO> {
     if (!id) throw new Error("ID de producto inválido");
     if (data.price !== undefined && data.price <= 0) throw new Error("El precio debe ser mayor a 0");
@@ -73,14 +82,27 @@ static async update(
       throw new Error("El descuento heredado debe estar entre 0% y 99,99%");
     }
 
-    if (data.slug) {
-      const existing = await ProductRepository.findBySlug(data.slug, tenantId);
+    if (data.slug?.trim()) {
+      const existing = await ProductRepository.findBySlug(data.slug.trim(), tenantId);
       if (existing && existing.id !== id) {
         throw new Error("Ya existe un producto con ese slug");
       }
     }
 
-    await ProductRepository.update(id, data, tenantId);
+    // Sin slug explícito el nombre manda, igual que antes, pero con sufijo
+    // automático y sin poder empujarse a sí mismo.
+    const explicitSlug = data.slug?.trim();
+    const slug =
+      explicitSlug ??
+      (data.name
+        ? await makeUniqueSlug(
+            data.name,
+            (candidate) => ProductRepository.findBySlug(candidate, tenantId),
+            id
+          )
+        : undefined);
+
+    await ProductRepository.update(id, { ...data, ...(slug ? { slug } : {}) }, tenantId);
 
     // Manejar imágenes
     if (deletedImageIds.length > 0) {

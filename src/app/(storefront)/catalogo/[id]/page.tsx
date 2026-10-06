@@ -6,6 +6,7 @@ import { getProductAvailabilityText } from "@/features/catalogo/products";
 import { getPublicProductBySlug } from "@/features/catalogo/public-catalog";
 import { DiscountedPrice, DiscountFlag } from "@/features/catalogo/DiscountedPrice";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
+import { getPublicBusinessInfo } from "@/lib/business-info";
 import { buildWaLink } from "@/shared/whatsapp";
 
 export async function generateMetadata({ params }: PageProps<"/catalogo/[id]">): Promise<Metadata> {
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/catalogo/[id]">):
 
 export default async function ProductPage({ params }: PageProps<"/catalogo/[id]">) {
   const { id } = await params;
-  const product = await getPublicProductBySlug(id);
+  const [product, info] = await Promise.all([getPublicProductBySlug(id), getPublicBusinessInfo()]);
   if (!product) notFound();
 
   return (
@@ -46,7 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/catalogo/[id]"
             <p className="mt-3 text-sm font-medium text-ink/80">{getProductAvailabilityText(product)}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
-                href={buildWaLink(product.whatsappMessage)}
+                href={buildWaLink(product.whatsappMessage, info.whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center rounded-radius-button bg-primary px-5 py-2.5 font-medium text-on-primary hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

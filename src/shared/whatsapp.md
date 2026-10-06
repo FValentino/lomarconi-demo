@@ -6,26 +6,31 @@ component is a bug.
 
 ## Number resolution
 
-`waNumber` reads `NEXT_PUBLIC_WHATSAPP_NUMBER` at build time and falls back to a
-documented placeholder when unset, so the site renders without error in dev:
+`business_settings.whatsapp_number` is the source of truth. There is no env override — the admin
+panel is the only way to change it, so a number configured there can never drift from the one the
+storefront shows. The placeholder only keeps the CTA alive when the stored value is missing:
 
-| Source | Value used |
-| --- | --- |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` (`.env.local`) | digits-only strip of the value |
-| unset (no env file) | `DEFAULT_NUMBER = "5491100000000"` |
+| Order | Source | Value used |
+| --- | --- | --- |
+| 1 | `business_settings.whatsapp_number` (via `resolveWaNumber`) | digits-only strip of the stored value |
+| 2 | unset, blank or unreachable database | `DEFAULT_NUMBER = "5491100000000"` |
 
 Gotchas:
 
-- The value is inlined at build time — changing it requires a rebuild.
-- A variable that is set-but-empty (e.g. `NEXT_PUBLIC_WHATSAPP_NUMBER=`) keeps the empty
-  string as-is (`??` only falls back on `null`/`undefined`). Leave it unset or populated.
+- The stored value is read per request, so an admin edit needs no rebuild.
+- Blank counts as absent (`resolveWaNumber` trims and falls through), so clearing the field in
+  the admin panel degrades to the placeholder instead of producing a `wa.me` link with no number.
+- Callers that pass no explicit number get the placeholder. Server components that have the
+  stored value available must pass it: `buildWaLink(message, number)`, or
+  `buildWaLink(message, info.whatsappNumber)` from `getPublicBusinessInfo()`.
 
 ## API
 
 | Export | Signature | Purpose |
 | --- | --- | --- |
-| `waNumber` | `string` | resolved business number (raw env value or `DEFAULT_NUMBER`; sanitized inside `buildWaLink`) |
-| `buildWaLink(message)` | `(string) => string` | `https://wa.me/{digits}?text={encodeURIComponent(message)}` |
+| `waNumber` | `string` | `DEFAULT_NUMBER`; the default when no number is passed (sanitized inside `buildWaLink`) |
+| `resolveWaNumber(storedNumber?)` | `(string \| null \| undefined) => string` | stored value, else `waNumber` |
+| `buildWaLink(message, number?)` | `(string, string?) => string` | `https://wa.me/{digits}?text={encodeURIComponent(message)}` |
 | `waMessages` | `{ general, customOrder, product(name) }` | pre-composed Spanish templates |
 
 `buildWaLink` percent-encodes anything in the message, so accented Spanish (tildes,

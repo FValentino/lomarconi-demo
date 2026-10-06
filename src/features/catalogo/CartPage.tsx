@@ -10,7 +10,7 @@ import { useCart } from "@/features/catalogo/CartProvider";
 const CART_MESSAGE_PREFIX = "hola vengo desde la web y quiero consultar por estos productos: ";
 
 export function CartPage() {
-  const { items, setQuantity, removeItem } = useCart();
+  const { items, setQuantity, removeItem, whatsappNumber } = useCart();
   const itemsWithPrice = items.filter(
     ({ product }) => typeof product.priceFrom === "number" && product.priceFrom > 0,
   );
@@ -123,7 +123,7 @@ export function CartPage() {
                   Seguir viendo productos
                 </Link>
                 <a
-                  href={buildWaLink(orderMessage)}
+                  href={buildWaLink(orderMessage, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Consultar este carrito completo por WhatsApp"

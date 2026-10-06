@@ -1,11 +1,10 @@
 import { PrimaryButton } from "@/shared/Button";
 import { Reveal } from "@/shared/use-reveal";
-import { buildWaLink, waMessages } from "@/shared/whatsapp";
 
 // Promo band wiring the whatsapp-cta spec's customOrder template to a live
 // CTA (previously defined but never rendered). h2 on purpose: CatalogHero owns
 // the page's only h1. Button auto-adds target/rel for external https links.
-export function CustomOrderCta() {
+export function CustomOrderCta({ waHref }: { waHref: string }) {
   return (
     <section
       aria-labelledby="custom-order-heading"
@@ -25,7 +24,7 @@ export function CustomOrderCta() {
           </p>
           <Reveal className="mt-8">
             <PrimaryButton
-              href={buildWaLink(waMessages.customOrder)}
+              href={waHref}
               aria-label="Consultar por WhatsApp para encargar un diseño personalizado"
             >
               Encargar por WhatsApp

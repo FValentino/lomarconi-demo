@@ -16,7 +16,7 @@ export function CartDrawer({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const { items, subtotal, setQuantity, removeItem } = useCart();
+  const { items, subtotal, setQuantity, removeItem, whatsappNumber } = useCart();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -179,7 +179,7 @@ export function CartDrawer({
 
               <div className="mt-4">
                 <a
-                  href={buildWaLink(orderMessage)}
+                  href={buildWaLink(orderMessage, whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Consultar este carrito completo por WhatsApp"

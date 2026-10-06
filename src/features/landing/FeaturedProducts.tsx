@@ -9,7 +9,13 @@ import { productImages } from "@/features/landing/images";
 import type { Product } from "@/features/catalogo/products";
 import { ProductCard } from "@/features/catalogo/ProductCard";
 
-export function FeaturedProducts({ products }: { products?: Product[] }) {
+export function FeaturedProducts({
+  products,
+  whatsappNumber,
+}: {
+  products?: Product[];
+  whatsappNumber: string;
+}) {
   return (
     <Section
       headingId="featured-heading"
@@ -21,7 +27,7 @@ export function FeaturedProducts({ products }: { products?: Product[] }) {
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {products !== undefined ? products.map((product) => (
           <Reveal as="li" key={product.id}>
-            <ProductCard product={product} />
+            <ProductCard product={product} whatsappNumber={whatsappNumber} />
           </Reveal>
         )) : featuredProducts.map((product) => {
           const image = productImages[product.imageKey];

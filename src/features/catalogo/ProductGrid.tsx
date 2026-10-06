@@ -5,6 +5,7 @@ import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
 import type { Product } from "@/features/catalogo/products";
 import { ProductCard } from "@/features/catalogo/ProductCard";
+import { useCart } from "@/features/catalogo/CartProvider";
 
 type SortOption =
   | "alphabetical-asc"
@@ -32,6 +33,7 @@ function getPriceValue(product: Product) {
 }
 
 export function ProductGrid({ products }: { products: Product[] }) {
+  const { whatsappNumber } = useCart();
   const categories = ["Todos", ...new Set(products.map((product) => product.category))];
   const [search, setSearch] = useState(DEFAULT_FILTERS.search);
   const [sortOption, setSortOption] = useState<SortOption>(DEFAULT_FILTERS.sortOption);
@@ -364,7 +366,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => (
             <Reveal as="li" key={product.id}>
-              <ProductCard product={product} />
+              <ProductCard product={product} whatsappNumber={whatsappNumber} />
             </Reveal>
           ))}
         </ul>

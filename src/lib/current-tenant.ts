@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
@@ -12,7 +13,9 @@ export interface TenantLookup {
   reachable: boolean;
 }
 
-export async function lookupCurrentTenant(): Promise<TenantLookup> {
+// React.cache scopes the memo to one request: the storefront layout and every page resolve the
+// same tenant, and without this each of them would re-query the same row.
+export const lookupCurrentTenant = cache(async (): Promise<TenantLookup> => {
   // `headers()` stays outside the try because it throws Next.js control-flow errors (dynamic
   // bailouts, cache-scope violations) that must reach the framework, not be read as an outage.
   const requestHeaders = await headers();
@@ -25,7 +28,7 @@ export async function lookupCurrentTenant(): Promise<TenantLookup> {
     console.error(`[current-tenant] tenant lookup failed for host "${host}": ${message}`, error);
     return { tenant: null, reachable: false };
   }
-}
+});
 
 export async function getCurrentTenant(): Promise<BusinessSettingsDTO | null> {
   return (await lookupCurrentTenant()).tenant;

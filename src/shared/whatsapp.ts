@@ -1,8 +1,13 @@
-// Placeholder until NEXT_PUBLIC_WHATSAPP_NUMBER is set at deploy time (see .env.example)
+// Placeholder until business_settings supplies a real number. There is no env override: the
+// admin panel is the only way to change it, so a number can never drift from the configured one.
 const DEFAULT_NUMBER = "5491100000000";
 
-export const waNumber =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? DEFAULT_NUMBER;
+export const waNumber = DEFAULT_NUMBER;
+
+// business_settings.whatsapp_number is the source. The placeholder keeps the CTA working when
+// the row is missing, the field was cleared, or the database is unreachable.
+export const resolveWaNumber = (storedNumber?: string | null): string =>
+  storedNumber?.trim() || DEFAULT_NUMBER;
 
 export const buildWaLink = (message: string, number = waNumber) =>
   `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;

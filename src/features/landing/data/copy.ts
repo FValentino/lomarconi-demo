@@ -1,7 +1,4 @@
-import { buildWaLink, waMessages } from "@/shared/whatsapp";
 import type { ProductImageKey } from "@/features/landing/images";
-
-export const heroWhatsappLink = buildWaLink(waMessages.general);
 
 export interface CtaData {
   label: string;
@@ -14,11 +11,13 @@ export const hero = {
   heading: "Amigurumis tejidos a mano que cuentan historias",
   subcopy:
     "Creaciones únicas realizadas con dedicación, paciencia y amor para acompañar momentos especiales.",
-  ctas: [
+  // The WhatsApp href is a parameter, not a constant: it is resolved from business_settings per
+  // request, so a module-scope link would pin every CTA to the env/placeholder number.
+  ctas: (waHref: string): CtaData[] => [
     { label: "Ver catálogo", href: "/catalogo", variant: "primary" },
-    { label: "Consultar por WhatsApp", href: heroWhatsappLink, variant: "secondary" },
+    { label: "Consultar por WhatsApp", href: waHref, variant: "secondary" },
   ],
-} satisfies { heading: string; subcopy: string; ctas: CtaData[] };
+} satisfies { heading: string; subcopy: string; ctas: (waHref: string) => CtaData[] };
 
 export interface FeaturedProductData {
   id: string;
@@ -93,9 +92,18 @@ export const testimonialsSection: SectionCopyData = {
   title: "Historias que nos abrazan",
 };
 
+export const businessInfoSection: SectionCopyData = {
+  eyebrow: "Información del negocio",
+  title: "Horarios y ubicación",
+};
+
 export const finalCta = {
   // Heading verbatim from the spec
   heading: "¿Buscás un regalo único?",
   subcopy: "Contanos la idea y lo tejemos a mano, con dedicación, paciencia y amor.",
-  cta: { label: "Consultar por WhatsApp", href: heroWhatsappLink, variant: "primary" },
-} satisfies { heading: string; subcopy: string; cta: CtaData };
+  cta: (waHref: string): CtaData => ({
+    label: "Consultar por WhatsApp",
+    href: waHref,
+    variant: "primary",
+  }),
+} satisfies { heading: string; subcopy: string; cta: (waHref: string) => CtaData };

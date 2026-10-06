@@ -6,6 +6,7 @@ import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
 import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
 import { getPublicProducts } from "@/features/catalogo/public-catalog";
+import { getPublicBusinessInfo } from "@/lib/business-info";
 
 export const metadata: Metadata = {
   applicationName: "Abrazo de Oso",
@@ -52,13 +53,13 @@ export const metadata: Metadata = {
 };
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
-  const products = await getPublicProducts();
+  const [products, info] = await Promise.all([getPublicProducts(), getPublicBusinessInfo()]);
   return (
-    <CartProvider products={products}>
+    <CartProvider products={products} whatsappNumber={info.whatsappNumber}>
       <Navbar />
       {children}
       <CartDrawerController />
-      <FloatingWhatsApp />
+      <FloatingWhatsApp number={info.whatsappNumber} />
       {/* confirms JS pre-paint so .js .reveal can gate the hidden state (no-JS stays visible) */}
       <Script
         id="confirm-js"

@@ -5,33 +5,39 @@ import { FeaturedProducts } from "@/features/landing/FeaturedProducts";
 import { Process } from "@/features/landing/Process";
 import { Gallery } from "@/features/landing/Gallery";
 import { Testimonials } from "@/features/landing/Testimonials";
+import { BusinessInfo } from "@/features/landing/BusinessInfo";
 import { FinalCta } from "@/features/landing/FinalCta";
 import { getPublicPromotions } from "@/features/landing/public-content";
 import { getPublicProducts } from "@/features/catalogo/public-catalog";
+import { getPublicBusinessInfo } from "@/lib/business-info";
 import { requirePublicTenant } from "@/lib/current-tenant";
+import { buildWaLink, waMessages } from "@/shared/whatsapp";
 
 // Section order fixed by the landing-page spec (hero → ... → CTA final); Hero owns the only h1
 export default async function Home() {
   const tenant = await requirePublicTenant();
-  const [promotions, products] = await Promise.all([
+  const [promotions, products, info] = await Promise.all([
     getPublicPromotions(tenant?.id),
     getPublicProducts(tenant?.id),
+    getPublicBusinessInfo(),
   ]);
   const featuredProducts = process.env.DATABASE_URL
     ? products.filter((product) => product.isFeatured)
     : undefined;
+  const waHref = buildWaLink(waMessages.general, info.whatsappNumber);
   return (
     <main id="contenido" tabIndex={-1}>
-      <Hero />
+      <Hero waHref={waHref} />
       <Promociones promociones={promotions} />
       <BrandStory />
       {featuredProducts === undefined || featuredProducts.length > 0 ? (
-        <FeaturedProducts products={featuredProducts} />
+        <FeaturedProducts products={featuredProducts} whatsappNumber={info.whatsappNumber} />
       ) : null}
       <Process />
       <Gallery />
       <Testimonials />
-      <FinalCta />
+      <BusinessInfo businessHours={info.businessHours} address={info.address} />
+      <FinalCta waHref={waHref} socialLinks={info.socialLinks} />
     </main>
   );
 }

@@ -4,7 +4,7 @@ import { hero } from "@/features/landing/data/copy";
 import { heroImage } from "@/features/landing/images";
 
 // First section of the page — carries the document's only h1 (landing-page spec)
-export function Hero() {
+export function Hero({ waHref }: { waHref: string }) {
   return (
     <section aria-labelledby="hero-heading" className="texture-linen hero-cream">
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4  sm:px-6 py-8 lg:flex-row lg:items-center lg:gap-16 ">
@@ -19,7 +19,7 @@ export function Hero() {
             {hero.subcopy}
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            {hero.ctas.map((cta) =>
+            {hero.ctas(waHref).map((cta) =>
               cta.variant === "primary" ? (
                 <PrimaryButton key={cta.label} href={cta.href}>
                   {cta.label}

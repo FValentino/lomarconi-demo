@@ -1,11 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { buildWaLink } from "@/shared/whatsapp";
+import { buildWaLink, waNumber } from "@/shared/whatsapp";
 import { getProductAvailabilityText, type Product } from "@/features/catalogo/products";
 import { DiscountedPrice, DiscountFlag } from "@/features/catalogo/DiscountedPrice";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
 
-export function ProductCard({ product }: { product: Product }) {
+// Rendered from both the server-rendered landing grid and the client catalog grid, so the
+// resolved number arrives as a prop instead of through a context hook the server tree cannot read.
+export function ProductCard({
+  product,
+  whatsappNumber = waNumber,
+}: {
+  product: Product;
+  whatsappNumber?: string;
+}) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-radius-card border border-ink/10 bg-background shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
@@ -49,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
             Ver detalles
           </Link>
           <a
-            href={buildWaLink(product.whatsappMessage)}
+            href={buildWaLink(product.whatsappMessage, whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Consultar por WhatsApp: ${product.name}`}

@@ -1,0 +1,12 @@
+"use server";
+
+import { ImageUploadService } from "@/backend/services/imageUpload.service";
+import type { PresignedUpload, PresignedUploadRequest } from "@/backend/types/image-upload.type";
+import { requireAdmin } from "@/lib/admin-auth";
+
+export async function presignImageUploadAction(request: PresignedUploadRequest): Promise<PresignedUpload> {
+  // tenant_id comes from the session, never from the request body. ownerId is
+  // re-checked against that tenant before it reaches any object key.
+  const admin = await requireAdmin();
+  return ImageUploadService.createPresignedUpload(request, admin.tenant_id);
+}

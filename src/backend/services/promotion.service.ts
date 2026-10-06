@@ -24,6 +24,11 @@ export class PromotionService {
     return (await PromotionRepository.findAllForTenant(tenantId, activeOnly)).map(mapPromotionToDTO);
   }
 
+  static async getById(id: string, tenantId: string): Promise<PromotionDTO | null> {
+    const promotion = await PromotionRepository.findById(id, tenantId);
+    return promotion ? mapPromotionToDTO(promotion) : null;
+  }
+
   static async create(data: CreatePromotionDTO, tenantId: string): Promise<PromotionDTO> {
     validate(data);
     return mapPromotionToDTO(await PromotionRepository.create(data, tenantId));

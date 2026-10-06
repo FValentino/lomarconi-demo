@@ -18,6 +18,8 @@
     "db:show": "tsx scripts/db.ts show"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1146.0",
+    "@aws-sdk/s3-request-presigner": "^3.1146.0",
     "bcryptjs": "^3.0.3",
     "next": "16.3.5",
     "pg": "^8.23.1",

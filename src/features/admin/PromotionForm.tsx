@@ -3,6 +3,7 @@ import type { ProductDTO } from "@/backend/types/product.type";
 import type { PromotionDTO } from "@/backend/types/promotion.type";
 import { createPromotionAction, updatePromotionAction } from "@/app/admin/actions";
 import { AdminCheckbox, AdminField, AdminSelect, AdminSubmit, AdminTextArea } from "@/features/admin/AdminComponents";
+import { ImageUploader } from "@/features/admin/image-upload/ImageUploader";
 
 export function PromotionForm({ promotion, categories, products }: {
   promotion?: PromotionDTO;
@@ -19,10 +20,16 @@ export function PromotionForm({ promotion, categories, products }: {
         <AdminField label="Enlace" name="href" defaultValue={promotion?.href ?? "/catalogo"} required />
         <AdminField label="Orden" name="sort_order" type="number" min={0} step={1} defaultValue={promotion?.sort_order ?? 0} required />
         <AdminField label="Descuento automático (%)" name="discount_percent" type="number" min={0} max={99.99} step={0.01} defaultValue={promotion?.discount_percent ?? 0} required />
-        <AdminField label="Imagen (URL)" name="image_url" defaultValue={promotion?.image_url} />
         <AdminField label="Texto alternativo de imagen" name="image_alt" defaultValue={promotion?.image_alt} />
         <AdminSelect label="Categoría relacionada (opcional)" name="category_id" defaultValue={promotion?.category_id ?? ""} options={[{ value: "", label: "Sin categoría" }, ...categories.map((category) => ({ value: category.id, label: category.name }))]} />
       </div>
+      <ImageUploader
+        target="promotion"
+        ownerId={promotion?.id}
+        multiple={false}
+        legend="Imagen de la promoción"
+        initialUrls={promotion?.image_url ? [promotion.image_url] : []}
+      />
       <fieldset className="rounded-lg border border-ink/15 p-4">
         <legend className="px-1 text-sm font-semibold text-ink">Productos incluidos en el descuento</legend>
         {products.length === 0 ? <p className="text-sm text-ink/65">Creá productos antes de asociarlos.</p> : (

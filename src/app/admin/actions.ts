@@ -111,11 +111,13 @@ function checked(formData: FormData, key: string) {
 }
 
 function imagesFrom(formData: FormData) {
+  const representative = optionalText(formData, "image_representative_url");
   return text(formData, "image_urls")
     .split(/\r?\n/)
     .map((url) => url.trim())
     .filter(Boolean)
-    .map((url, index) => ({ url, is_representative: index === 0 }));
+    // Sin elección explícita manda la primera, como antes.
+    .map((url, index) => ({ url, is_representative: representative ? url === representative : index === 0 }));
 }
 
 export async function createProductAction(formData: FormData) {

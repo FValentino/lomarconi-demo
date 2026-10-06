@@ -2,6 +2,7 @@ import type { CategoryDTO } from "@/backend/types/category.type";
 import type { ProductDTO } from "@/backend/types/product.type";
 import { createProductAction, updateProductAction } from "@/app/admin/actions";
 import { AdminCheckbox, AdminField, AdminSelect, AdminSubmit, AdminTextArea } from "@/features/admin/AdminComponents";
+import { ImageUploader } from "@/features/admin/image-upload/ImageUploader";
 
 export function ProductForm({ categories, product, compact = false }: {
   categories: CategoryDTO[];
@@ -9,7 +10,7 @@ export function ProductForm({ categories, product, compact = false }: {
   compact?: boolean;
 }) {
   const action = product ? updateProductAction : createProductAction;
-  const imageUrls = product?.product_images.map((image) => image.url).join("\n") ?? "";
+  const representative = product?.product_images.find((image) => image.is_representative);
 
   return (
     <form action={action} className="space-y-4">
@@ -27,7 +28,14 @@ export function ProductForm({ categories, product, compact = false }: {
         />
       </div>
       <AdminTextArea label="Descripción" name="description" defaultValue={product?.description} rows={compact ? 2 : 3} />
-      <AdminTextArea label="URLs de imágenes, una por línea" name="image_urls" defaultValue={imageUrls} rows={2} placeholder="https://…" />
+      <ImageUploader
+        target="product"
+        ownerId={product?.id}
+        multiple
+        legend="Imágenes del producto"
+        initialUrls={product?.product_images.map((image) => image.url)}
+        initialRepresentativeUrl={representative?.url}
+      />
       <div className="flex flex-wrap gap-x-5 gap-y-1">
         <AdminCheckbox label="Visible en el catálogo" name="is_active" defaultChecked={product?.is_active ?? true} />
         <AdminCheckbox label="Destacado" name="is_feature" defaultChecked={product?.is_feature} />

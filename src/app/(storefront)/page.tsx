@@ -8,9 +8,11 @@ import { Testimonials } from "@/features/landing/Testimonials";
 import { BusinessInfo } from "@/features/landing/BusinessInfo";
 import { FinalCta } from "@/features/landing/FinalCta";
 import { getPublicPromotions } from "@/features/landing/public-content";
+import { buildSiteJsonLd } from "@/features/landing/seo";
 import { getPublicProducts } from "@/features/catalogo/public-catalog";
 import { getPublicBusinessInfo } from "@/lib/business-info";
 import { requirePublicTenant } from "@/lib/current-tenant";
+import { JsonLd } from "@/shared/seo/JsonLd";
 import { buildWaLink, waMessages } from "@/shared/whatsapp";
 
 // Section order fixed by the landing-page spec (hero → ... → CTA final); Hero owns the only h1
@@ -27,6 +29,7 @@ export default async function Home() {
   const waHref = buildWaLink(waMessages.general, info.whatsappNumber);
   return (
     <main id="contenido" tabIndex={-1}>
+      <JsonLd data={buildSiteJsonLd(info)} />
       <Hero waHref={waHref} />
       <Promociones promociones={promotions} />
       <BrandStory />

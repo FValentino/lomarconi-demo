@@ -13,6 +13,7 @@ export interface SocialLink {
 }
 
 export interface PublicBusinessInfo {
+  businessName: string;
   whatsappNumber: string;
   socialLinks: SocialLink[];
   businessHours: string | null;
@@ -21,7 +22,9 @@ export interface PublicBusinessInfo {
 
 // Instagram keeps the homepage link it always shipped; Facebook has no historical default, so a
 // store with no configured page produces no link at all rather than an anchor that goes nowhere.
-const INSTAGRAM_HOME_URL = "https://www.instagram.com/";
+export const INSTAGRAM_HOME_URL = "https://www.instagram.com/";
+
+const DEFAULT_BUSINESS_NAME = "Abrazo de Oso";
 
 const firstNonBlank = (
   ...candidates: (string | null | undefined)[]
@@ -48,6 +51,7 @@ function resolveSocialLinks(settings: BusinessSettingsDTO | null): SocialLink[] 
 }
 
 const fallback: PublicBusinessInfo = {
+  businessName: DEFAULT_BUSINESS_NAME,
   whatsappNumber: resolveWaNumber(null),
   socialLinks: resolveSocialLinks(null),
   businessHours: null,
@@ -69,6 +73,7 @@ export const getPublicBusinessInfo = cache(async (): Promise<PublicBusinessInfo>
 
     const settings = await BusinessSettingsService.get(tenant.id);
     return {
+      businessName: settings.business_name.trim() || DEFAULT_BUSINESS_NAME,
       whatsappNumber: resolveWaNumber(settings.whatsapp_number),
       socialLinks: resolveSocialLinks(settings),
       businessHours: settings.business_hours?.trim() || null,

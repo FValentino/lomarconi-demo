@@ -7,12 +7,15 @@ import { getPublicProductBySlug } from "@/features/catalogo/public-catalog";
 import { DiscountedPrice, DiscountFlag } from "@/features/catalogo/DiscountedPrice";
 import { AddToCartButton } from "@/features/catalogo/AddToCartButton";
 import { getPublicBusinessInfo } from "@/lib/business-info";
+import { buildProductJsonLd, buildProductMetadata } from "@/features/catalogo/seo";
+import { JsonLd } from "@/shared/seo/JsonLd";
 import { buildWaLink } from "@/shared/whatsapp";
 
 export async function generateMetadata({ params }: PageProps<"/catalogo/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const product = await getPublicProductBySlug(id);
-  return { title: product?.name ?? "Producto", description: product?.description };
+  const [product, info] = await Promise.all([getPublicProductBySlug(id), getPublicBusinessInfo()]);
+  if (!product) return { title: "Producto" };
+  return buildProductMetadata(product, info.businessName);
 }
 
 export default async function ProductPage({ params }: PageProps<"/catalogo/[id]">) {
@@ -22,6 +25,7 @@ export default async function ProductPage({ params }: PageProps<"/catalogo/[id]"
 
   return (
     <main id="contenido" tabIndex={-1}>
+      <JsonLd data={buildProductJsonLd(product, info.businessName)} />
       <section aria-labelledby="product-heading" className="py-12 sm:py-16">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="relative">

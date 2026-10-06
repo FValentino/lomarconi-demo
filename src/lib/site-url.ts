@@ -7,3 +7,12 @@ export function getSiteUrl(): URL {
 
   return new URL(hasProtocol ? configuredUrl : `${protocol}://${configuredUrl}`);
 }
+
+// Stored image paths arrive in two shapes: an R2 public URL or a local route. The Metadata API
+// resolves relative values against metadataBase, but JSON-LD has no such base, so anything
+// heading into structured data goes through here first.
+export function resolveSiteUrl(pathOrUrl: string): string {
+  return /^https?:\/\//i.test(pathOrUrl)
+    ? pathOrUrl
+    : new URL(pathOrUrl, getSiteUrl()).toString();
+}

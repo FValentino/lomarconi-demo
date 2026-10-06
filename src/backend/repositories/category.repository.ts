@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { Category } from "@/backend/entities/Category";
 import {
   CreateCategoryDTO,
@@ -7,8 +7,7 @@ import {
 
 export class CategoryRepository {
   private static async getRepo() {
-    const db = await getDatabase();
-    return db.getRepository(Category);
+    return getScopedRepo(Category);
   }
 
   // =========================

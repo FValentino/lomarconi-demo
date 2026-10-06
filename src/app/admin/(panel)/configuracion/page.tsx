@@ -1,4 +1,5 @@
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { BusinessSettingsForm } from "@/features/admin/BusinessSettingsForm";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -7,7 +8,7 @@ export default async function AdminSettingsPage({ searchParams }: {
 }) {
   const admin = await requireAdmin();
   const [settings, query] = await Promise.all([
-    BusinessSettingsService.get(admin.tenant_id),
+    withTenant(admin.tenant_id, () => BusinessSettingsService.get(admin.tenant_id)),
     searchParams,
   ]);
   return (

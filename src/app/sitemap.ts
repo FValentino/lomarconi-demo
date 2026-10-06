@@ -10,7 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/catalogo",
     "/carrito",
-    "/admin/login",
   ].map((route) => ({
     url: new URL(route, siteUrl).toString(),
     lastModified: new Date(),

@@ -3,7 +3,7 @@ export type ErrorCode =
   | "AUTH_USER_DISABLED"
   | "AUTH_CONFIG_MISSING"
   | "AUTH_FORBIDDEN"
-  // Reserved for a future zod migration: no throw site emits it yet.
+  // Input-schema failures are safe to show after being reduced to the first issue.
   | "VALIDATION_FAILED"
   | "NOT_FOUND"
   | "CONFLICT"

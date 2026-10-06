@@ -3,6 +3,9 @@ import { AppError } from "@/backend/errors/app-error";
 import { UserRepository } from "@/backend/repositories/user.repository";
 import { UserRole } from "@/backend/entities/user-role";
 import type { UserDTO } from "@/backend/types/user.type";
+import { withTenant } from "@/backend/db/tenant-scope";
+import { AdminLoginRateLimitService } from "@/backend/services/admin-login-rate-limit.service";
+import { loginInputSchema, parseInput } from "@/backend/validation/input";
 
 function mapUser(user: NonNullable<Awaited<ReturnType<typeof UserRepository.findById>>>): UserDTO {
   return {
@@ -28,23 +31,37 @@ export class UserService {
   }
 
   static async login(email: string, password: string, tenantId: string) {
-    const user = await UserRepository.findByEmail(email, tenantId);
+    const credentials = parseInput(loginInputSchema, { email, password });
+    const attempt = await withTenant(tenantId, async () => {
+      const allowed = await AdminLoginRateLimitService.consume(tenantId, credentials.email);
+      return {
+        allowed,
+        user: allowed ? await UserRepository.findByEmail(credentials.email, tenantId) : null,
+      };
+    });
 
+    if (!attempt.allowed) {
+      throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
+    }
+
+    const user = attempt.user;
     if (!user) {
       throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
     }
 
     if (!user.is_active || user.role !== UserRole.ADMIN) {
-      throw new AppError("AUTH_USER_DISABLED", "Usuario deshabilitado", { expose: true });
+      throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
     }
 
-    const passwordMatch = await bcrypt.compare(password, user.password);
+    const passwordMatch = await bcrypt.compare(credentials.password, user.password);
 
     if (!passwordMatch) {
       // Same code and message as the unknown-email branch on purpose: a different message would
       // tell an attacker which emails exist.
       throw new AppError("AUTH_INVALID_CREDENTIALS", "Credenciales inválidas", { expose: true });
     }
+
+    await withTenant(tenantId, () => AdminLoginRateLimitService.clear(tenantId, credentials.email));
 
     return {
       id: user.id,

@@ -3,6 +3,8 @@ import "server-only";
 import { connection } from "next/server";
 import { PromotionService } from "@/backend/services/promotion.service";
 import { lookupCurrentTenant } from "@/lib/current-tenant";
+import { withTenant } from "@/backend/db/tenant-scope";
+import { isSafePromotionHref } from "@/backend/validation/input";
 
 export interface PublicPromotion {
   id: string | number;
@@ -56,14 +58,17 @@ export async function getPublicPromotions(tenantId?: string): Promise<PublicProm
     }
     if (!resolvedTenantId) return [];
 
-    return (await PromotionService.getAllForTenant(resolvedTenantId, true)).map((promotion) => ({
+    const promotions = await withTenant(resolvedTenantId, () =>
+      PromotionService.getAllForTenant(resolvedTenantId, true)
+    );
+    return promotions.map((promotion) => ({
       id: promotion.id,
       title: promotion.title,
       description: promotion.description,
       detail: promotion.detail,
       imageUrl: promotion.image_url,
       imageAlt: promotion.image_alt ?? "",
-      href: promotion.href,
+      href: isSafePromotionHref(promotion.href) ? promotion.href : "/catalogo",
       ctaText: promotion.cta_text,
       discountPercent: promotion.discount_percent,
     }));

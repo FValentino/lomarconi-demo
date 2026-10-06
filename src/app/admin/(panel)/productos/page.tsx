@@ -1,5 +1,6 @@
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { ProductManagement } from "@/features/admin/ProductManagement";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -7,11 +8,13 @@ export default async function AdminProductsPage({ searchParams }: {
   searchParams: Promise<{ notice?: string | string[]; error?: string | string[] }>;
 }) {
   const admin = await requireAdmin();
-  const [products, categories, query] = await Promise.all([
-    ProductService.getAll(admin.tenant_id),
-    CategoryService.getAll(admin.tenant_id),
-    searchParams,
-  ]);
+  const [products, categories] = await withTenant(admin.tenant_id, async () =>
+    Promise.all([
+      ProductService.getAll(admin.tenant_id),
+      CategoryService.getAll(admin.tenant_id),
+    ])
+  );
+  const query = await searchParams;
   return (
     <ProductManagement
       products={products}

@@ -1,16 +1,19 @@
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
 import { PromotionService } from "@/backend/services/promotion.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { AdminPageHeader, AdminPanel } from "@/features/admin/AdminComponents";
 import { requireAdmin } from "@/lib/admin-auth";
 
 export default async function AdminHome() {
   const admin = await requireAdmin();
-  const [products, categories, promotions] = await Promise.all([
-    ProductService.getAll(admin.tenant_id),
-    CategoryService.getAll(admin.tenant_id),
-    PromotionService.getAllForTenant(admin.tenant_id),
-  ]);
+  const [products, categories, promotions] = await withTenant(admin.tenant_id, async () =>
+    Promise.all([
+      ProductService.getAll(admin.tenant_id),
+      CategoryService.getAll(admin.tenant_id),
+      PromotionService.getAllForTenant(admin.tenant_id),
+    ])
+  );
   const stats = [
     { label: "Productos activos", value: products.filter((item) => item.is_active).length, total: products.length },
     { label: "Categorías", value: categories.filter((item) => item.is_active).length, total: categories.length },

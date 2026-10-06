@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getOwnerDatabase } from "@/lib/data-source";
 import { UserService } from "@/backend/services/user.service";
 import { BusinessSettingsRepository } from "@/backend/repositories/business-settings.repository";
 
@@ -12,7 +12,7 @@ async function main() {
   const name = process.env.ADMIN_NAME ?? null;
   if (!email || !password) throw new Error("Configura ADMIN_EMAIL y ADMIN_PASSWORD antes de crear el administrador");
 
-  const dataSource = await getDatabase();
+  const dataSource = await getOwnerDatabase();
   try {
     const domain = process.env.ADMIN_TENANT_DOMAIN ?? "localhost";
     const tenant = await BusinessSettingsRepository.getByDomain(domain);

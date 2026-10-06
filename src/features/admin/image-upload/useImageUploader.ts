@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { presignImageUploadAction } from "@/app/admin/upload-actions";
-import type { ImageUploadTarget } from "@/backend/types/image-upload.type";
-
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+import { MAX_IMAGE_BYTES, type ImageUploadTarget } from "@/backend/types/image-upload.type";
 
 export interface UploaderItem {
   id: string;
@@ -105,6 +103,7 @@ export function useImageUploader({
           ownerId: ownerId ?? null,
           filename: file.name,
           contentType: file.type,
+          fileSize: file.size,
         });
         await uploadWithProgress(signed.uploadUrl, file, file.type, (percent) => patchItem(id, { progress: percent }));
         patchItem(id, { status: "ready", progress: 100, url: signed.publicUrl });
@@ -134,8 +133,8 @@ export function useImageUploader({
   const addUrl = useCallback(
     (rawUrl: string) => {
       const url = rawUrl.trim();
-      if (!/^https?:\/\//i.test(url)) {
-        setMessage("La URL debe empezar con http:// o https://");
+      if (!/^https:\/\//i.test(url)) {
+        setMessage("La URL debe empezar con https://");
         return;
       }
       const external: UploaderItem = {

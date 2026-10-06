@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
-import { getDatabase } from "@/lib/data-source";
+import { getOwnerDatabase } from "@/lib/data-source";
 import { BusinessSettings } from "@/backend/entities/BusinessSettings";
 import { UserRole } from "@/backend/entities/user-role";
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
@@ -13,13 +13,17 @@ import { UserService } from "@/backend/services/user.service";
 import { UserRepository } from "@/backend/repositories/user.repository";
 import { ProductRepository } from "@/backend/repositories/product.repository";
 import { PromotionRepository } from "@/backend/repositories/promotion.repository";
+import { runRlsChecks, runTenantScopeChecks } from "./helpers/tenant-scope-checks";
 
 async function main() {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("Definí DATABASE_URL para ejecutar la prueba contra una base de prueba");
+  if (!process.env.DATABASE_URL_OWNER && !process.env.DATABASE_URL) {
+    throw new Error("Definí DATABASE_URL (o DATABASE_URL_OWNER) para ejecutar la prueba contra una base de prueba");
+  }
+  if (!process.env.DATABASE_URL_APP) {
+    throw new Error("Definí DATABASE_URL_APP con el DSN de abrazo_app para ejecutar las pruebas RLS");
   }
 
-  const database = await getDatabase();
+  const database = await getOwnerDatabase();
   const tenantIds: string[] = [];
   const suffix = randomUUID();
 
@@ -36,7 +40,12 @@ async function main() {
     if (Number(requiredTenantColumns[0]?.count) !== 5) {
       throw new Error("Aplicá primero scripts/migrations/20261005_tenant_isolation.sql en la base de prueba");
     }
-
+    const rateLimitTable = await database.query(
+      `SELECT to_regclass('public.admin_login_rate_limits') AS table_name`,
+    ) as Array<{ table_name: string | null }>;
+    if (!rateLimitTable[0]?.table_name) {
+      throw new Error("Aplicá la migración AdminLoginRateLimit20261006000000 antes de ejecutar este test");
+    }
     const settingsRepository = database.getRepository(BusinessSettings);
     const tenantA = await settingsRepository.save(settingsRepository.create({
       domain: `tenant-a-${suffix}.tenant-test.invalid`,
@@ -182,8 +191,27 @@ async function main() {
       role: UserRole.ADMIN,
       tenant_id: tenantB.id,
     });
+    const scopeFixtures = {
+      tenantAId: tenantA.id,
+      tenantBId: tenantB.id,
+      categoryBId: categoryB.id,
+      productAId: productA.id,
+      productBId: productB.id,
+      productSlug,
+    };
+    await runTenantScopeChecks(database, scopeFixtures);
+    await runRlsChecks(scopeFixtures);
+
     assert.equal((await UserService.login(email, password, tenantA.id)).tenant_id, tenantA.id);
     assert.equal((await UserService.login(email, password, tenantB.id)).tenant_id, tenantB.id);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await assert.rejects(UserService.login(email, "wrong-password", tenantA.id), /Credenciales inválidas/);
+    }
+    await assert.rejects(
+      UserService.login(email, password, tenantA.id),
+      /Credenciales inválidas/,
+      "the account bucket must reject attempts after five logins without revealing the limiter state",
+    );
 
     assert.equal(await BusinessSettingsService.resolveByHost(`missing-${suffix}.tenant-test.invalid`), null);
     console.info("Tenant isolation integration checks passed.");

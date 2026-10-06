@@ -8,6 +8,7 @@ import {
 import { ProductImageService } from "@/backend/services/productImage.service";
 import { mapProductToDTO } from "@/backend/mappers/product.mapper";
 import { makeUniqueSlug } from "@/backend/utils/slug";
+import { parseInput, productCreateSchema, productImagesSchema, productUpdateSchema } from "@/backend/validation/input";
 
 export class ProductService {
   /* =========================
@@ -43,11 +44,7 @@ export class ProductService {
      ========================= */
 
   static async create(data: CreateProductDTO, tenantId: string): Promise<ProductDTO> {
-    if (!data.name?.trim()) throw new Error("El nombre del producto es obligatorio");
-    if (data.price <= 0) throw new Error("El precio debe ser mayor a 0");
-    if (data.sale !== undefined && data.sale !== null && (data.sale < 0 || data.sale >= 100)) {
-      throw new Error("El descuento heredado debe estar entre 0% y 99,99%");
-    }
+    data = parseInput(productCreateSchema, data);
 
     const explicitSlug = data.slug?.trim();
     let slug = explicitSlug;
@@ -76,11 +73,9 @@ export class ProductService {
     newImages: UploadedProductImage[] = [],
     deletedImageIds: string[] = []
   ): Promise<ProductDTO> {
+    data = parseInput(productUpdateSchema, data);
+    newImages = parseInput(productImagesSchema, newImages);
     if (!id) throw new Error("ID de producto inválido");
-    if (data.price !== undefined && data.price <= 0) throw new Error("El precio debe ser mayor a 0");
-    if (data.sale !== undefined && data.sale !== null && (data.sale < 0 || data.sale >= 100)) {
-      throw new Error("El descuento heredado debe estar entre 0% y 99,99%");
-    }
 
     if (data.slug?.trim()) {
       const existing = await ProductRepository.findBySlug(data.slug.trim(), tenantId);

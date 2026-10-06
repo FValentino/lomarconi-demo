@@ -1,6 +1,7 @@
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
 import { PromotionService } from "@/backend/services/promotion.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { PromotionManagement } from "@/features/admin/PromotionManagement";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -8,12 +9,14 @@ export default async function AdminPromotionsPage({ searchParams }: {
   searchParams: Promise<{ notice?: string | string[]; error?: string | string[] }>;
 }) {
   const admin = await requireAdmin();
-  const [promotions, categories, products, query] = await Promise.all([
-    PromotionService.getAllForTenant(admin.tenant_id),
-    CategoryService.getAll(admin.tenant_id),
-    ProductService.getAll(admin.tenant_id),
-    searchParams,
-  ]);
+  const [promotions, categories, products] = await withTenant(admin.tenant_id, async () =>
+    Promise.all([
+      PromotionService.getAllForTenant(admin.tenant_id),
+      CategoryService.getAll(admin.tenant_id),
+      ProductService.getAll(admin.tenant_id),
+    ])
+  );
+  const query = await searchParams;
   return (
     <PromotionManagement
       promotions={promotions}

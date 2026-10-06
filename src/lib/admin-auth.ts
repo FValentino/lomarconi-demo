@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { AppError } from "@/backend/errors/app-error";
 import { UserService } from "@/backend/services/user.service";
 import { UserRole } from "@/backend/entities/user-role";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { getCurrentTenant } from "@/lib/current-tenant";
 import type { UserDTO } from "@/backend/types/user.type";
 
@@ -60,7 +61,7 @@ export async function getAdminUser(): Promise<(UserDTO & { tenant_id: string }) 
     const session = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as SessionPayload;
     if (!session.userId || typeof session.userId !== "string" || session.expiresAt <= Math.floor(Date.now() / 1000)) return null;
 
-    const user = await UserService.getById(session.userId, tenant.id);
+    const user = await withTenant(tenant.id, () => UserService.getById(session.userId, tenant.id));
     if (!user || user.tenant_id !== tenant.id || !user.is_active || user.role !== UserRole.ADMIN) return null;
     return user as UserDTO & { tenant_id: string };
   } catch {

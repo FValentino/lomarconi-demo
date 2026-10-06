@@ -10,6 +10,7 @@ import { BusinessSettingsService } from "@/backend/services/business-settings.se
 import { UserService } from "@/backend/services/user.service";
 import { createAdminSession, clearAdminSession, requireAdmin } from "@/lib/admin-auth";
 import { getCurrentTenant } from "@/lib/current-tenant";
+import { withTenant } from "@/backend/db/tenant-scope";
 
 export interface LoginState {
   error?: string;
@@ -28,6 +29,8 @@ function loginFailureMessage(error: unknown): string {
     case "AUTH_INVALID_CREDENTIALS":
     case "AUTH_USER_DISABLED":
       return toUserMessage(error, SERVER_UNREACHABLE);
+    case "VALIDATION_FAILED":
+      return toUserMessage(error, "Revisá los datos ingresados.");
     case "AUTH_CONFIG_MISSING":
       return MISSING_AUTH_SECRET;
     default:
@@ -38,7 +41,6 @@ function loginFailureMessage(error: unknown): string {
 export async function loginAction(_previous: LoginState, formData: FormData): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) return { error: "Ingresá email y contraseña." };
 
   try {
     const tenant = await getCurrentTenant();
@@ -47,7 +49,7 @@ export async function loginAction(_previous: LoginState, formData: FormData): Pr
     await createAdminSession(admin.id);
   } catch (error) {
     const reason = isAppError(error) ? error.code : error instanceof Error ? error.name : typeof error;
-    console.error(`[loginAction] login failed for "${email}": ${reason}`, error);
+    console.error(`[loginAction] login failed: ${reason}`, error);
     return { error: loginFailureMessage(error) };
   }
 
@@ -72,9 +74,9 @@ async function performAdminAction(
   const admin = await requireAdmin();
   let message = "Cambios guardados.";
   try {
-    await task(admin.tenant_id);
+    await withTenant(admin.tenant_id, () => task(admin.tenant_id));
   } catch (error) {
-    message = error instanceof Error ? error.message : "No se pudo completar la operación.";
+    message = toUserMessage(error, "No se pudo completar la operación. Revisá los datos e intentá de nuevo.");
     redirect(`${errorPath}?error=${encodeURIComponent(message)}`);
   }
   revalidatePath(path);

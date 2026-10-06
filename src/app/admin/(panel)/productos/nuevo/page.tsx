@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CategoryService } from "@/backend/services/category.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { AdminLinkButton, AdminNotice, AdminPanel, AdminPageHeader } from "@/features/admin/AdminComponents";
 import { ProductForm } from "@/features/admin/ProductForm";
 import { requireAdmin } from "@/lib/admin-auth";
@@ -9,7 +10,7 @@ export default async function NewProductPage({ searchParams }: {
 }) {
   const admin = await requireAdmin();
   const [categories, query] = await Promise.all([
-    CategoryService.getAll(admin.tenant_id),
+    withTenant(admin.tenant_id, () => CategoryService.getAll(admin.tenant_id)),
     searchParams,
   ]);
   const error = Array.isArray(query.error) ? query.error[0] : query.error;

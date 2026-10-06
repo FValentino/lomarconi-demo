@@ -19,7 +19,7 @@ export const lookupCurrentTenant = cache(async (): Promise<TenantLookup> => {
   // `headers()` stays outside the try because it throws Next.js control-flow errors (dynamic
   // bailouts, cache-scope violations) that must reach the framework, not be read as an outage.
   const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+  const host = requestHeaders.get("host")?.trim() || requestHeaders.get("x-forwarded-host")?.trim() || null;
 
   try {
     return { tenant: await BusinessSettingsService.resolveByHost(host), reachable: true };

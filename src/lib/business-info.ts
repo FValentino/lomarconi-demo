@@ -6,6 +6,8 @@ import { BusinessSettingsService } from "@/backend/services/business-settings.se
 import type { BusinessSettingsDTO } from "@/backend/types/business-settings.type";
 import { resolveWaNumber } from "@/shared/whatsapp";
 import { lookupCurrentTenant } from "@/lib/current-tenant";
+import { withTenant } from "@/backend/db/tenant-scope";
+import { safeHttpsUrl } from "@/backend/validation/input";
 
 export interface SocialLink {
   label: string;
@@ -47,7 +49,7 @@ function resolveSocialLinks(settings: BusinessSettingsDTO | null): SocialLink[] 
       href: firstNonBlank(settings?.facebook_url),
     },
   ];
-  return links.filter((link): link is SocialLink => Boolean(link.href));
+  return links.filter((link): link is SocialLink => Boolean(link.href && safeHttpsUrl(link.href)));
 }
 
 const fallback: PublicBusinessInfo = {
@@ -71,7 +73,7 @@ export const getPublicBusinessInfo = cache(async (): Promise<PublicBusinessInfo>
     // way the catalog and promotions readers degrade.
     if (!reachable || !tenant) return fallback;
 
-    const settings = await BusinessSettingsService.get(tenant.id);
+    const settings = await withTenant(tenant.id, () => BusinessSettingsService.get(tenant.id));
     return {
       businessName: settings.business_name.trim() || DEFAULT_BUSINESS_NAME,
       whatsappNumber: resolveWaNumber(settings.whatsapp_number),

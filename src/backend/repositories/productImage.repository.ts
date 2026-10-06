@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { ProductImage } from "@/backend/entities/ProductImage";
 import { Product } from "@/backend/entities/Product";
 import { DeepPartial, In } from "typeorm";
@@ -7,8 +7,7 @@ import type { CreateProductImageDTO } from "@/backend/types/product-image.type";
 
 export class ProductImageRepository {
   private static async getRepo() {
-    const db = await getDatabase();
-    return db.getRepository(ProductImage);
+    return getScopedRepo(ProductImage);
   }
 
   static async findByProductId(productId: string, tenantId: string): Promise<ProductImage[]> {

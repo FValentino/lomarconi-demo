@@ -6,6 +6,7 @@ import type { Product } from "@/features/catalogo/products";
 import { products as fallbackProducts } from "@/features/catalogo/products";
 import { waMessages } from "@/shared/whatsapp";
 import { lookupCurrentTenant } from "@/lib/current-tenant";
+import { withTenant } from "@/backend/db/tenant-scope";
 
 export async function getPublicProducts(tenantId?: string): Promise<Product[]> {
   await connection();
@@ -22,7 +23,7 @@ export async function getPublicProducts(tenantId?: string): Promise<Product[]> {
     }
     if (!resolvedTenantId) return [];
 
-    const rows = await ProductService.getAllForTenant(resolvedTenantId);
+    const rows = await withTenant(resolvedTenantId, () => ProductService.getAllForTenant(resolvedTenantId));
     return rows.filter((product) => product.is_active).map((product) => {
       const localProduct = fallbackProducts.find((entry) => entry.id === product.slug);
       const image = product.product_images.find((entry) => entry.is_representative) ?? product.product_images[0];

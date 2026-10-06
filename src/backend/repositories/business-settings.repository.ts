@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { BusinessSettings } from "@/backend/entities/BusinessSettings";
 import type { UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
 
@@ -16,7 +16,7 @@ export function normalizeDomain(domain: string): string {
 
 export class BusinessSettingsRepository {
   private static async getRepo() {
-    return (await getDatabase()).getRepository(BusinessSettings);
+    return getScopedRepo(BusinessSettings);
   }
 
   static async get(tenantId: string): Promise<BusinessSettings> {

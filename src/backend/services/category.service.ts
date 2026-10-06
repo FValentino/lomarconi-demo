@@ -9,6 +9,7 @@ import {
   CategoryDTO,
 } from "@/backend/types/category.type";
 import { makeUniqueSlug } from "@/backend/utils/slug";
+import { categoryCreateSchema, categoryUpdateSchema, parseInput } from "@/backend/validation/input";
 
 
 export class CategoryService {
@@ -48,6 +49,7 @@ export class CategoryService {
   // CREATE
   // =========================
   static async create(data: CreateCategoryDTO, tenantId: string): Promise<CategoryDTO> {
+    data = parseInput(categoryCreateSchema, data);
     const explicitSlug = data.slug?.trim();
     let slug = explicitSlug;
     if (explicitSlug) {
@@ -74,6 +76,7 @@ export class CategoryService {
     data: UpdateCategoryDTO,
     tenantId: string
   ): Promise<CategoryDTO> {
+    data = parseInput(categoryUpdateSchema, data);
     if (data.slug?.trim()) {
       const existing = await CategoryRepository.findBySlug(data.slug.trim(), tenantId);
       if (existing && existing.id !== id) {

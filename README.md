@@ -1,6 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the Abrazo de Oso storefront and administration app, built with Next.js.
 
-## Getting Started
+## Security rollout
+
+Admin login attempts are limited per tenant and normalized email in PostgreSQL. Before deploying a
+version containing this feature, apply `scripts/migrations/20261006_admin_login_rate_limits.sql` in
+Supabase SQL Editor as the database owner. Do not use `npm run db:migrate` on a database whose
+schema migrations were provisioned outside TypeORM's migration history: that command also attempts
+to run legacy initial-schema migrations.
+
+Keep `DATABASE_URL_OWNER` configured for migrations and tooling, and use the restricted
+`abrazo_app` connection for `DATABASE_URL`. `src/proxy.ts` adds a CSP nonce and security headers,
+and performs an early admin-route redirect; the admin layout and each server action still verify
+the signed session independently.
+
+## Getting started
 
 First, run the development server:
 

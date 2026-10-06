@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo, runTransaction } from "@/backend/db/tenant-scope";
 import { Product } from "@/backend/entities/Product";
 import { Category } from "@/backend/entities/Category";
 import {
@@ -11,8 +11,7 @@ import { mapToListDTO } from "../mappers/product.mapper";
 
 export class ProductRepository {
   private static async getRepo() {
-    const db = await getDatabase();
-    return db.getRepository(Product);
+    return getScopedRepo(Product);
   }
 
   /* =========================
@@ -134,9 +133,7 @@ export class ProductRepository {
     mode: "PERCENTAGE" | "FIXED";
     value: number;
   }) {
-    const db = await getDatabase();
-    
-    return await db.transaction(async (manager) => {
+    return runTransaction(async (manager) => {
       // En TypeORM no hay un "multiply" directo en el .update() de repo
       // La forma más eficiente es mediante QueryBuilder
       const query = manager.createQueryBuilder()

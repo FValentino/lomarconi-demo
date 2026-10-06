@@ -1,4 +1,5 @@
 import { CategoryService } from "@/backend/services/category.service";
+import { withTenant } from "@/backend/db/tenant-scope";
 import { CategoryManagement } from "@/features/admin/CategoryManagement";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -7,7 +8,7 @@ export default async function AdminCategoriesPage({ searchParams }: {
 }) {
   const admin = await requireAdmin();
   const [categories, query] = await Promise.all([
-    CategoryService.getAllWithProducts(admin.tenant_id),
+    withTenant(admin.tenant_id, () => CategoryService.getAllWithProducts(admin.tenant_id)),
     searchParams,
   ]);
   return (

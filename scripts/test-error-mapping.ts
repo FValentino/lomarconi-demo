@@ -34,6 +34,9 @@ async function main() {
   assert.equal(configMissing.code, "AUTH_CONFIG_MISSING");
   assert.equal(toUserMessage(configMissing, FALLBACK), "AUTH_SECRET debe tener al menos 32 caracteres");
 
+  const validation = new AppError("VALIDATION_FAILED", "El enlace debe ser HTTPS.", { expose: true });
+  assert.equal(toUserMessage(validation, FALLBACK), "El enlace debe ser HTTPS.");
+
   console.info("Error mapping checks passed.");
 }
 

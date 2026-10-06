@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo, runTransaction } from "@/backend/db/tenant-scope";
 import { Promotion } from "@/backend/entities/Promotion";
 import { Product } from "@/backend/entities/Product";
 import { Category } from "@/backend/entities/Category";
@@ -7,7 +7,7 @@ import { In, type Repository } from "typeorm";
 
 export class PromotionRepository {
   private static async getRepo() {
-    return (await getDatabase()).getRepository(Promotion);
+    return getScopedRepo(Promotion);
   }
 
   static async findAllForTenant(tenantId: string, activeOnly = false): Promise<Promotion[]> {
@@ -33,9 +33,8 @@ export class PromotionRepository {
   }
 
   static async create(data: CreatePromotionDTO, tenantId: string): Promise<Promotion> {
-    const db = await getDatabase();
     const { product_ids, ...fields } = data;
-    return db.transaction(async (manager) => {
+    return runTransaction(async (manager) => {
       const products = await this.findProducts(manager.getRepository(Product), product_ids, tenantId);
       if (fields.category_id) {
         const category = await manager.getRepository(Category).findOne({
@@ -53,9 +52,8 @@ export class PromotionRepository {
   }
 
   static async update(id: string, data: UpdatePromotionDTO, tenantId: string): Promise<Promotion | null> {
-    const db = await getDatabase();
     const { product_ids, ...fields } = data;
-    return db.transaction(async (manager) => {
+    return runTransaction(async (manager) => {
       const repo = manager.getRepository(Promotion);
       const promotion = await repo
         .createQueryBuilder("promotion")

@@ -1,10 +1,9 @@
-import { getDatabase } from "@/lib/data-source";
+import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { User } from "@/backend/entities/User";
 
 export class UserRepository {
   private static async getRepo() {
-    const db = await getDatabase();
-    return db.getRepository(User);
+    return getScopedRepo(User);
   }
 
   static async findByEmail(email: string, tenantId: string) {

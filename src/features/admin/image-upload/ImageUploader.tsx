@@ -23,7 +23,7 @@ export function ImageUploader({
   initialUrls = [],
   initialRepresentativeUrl,
 }: ImageUploaderProps) {
-  const { items, message, representativeUrl, readyUrls, addFiles, addUrl, remove, setRepresentativeUrl } = useImageUploader({
+  const { items, message, representativeUrl, readyUrls, addFiles, addUrl, remove, move, setRepresentativeUrl } = useImageUploader({
     target,
     ownerId,
     multiple,
@@ -52,13 +52,17 @@ export function ImageUploader({
 
       {items.length > 0 ? (
         <ul className="mt-3 grid gap-2">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <ImageUploaderRow
               key={item.id}
               item={item}
               canPromote={multiple}
+              canMoveUp={multiple && item.status === "ready" && index > 0}
+              canMoveDown={multiple && item.status === "ready" && index < items.length - 1}
               isRepresentative={item.url === representativeUrl}
               onPromote={() => setRepresentativeUrl(item.url)}
+              onMoveUp={() => move(item.id, "up")}
+              onMoveDown={() => move(item.id, "down")}
               onRemove={() => remove(item.id)}
             />
           ))}

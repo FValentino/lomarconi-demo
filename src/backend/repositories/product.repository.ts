@@ -30,11 +30,17 @@ export class ProductRepository {
       .leftJoinAndSelect("product.product_images", "image", "image.tenant_id = :tenantId", { tenantId })
       .leftJoinAndSelect("product.category", "category", "category.tenant_id = :tenantId", { tenantId })
       .leftJoinAndSelect("product.promotions", "promotion", "promotion.tenant_id = :tenantId", { tenantId })
-      .where("product.tenant_id = :tenantId", { tenantId });
+      .where("product.tenant_id = :tenantId", { tenantId })
+      // product.id stays primary; image sort_order is only a tiebreak within
+      // each product's rows. The id tiebreak keeps rows sharing sort_order 0
+      // deterministic instead of shuffled by Postgres.
+      .orderBy("product.id", "DESC")
+      .addOrderBy("image.sort_order", "ASC")
+      .addOrderBy("image.id", "ASC");
   }
 
   static async findAllForTenant(tenantId: string): Promise<Product[]> {
-    return (await this.tenantQuery(tenantId)).orderBy("product.id", "DESC").getMany();
+    return (await this.tenantQuery(tenantId)).getMany();
   }
 
   static async findById(id: string, tenantId: string): Promise<Product | null> {

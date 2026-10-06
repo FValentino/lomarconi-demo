@@ -18,6 +18,9 @@ export class ProductImage {
   @Column({ type: "boolean", default: false, nullable: true })
   is_representative: boolean | null;
 
+  @Column("int", { default: 0 })
+  sort_order: number;
+
   @ManyToOne(() => Product, (product: Product) => product.product_images, {
     onDelete: "CASCADE",
     onUpdate: "NO ACTION"

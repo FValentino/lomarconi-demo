@@ -12,13 +12,19 @@ const STATUS_LABEL: Record<UploaderItem["status"], string> = {
   error: "Error",
 };
 
-export function ImageUploaderRow({ item, isRepresentative, canPromote, onPromote, onRemove }: {
+export function ImageUploaderRow({ item, isRepresentative, canPromote, canMoveUp, canMoveDown, onPromote, onMoveUp, onMoveDown, onRemove }: {
   item: UploaderItem;
   isRepresentative: boolean;
   canPromote: boolean;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
   onPromote: () => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
   onRemove: () => void;
 }) {
+  const moveButtonClass = "grid size-6 shrink-0 place-items-center rounded-md border border-ink/20 text-xs font-medium text-ink hover:bg-secondary/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent";
+
   return (
     <li className="flex items-center gap-3 rounded-lg border border-ink/10 bg-white p-2">
       <img
@@ -44,6 +50,28 @@ export function ImageUploaderRow({ item, isRepresentative, canPromote, onPromote
           <input type="radio" name="representative_choice" checked={isRepresentative} onChange={onPromote} className="size-4 accent-ink" />
           Representativa
         </label>
+      ) : null}
+      {canPromote ? (
+        <div className="flex shrink-0 flex-col gap-1">
+          <button
+            type="button"
+            onClick={onMoveUp}
+            disabled={!canMoveUp}
+            aria-label={`Mover ${item.label} arriba`}
+            className={moveButtonClass}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            onClick={onMoveDown}
+            disabled={!canMoveDown}
+            aria-label={`Mover ${item.label} abajo`}
+            className={moveButtonClass}
+          >
+            ↓
+          </button>
+        </div>
       ) : null}
       <button
         type="button"

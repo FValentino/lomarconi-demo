@@ -13,12 +13,18 @@ export class ProductImageRepository {
 
   static async findByProductId(productId: string, tenantId: string): Promise<ProductImage[]> {
     const repo = await this.getRepo();
-    return await repo.find({ where: { product_id: productId, tenant_id: tenantId } });
+    return await repo.find({
+      where: { product_id: productId, tenant_id: tenantId },
+      order: { sort_order: "ASC", id: "ASC" },
+    });
   }
 
   static async findByProductIds(productIds: string[], tenantId: string): Promise<ProductImage[]> {
     const repo = await this.getRepo();
-    return await repo.find({ where: { product_id: In(productIds), tenant_id: tenantId } });
+    return await repo.find({
+      where: { product_id: In(productIds), tenant_id: tenantId },
+      order: { sort_order: "ASC", id: "ASC" },
+    });
   }
 
   static async createMany(images: CreateProductImageDTO[], tenantId: string) {
@@ -32,8 +38,30 @@ export class ProductImageRepository {
       throw new Error("Una o más imágenes hacen referencia a productos de otra tienda");
     }
 
+    // Append, not incoming-array index: existing rows were backfilled to
+    // 0..n-1 per product, so index-based offsets would collide and interleave.
+    const maxRows = await repo
+      .createQueryBuilder("image")
+      .select("image.product_id", "product_id")
+      .addSelect("MAX(image.sort_order)", "max_sort_order")
+      .where("image.product_id IN (:...productIds)", { productIds })
+      .andWhere("image.tenant_id = :tenantId", { tenantId })
+      .groupBy("image.product_id")
+      .getRawMany<{ product_id: string; max_sort_order: string | null }>();
+
+    const nextOffsets = new Map<string, number>(productIds.map((productId) => [productId, 0]));
+    for (const row of maxRows) {
+      nextOffsets.set(row.product_id, Number(row.max_sort_order ?? -1) + 1);
+    }
+
     // En TypeORM, create() puede recibir un array y save() lo persiste eficientemente
-    const newImages = repo.create(images.map((image) => ({ ...image, tenant_id: tenantId })) as DeepPartial<ProductImage>[]);
+    const newImages = repo.create(
+      images.map((image) => {
+        const offset = nextOffsets.get(image.product_id) ?? 0;
+        nextOffsets.set(image.product_id, offset + 1);
+        return { ...image, tenant_id: tenantId, sort_order: offset };
+      }) as DeepPartial<ProductImage>[]
+    );
     return await repo.save(newImages);
   }
 

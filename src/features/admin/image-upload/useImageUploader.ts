@@ -172,6 +172,18 @@ export function useImageUploader({
     [items]
   );
 
+  const move = useCallback((id: string, direction: "up" | "down") => {
+    setItems((current) => {
+      const fromIndex = current.findIndex((item) => item.id === id);
+      const toIndex = direction === "up" ? fromIndex - 1 : fromIndex + 1;
+      if (fromIndex < 0 || toIndex < 0 || toIndex >= current.length) return current;
+      const next = [...current];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return next;
+    });
+  }, []);
+
   return {
     items,
     message,
@@ -180,6 +192,7 @@ export function useImageUploader({
     addFiles,
     addUrl,
     remove,
+    move,
     setRepresentativeUrl,
   };
 }

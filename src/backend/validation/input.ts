@@ -108,16 +108,46 @@ export const businessSettingsUpdateSchema = z.object({
   business_name: z.string().trim().min(1, "El nombre del negocio es obligatorio.").max(200),
   whatsapp_number: z.string().regex(/^\+?[\d\s()-]{8,20}$/, "El número de WhatsApp no es válido.").nullable(),
   instagram_url: z.string().trim().refine(safeHttpsUrl, "Las redes sociales deben usar una URL HTTPS.").nullable(),
+  show_instagram: z.boolean(),
   facebook_url: z.string().trim().refine(safeHttpsUrl, "Las redes sociales deben usar una URL HTTPS.").nullable(),
+  show_facebook: z.boolean(),
   business_hours: z.string().max(2000).nullable(),
   address: z.string().max(1000).nullable(),
   description: z.string().max(10_000).nullable(),
 });
 
 export const imageUploadInputSchema = z.object({
-  target: z.enum(["product", "promotion"]),
+  target: z.enum(["product", "promotion", "home"]),
   ownerId: z.uuid("Identificador de imagen inválido.").nullable().optional(),
   filename: z.string().trim().min(1).max(255),
   contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]),
   fileSize: z.number().int().min(1).max(MAX_IMAGE_BYTES, "Las imágenes no pueden superar los 8 MB."),
 });
+
+const homeContentImageValueSchema = z.string().trim().max(2048)
+  .refine((value) => value === "" || isSafeImageUrl(value), "La imagen debe usar una ruta interna o una URL HTTPS.");
+
+export const homeContentItemSchema = z.object({
+  titulo: z.string().trim().min(1, "El título es obligatorio.").max(200),
+  contenido: z.string().max(10_000),
+  imagen: homeContentImageValueSchema,
+});
+
+export const homeContentSectionListSchema = z.array(homeContentItemSchema)
+  .min(1, "Agregá al menos un elemento.");
+
+const homeContentGalleryItemSchema = z.object({
+  titulo: z.string().trim().max(200),
+  contenido: z.string().max(10_000),
+  imagen: z.string().trim().min(1, "Cada imagen de la galería es obligatoria.").max(2048)
+    .refine(isSafeImageUrl, "La imagen debe usar una ruta interna o una URL HTTPS."),
+});
+
+/** The admin saves ONE section per submit, so validation takes `{ section, data }`. */
+export const homeContentSectionSchema = z.discriminatedUnion("section", [
+  z.object({ section: z.literal("brandStory"), data: homeContentItemSchema }),
+  z.object({ section: z.literal("finalCta"), data: homeContentItemSchema }),
+  z.object({ section: z.literal("process"), data: homeContentSectionListSchema.max(6, "El proceso puede tener hasta 6 pasos.") }),
+  z.object({ section: z.literal("testimonials"), data: homeContentSectionListSchema.max(12, "Podés publicar hasta 12 testimonios.") }),
+  z.object({ section: z.literal("gallery"), data: z.array(homeContentGalleryItemSchema).min(1, "Agregá al menos una imagen.").max(30, "La galería puede tener hasta 30 imágenes.") }),
+]);

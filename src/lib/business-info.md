@@ -7,7 +7,14 @@ Resolves the storefront-wide configuration the owner edits in the admin panel
 
 Cross-cutting like `current-tenant.ts`: the landing, the catalog and the cart all need the same
 values, and none of them should own the resolution rules. Every fallback chain in the storefront
-is defined in this one file, so "where does this value come from" always has one answer.
+is defined here or in `social-links.ts`, so "where does this value come from" always has one answer.
+
+## Social links
+
+The pure link-resolution rules (`resolveSocialLinks`, `SocialLink`, `INSTAGRAM_HOME_URL`) live in
+`social-links.ts` — a module with no `server-only`/react/next imports — so
+`scripts/test-social-links.ts` (`npm run test:social-links`) can exercise them from a plain node
+script. `business-info.ts` re-exports `SocialLink` and `INSTAGRAM_HOME_URL` for existing callers.
 
 ## Fallback order
 
@@ -16,6 +23,11 @@ is defined in this one file, so "where does this value come from" always has one
 | `whatsappNumber` | `business_settings.whatsapp_number` | `DEFAULT_NUMBER` placeholder |
 | `socialLinks[].href` | `instagram_url` / `facebook_url` | Instagram only: `https://www.instagram.com/` |
 | `businessHours` / `address` | stored value | `null`, so the caller hides the UI |
+
+A network is rendered only when its visibility toggle is on: `show_instagram` / `show_facebook`
+(`business_settings`, both `DEFAULT true`). A missing/undefined value counts as on, so stores that
+predate the columns keep their current behavior. Toggling a network off hides it from the storefront
+entirely, even when a URL is filled; toggling on keeps the fallback semantics above.
 
 The admin panel is the only override — there is no env var. A number configured there can never
 drift from the one the storefront shows. The hardcoded defaults exist only to keep the WhatsApp

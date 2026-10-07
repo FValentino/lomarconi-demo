@@ -1,13 +1,14 @@
-import Image from "next/image";
 import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
-import { howWeWorkImages } from "@/features/landing/images";
-import {
-  processSection,
-  processSteps,
-} from "@/features/landing/data/copy";
+import { processSection } from "@/features/landing/data/copy";
+import { LandingImage } from "@/features/landing/LandingImage";
+import type { PublicProcessStep } from "@/features/landing/public-home-content";
 
-export function Process() {
+interface ProcessProps {
+  steps: PublicProcessStep[];
+}
+
+export function Process({ steps }: ProcessProps) {
   return (
     <Section
       headingId="process-heading"
@@ -17,15 +18,16 @@ export function Process() {
       align="center"
     >
       <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {processSteps.map((step) => (
+        {steps.map((step) => (
           <Reveal as="li" key={step.id}>
             <article className="h-full overflow-hidden rounded bg-secondary/30">
               <div className="w-full p-2 relative aspect-[3/2]">
-                <Image
-                  src={howWeWorkImages[step.id].src}
-                  alt={howWeWorkImages[step.id].alt}
+                <LandingImage
+                  src={step.image.src}
+                  alt={step.image.alt}
+                  aspect={step.image.aspect}
                   className="w-full object-cover rounded"
-                  style={{ aspectRatio: howWeWorkImages[step.id].aspect }}
+                  style={{ aspectRatio: step.image.aspect }}
                 />
                 <div className="absolute inset-2 bg-black/60 rounded">
                   <p className="flex h-full items-center justify-center font-display text-5xl font-semibold text-white">
@@ -38,10 +40,10 @@ export function Process() {
                   {step.step}
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-ink">
-                  {step.title}
+                  {step.titulo}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">
-                  {step.description}
+                  {step.contenido}
                 </p>
               </div>
             </article>

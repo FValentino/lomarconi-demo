@@ -13,6 +13,8 @@ interface ImageUploaderProps {
   legend: string;
   initialUrls?: string[];
   initialRepresentativeUrl?: string;
+  /** Overrides the hidden-input name so several uploaders can coexist in one form. */
+  inputName?: string;
 }
 
 export function ImageUploader({
@@ -22,6 +24,7 @@ export function ImageUploader({
   legend,
   initialUrls = [],
   initialRepresentativeUrl,
+  inputName,
 }: ImageUploaderProps) {
   const { items, message, representativeUrl, readyUrls, addFiles, addUrl, remove, move, setRepresentativeUrl } = useImageUploader({
     target,
@@ -95,11 +98,11 @@ export function ImageUploader({
 
       {multiple ? (
         <>
-          <input type="hidden" name="image_urls" value={readyUrls.join("\n")} readOnly />
-          <input type="hidden" name="image_representative_url" value={representativeUrl} readOnly />
+          <input type="hidden" name={inputName ?? "image_urls"} value={readyUrls.join("\n")} readOnly />
+          <input type="hidden" name={inputName ? `${inputName}_representative` : "image_representative_url"} value={representativeUrl} readOnly />
         </>
       ) : (
-        <input type="hidden" name="image_url" value={readyUrls[0] ?? ""} readOnly />
+        <input type="hidden" name={inputName ?? "image_url"} value={readyUrls[0] ?? ""} readOnly />
       )}
     </fieldset>
   );

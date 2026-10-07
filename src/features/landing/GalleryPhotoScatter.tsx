@@ -1,9 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Reveal } from "@/shared/use-reveal";
-import { gallery } from "@/features/landing/data/gallery";
+import { LandingImage, type LandingImageSrc } from "@/features/landing/LandingImage";
+
+export interface GalleryScatterItem {
+  id: string;
+  src: LandingImageSrc;
+  alt: string;
+  aspect: string;
+}
+
+interface GalleryPhotoScatterProps {
+  items: GalleryScatterItem[];
+}
 
 const scatterTransforms = [
   "translate(-3px, 10px) rotate(-3deg)",
@@ -23,10 +33,10 @@ const scatterTransforms = [
   "translate(-2px, -7px) rotate(-2deg)",
 ];
 
-export function GalleryPhotoScatter() {
+export function GalleryPhotoScatter({ items }: GalleryPhotoScatterProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const activeItem = activeIndex === null ? null : gallery[activeIndex];
+  const activeItem = activeIndex === null ? null : items[activeIndex];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -38,13 +48,13 @@ export function GalleryPhotoScatter() {
 
   function showPrevious() {
     setActiveIndex((index) =>
-      index === null ? gallery.length - 1 : (index - 1 + gallery.length) % gallery.length,
+      index === null ? items.length - 1 : (index - 1 + items.length) % items.length,
     );
   }
 
   function showNext() {
     setActiveIndex((index) =>
-      index === null ? 0 : (index + 1) % gallery.length,
+      index === null ? 0 : (index + 1) % items.length,
     );
   }
 
@@ -65,21 +75,22 @@ export function GalleryPhotoScatter() {
         as="ul"
         className="grid list-none grid-cols-[repeat(3,minmax(0,28vw))] items-start justify-center gap-x-0 gap-y-0 pb-12 pt-2 sm:grid-cols-[repeat(4,minmax(0,11rem))] lg:grid-cols-[repeat(5,minmax(0,11rem))]"
       >
-        {gallery.map((item, index) => (
+        {items.map((item, index) => (
           <li key={item.id} className="relative -mb-14 min-w-0 sm:-mb-16 lg:-mb-20">
             <button
               type="button"
-              aria-label={`Ampliar imagen ${index + 1} de ${gallery.length}`}
+              aria-label={`Ampliar imagen ${index + 1} de ${items.length}`}
               onClick={() => setActiveIndex(index)}
               className="relative left-1/2 block w-[104%] -translate-x-1/2 rounded-sm border border-black/5 bg-[#fffdf8] p-1.5 pb-5 text-left shadow-[0_6px_12px_rgba(48,35,25,0.18)] transition-transform duration-300 ease-in-out hover:z-50 hover:scale-105 focus-visible:z-50 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               style={{
                 transform: scatterTransforms[index % scatterTransforms.length],
-                zIndex: (index * 7) % gallery.length + 1,
+                zIndex: (index * 7) % items.length + 1,
               }}
             >
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
+              <LandingImage
+                src={item.src}
+                alt={item.alt}
+                aspect={item.aspect}
                 className="aspect-[4/5] w-full object-cover"
                 sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
               />
@@ -111,15 +122,16 @@ export function GalleryPhotoScatter() {
             </button>
 
             <figure className="min-w-0 rounded-sm border border-black/10 bg-[#fffdf8] p-2 pb-8 shadow-2xl sm:p-4 sm:pb-12">
-              <Image
-                src={activeItem.image.src}
-                alt={activeItem.image.alt}
+              <LandingImage
+                src={activeItem.src}
+                alt={activeItem.alt}
+                aspect={activeItem.aspect}
                 className="mx-auto block max-h-[78dvh] w-auto max-w-[calc(96vw-7rem)] object-contain sm:max-w-[calc(96vw-10rem)]"
                 sizes="(min-width: 640px) 75vw, 70vw"
                 priority
               />
               <figcaption className="pt-2 text-center text-xs text-ink/70 sm:pt-3 sm:text-sm">
-                {activeIndex + 1} / {gallery.length}
+                {activeIndex + 1} / {items.length}
               </figcaption>
             </figure>
 

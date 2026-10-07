@@ -14,7 +14,7 @@ import { imageUploadInputSchema, parseInput } from "@/backend/validation/input";
 const PRESIGN_TTL_SECONDS = 300;
 const MAX_BASE_LENGTH = 60;
 const PENDING_SEGMENT = "pendiente";
-const ROOTS: Record<ImageUploadTarget, string> = { product: "productos", promotion: "promociones" };
+const ROOTS: Record<ImageUploadTarget, string> = { product: "productos", promotion: "promociones", home: "inicio" };
 
 const ALLOWED_CONTENT_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -45,6 +45,16 @@ function sanitizeFilename(original: string, extension: string): string {
 
 async function buildPrefix(target: ImageUploadTarget, ownerId: string | null, tenantId: string): Promise<string> {
   const root = ROOTS[target];
+
+  // The home content row carries no per-image id, so the ownerId is the tenant id itself and
+  // the object path gets a stable "home" segment under that tenant.
+  if (target === "home") {
+    if (ownerId && ownerId !== tenantId) {
+      throw new Error("El contenido de inicio no pertenece a esta tienda.");
+    }
+    if (ownerId) return `${root}/${tenantId}/home`;
+    return `${root}/${tenantId}/${PENDING_SEGMENT}/${uniqueSegment()}`;
+  }
 
   if (ownerId) {
     if (target === "product") {

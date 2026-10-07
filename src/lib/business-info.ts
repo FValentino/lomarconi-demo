@@ -3,16 +3,14 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
-import type { BusinessSettingsDTO } from "@/backend/types/business-settings.type";
 import { resolveWaNumber } from "@/shared/whatsapp";
 import { lookupCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
-import { safeHttpsUrl } from "@/backend/validation/input";
+import { resolveSocialLinks, type SocialLink } from "@/lib/social-links";
 
-export interface SocialLink {
-  label: string;
-  href: string;
-}
+// The pure link-resolution rules live in social-links.ts (no server-only/react imports) so
+// scripts/test-social-links.ts can exercise them from a plain node script.
+export { INSTAGRAM_HOME_URL, type SocialLink } from "@/lib/social-links";
 
 export interface PublicBusinessInfo {
   businessName: string;
@@ -22,35 +20,7 @@ export interface PublicBusinessInfo {
   address: string | null;
 }
 
-// Instagram keeps the homepage link it always shipped; Facebook has no historical default, so a
-// store with no configured page produces no link at all rather than an anchor that goes nowhere.
-export const INSTAGRAM_HOME_URL = "https://www.instagram.com/";
-
 const DEFAULT_BUSINESS_NAME = "Abrazo de Oso";
-
-const firstNonBlank = (
-  ...candidates: (string | null | undefined)[]
-): string | undefined => {
-  for (const candidate of candidates) {
-    const trimmed = candidate?.trim();
-    if (trimmed) return trimmed;
-  }
-  return undefined;
-};
-
-function resolveSocialLinks(settings: BusinessSettingsDTO | null): SocialLink[] {
-  const links = [
-    {
-      label: "Instagram",
-      href: firstNonBlank(settings?.instagram_url, INSTAGRAM_HOME_URL),
-    },
-    {
-      label: "Facebook",
-      href: firstNonBlank(settings?.facebook_url),
-    },
-  ];
-  return links.filter((link): link is SocialLink => Boolean(link.href && safeHttpsUrl(link.href)));
-}
 
 const fallback: PublicBusinessInfo = {
   businessName: DEFAULT_BUSINESS_NAME,

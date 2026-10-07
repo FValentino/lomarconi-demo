@@ -8,16 +8,18 @@ import { ProductService } from "@/backend/services/product.service";
 import { ProductImageService } from "@/backend/services/productImage.service";
 import { PromotionService } from "@/backend/services/promotion.service";
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
+import { HomeContentService } from "@/backend/services/home-content.service";
 import { UserService } from "@/backend/services/user.service";
 import { createAdminSession, clearAdminSession, requireAdmin } from "@/lib/admin-auth";
 import { getCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
+import { homeContentSectionInput } from "@/app/admin/home-content-form-data";
 
 export interface LoginState {
   error?: string;
 }
 
-type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion";
+type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion" | "/admin/inicio";
 type AdminCreatePath = "/admin/productos/nuevo" | "/admin/categorias/nuevo" | "/admin/promociones/nuevo";
 
 const SERVER_UNREACHABLE = "No pudimos conectar con el servidor. Intentá de nuevo en un momento.";
@@ -180,7 +182,6 @@ export async function createCategoryAction(formData: FormData) {
     const name = text(formData, "name");
     await CategoryService.create({
       name,
-      image: optionalText(formData, "image"),
       is_active: checked(formData, "is_active"),
     }, tenantId);
   }, { errorPath: "/admin/categorias/nuevo" });
@@ -192,7 +193,6 @@ export async function updateCategoryAction(formData: FormData) {
     const name = text(formData, "name");
     await CategoryService.update(id, {
       name,
-      image: optionalText(formData, "image"),
       is_active: checked(formData, "is_active"),
     }, tenantId);
   });
@@ -263,10 +263,19 @@ export async function updateBusinessSettingsAction(formData: FormData) {
       business_name: text(formData, "business_name"),
       whatsapp_number: whatsapp?.replace(/\s/g, "") ?? null,
       instagram_url: optionalText(formData, "instagram_url"),
+      show_instagram: checked(formData, "show_instagram"),
       facebook_url: optionalText(formData, "facebook_url"),
+      show_facebook: checked(formData, "show_facebook"),
       business_hours: optionalText(formData, "business_hours"),
       address: optionalText(formData, "address"),
       description: optionalText(formData, "description"),
     });
+  });
+}
+
+export async function updateHomeContentSectionAction(formData: FormData) {
+  return performAdminAction("/admin/inicio", async (tenantId) => {
+    const { section, data } = homeContentSectionInput(formData);
+    await HomeContentService.updateSection(tenantId, section, data);
   });
 }

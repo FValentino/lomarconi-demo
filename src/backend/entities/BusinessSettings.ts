@@ -20,8 +20,14 @@ export class BusinessSettings {
   @Column("varchar", { nullable: true })
   instagram_url: string | null;
 
+  @Column("boolean", { default: true })
+  show_instagram: boolean;
+
   @Column("varchar", { nullable: true })
   facebook_url: string | null;
+
+  @Column("boolean", { default: true })
+  show_facebook: boolean;
 
   @Column("text", { nullable: true })
   business_hours: string | null;

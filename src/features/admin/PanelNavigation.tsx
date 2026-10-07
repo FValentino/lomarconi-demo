@@ -10,6 +10,7 @@ const links = [
   { href: "/admin/productos", label: "Productos" },
   { href: "/admin/categorias", label: "Categorías" },
   { href: "/admin/promociones", label: "Promociones" },
+  { href: "/admin/inicio", label: "Inicio" },
   { href: "/admin/configuracion", label: "Negocio" },
 ];
 

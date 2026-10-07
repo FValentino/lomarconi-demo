@@ -5,7 +5,9 @@ export interface BusinessSettingsDTO {
   business_name: string;
   whatsapp_number: string | null;
   instagram_url: string | null;
+  show_instagram: boolean;
   facebook_url: string | null;
+  show_facebook: boolean;
   business_hours: string | null;
   address: string | null;
   description: string | null;

@@ -1,9 +1,13 @@
 import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
-import { testimonials } from "@/features/landing/data/testimonials";
 import { testimonialsSection } from "@/features/landing/data/copy";
+import type { PublicTestimonial } from "@/features/landing/public-home-content";
 
-export function Testimonials() {
+interface TestimonialsProps {
+  testimonials: PublicTestimonial[];
+}
+
+export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <Section
       headingId="testimonials-heading"

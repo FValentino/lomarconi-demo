@@ -64,7 +64,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
     <AdminPanel>
       <AdminPageHeader
         eyebrow="Contenido de la tienda"
-        title="Inicio"
+        title="Tienda web"
         description="Editá los textos y las imágenes de la portada. La imagen principal (hero) se mantiene fija en el código."
       />
       <AdminNotice notice={notice} error={error} />

@@ -157,7 +157,7 @@ Las promociones son ofertas que aparecen en la portada y aplican descuento a los
 
 ---
 
-## 7. Inicio (contenido de la tienda)
+## 7. Tienda web (contenido de la tienda)
 
 Acá editás los **textos e imágenes de las secciones de la portada** (la página de inicio de la tienda). Los cambios se reflejan al instante.
 
@@ -175,7 +175,7 @@ Acá editás los **textos e imágenes de las secciones de la portada** (la pági
 
 ### Cómo editarlo
 
-1. Entrá a `Inicio` en el menú lateral.
+1. Entrá a `Tienda web` en el menú lateral.
 2. Cada sección tiene su propio formulario con `Guardar`.
 3. En las secciones lista (`Pasos`, `Testimonios`, `Galería`) podés **agregar, quitar y reordenar** las tarjetas antes de guardar.
 4. Para las imágenes usá los mismos formatos que en productos: **JPG, PNG, WEBP, AVIF o GIF**, hasta **8 MB** cada una.
@@ -219,7 +219,7 @@ Acá se cargan los datos públicos que ve el cliente en la tienda. **Los cambios
 - [ ] Precio y stock correctos (stock 0 = "Sin stock").
 - [ ] Categoría asignada y producto marcado como `Visible en el catálogo` (o `Oculto` si todavía no querés venderlo).
 - [ ] En promociones: productos incluidos marcados, orden correcto y `Activa en la página de inicio`.
-- [ ] En Inicio: los textos e imágenes de la portada están actualizados (o dejados por defecto a propósito).
+- [ ] En Tienda web: los textos e imágenes de la portada están actualizados (o dejados por defecto a propósito).
 - [ ] En Negocio: WhatsApp cargado.
 - [ ] Verificá en la tienda pública que la portada y el catálogo se vean como esperás.
 

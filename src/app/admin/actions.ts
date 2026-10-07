@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { isAppError, toUserMessage } from "@/backend/errors/app-error";
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
+import { ProductImageService } from "@/backend/services/productImage.service";
 import { PromotionService } from "@/backend/services/promotion.service";
 import { BusinessSettingsService } from "@/backend/services/business-settings.service";
 import { UserService } from "@/backend/services/user.service";
@@ -134,9 +135,7 @@ export async function createProductAction(formData: FormData) {
       is_active: checked(formData, "is_active"),
       is_feature: checked(formData, "is_feature"),
     }, tenantId);
-    // El slug final lo decide el servicio, así que las imágenes se anexan al id devuelto
-    // y no a una re-consulta por slug, que ya no es calculable desde acá.
-    await ProductService.update(tenantId, created.id, {}, imagesFrom(formData));
+    await ProductImageService.createForProduct(created.id, imagesFrom(formData), tenantId);
   }, { errorPath: "/admin/productos/nuevo" });
 }
 

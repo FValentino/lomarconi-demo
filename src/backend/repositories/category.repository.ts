@@ -34,11 +34,13 @@ export class CategoryRepository {
       .createQueryBuilder("category")
       .leftJoin("category.products", "product", "product.tenant_id = :tenantId", { tenantId })
       .where("category.tenant_id = :tenantId", { tenantId })
-      .select("category.id", "id")
-      .addSelect("category.name", "name")
-      .addSelect("category.slug", "slug")
-      .addSelect("category.image", "image")
-      .addSelect("category.is_active", "is_active")
+      .select([
+        "category.id",
+        "category.name",
+        "category.slug",
+        "category.image",
+        "category.is_active",
+      ])
       .addSelect("COUNT(product.id)", "product_count")
       .groupBy("category.id")
       .orderBy("category.id", "DESC")

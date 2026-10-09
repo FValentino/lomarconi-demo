@@ -20,9 +20,9 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: "/logo-window.png",
+    shortcut: "/logo-window.png",
+    apple: "/logo-window.png",
   },
 };
 

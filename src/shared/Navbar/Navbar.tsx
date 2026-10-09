@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
 
@@ -19,9 +20,16 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="font-display text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-ink/80"
+          className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-ink/80"
         >
-          Abrazo de Oso
+          <Image
+            src="/logo.jpg"
+            alt=""
+            width={80}
+            height={80}
+            priority
+            className="size-15 rounded-full object-cover"
+          />
         </Link>
         <NavLinks layout="bar" />
         <MobileMenu />

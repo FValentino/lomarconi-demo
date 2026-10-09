@@ -15,14 +15,16 @@ scroll content, with a WhatsApp CTA reachable from every viewport.
 
 | File | Role | Renders on |
 | --- | --- | --- |
-| `Navbar.tsx` | Server shell: header, skip link, nav landmark, wordmark link, desktop link bar + CTA | server |
+| `Navbar.tsx` | Server shell: header, skip link, nav landmark, logo + wordmark link, desktop link bar + CTA | server |
 | `NavLinks.tsx` | `"use client"` island: pathname-aware link list with `aria-current="page"` | desktop bar + mobile panel |
 | `MobileMenu.tsx` | `"use client"` island: hamburger toggle + collapsible panel (links + short CTA) | mobile only (`nav-toggle` / `nav-panel`) |
 | `wa-cta.tsx` | Composes the shared `Button` (`size="sm"`, primary) around `buildWaLink(waMessages.general)`, keeps the WhatsApp glyph | desktop + mobile panel |
 | `nav-items.ts` | Link config: route links vs. same-page section anchors | shared |
 
-Wordmark ("Abrazo de Oso") is a styled link to `/`, never a heading — each page
-keeps its single `h1` in content. The skip link ("Saltar al contenido") targets
+The brand is a styled link to `/`, never a heading — each page keeps its single
+`h1` in content. It renders the brand logo (`public/logo.jpeg`, decorative `alt=""`
+since the adjacent wordmark carries the name) followed by the "Abrazo de Oso"
+wordmark; the image is `priority` so it paints with the above-the-fold header. The skip link ("Saltar al contenido") targets
 `#contenido`, the `id` now carried by both pages' `<main>`.
 
 ## Props / state

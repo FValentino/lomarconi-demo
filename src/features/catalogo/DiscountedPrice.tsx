@@ -22,7 +22,7 @@ export function DiscountedPrice({ product, className = "", align = "right" }: {
 export function DiscountFlag({ percent }: { percent?: number }) {
   if (!percent) return null;
   return (
-    <span className="absolute right-3 top-3 z-10 rounded-md bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-soft">
+    <span className="absolute right-3 top-3 z-10 rounded-md bg-ink px-3 py-1.5 text-xs font-bold text-background shadow-soft">
       -{percent}%
     </span>
   );

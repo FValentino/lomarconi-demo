@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 import { Navbar } from "@/shared/Navbar";
 import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
@@ -56,18 +55,12 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   const [products, info] = await Promise.all([getPublicProducts(), getPublicBusinessInfo()]);
   return (
     <CartProvider products={products} whatsappNumber={info.whatsappNumber}>
-      <Navbar />
-      {children}
-      <CartDrawerController />
-      <FloatingWhatsApp number={info.whatsappNumber} />
-      {/* confirms JS pre-paint so .js .reveal can gate the hidden state (no-JS stays visible) */}
-      <Script
-        id="confirm-js"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.classList.add("js")`,
-        }}
-      />
+      <div className="texture-tejido flex flex-1 flex-col">
+        <Navbar />
+        {children}
+        <CartDrawerController />
+        <FloatingWhatsApp number={info.whatsappNumber} />
+      </div>
     </CartProvider>
   );
 }

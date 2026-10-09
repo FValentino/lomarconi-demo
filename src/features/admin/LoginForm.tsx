@@ -37,7 +37,7 @@ export function LoginForm() {
           type="email"
           autoComplete="username"
           required
-          className="mt-2 min-h-12 w-full rounded-xl border border-ink/20 bg-white px-4 text-base text-ink"
+          className="mt-2 min-h-12 w-full rounded-xl border border-ink/20 bg-surface px-4 text-base text-ink"
         />
       </label>
       <label className="block text-sm font-medium text-ink">
@@ -48,7 +48,7 @@ export function LoginForm() {
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             required
-            className="min-h-12 w-full rounded-xl border border-ink/20 bg-white py-3 pl-4 pr-12 text-base text-ink"
+            className="min-h-12 w-full rounded-xl border border-ink/20 bg-surface py-3 pl-4 pr-12 text-base text-ink"
           />
           <button
             type="button"
@@ -65,7 +65,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="min-h-12 w-full rounded-xl bg-ink px-5 font-medium text-white disabled:opacity-60"
+        className="min-h-12 w-full rounded-xl bg-ink px-5 font-medium text-background disabled:opacity-60"
       >
         {pending ? "Ingresando…" : "Ingresar al panel"}
       </button>

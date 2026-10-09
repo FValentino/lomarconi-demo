@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eeeae6;
-  --foreground: #4a3a33;
-  --primary: #c8a58a;
-  --secondary: #e9d7cf;
-  --ink: #4a3a33;
-  --accent: #d98e8e;
-  --on-primary: #4a3a33;
+  --background: #f8f3ef; /* marfil cálido */
+  --foreground: #51413b; /* marrón profundo */
+  --primary: #dfa39a; /* rosa arcilla (acción): fondo de botón principal */
+  --secondary: #eac5be; /* rosa empolvado: superficies y secciones */
+  --ink: #51413b; /* marrón profundo: títulos, textos y bordes */
+  --accent: #d99a91; /* rosa arcilla: acentos decorativos */
+  --on-primary: #51413b; /* marrón profundo: texto sobre botones rosa */
+  --surface: #fffcfa; /* blanco cálido: tarjetas y superficies limpias */
 }
 
 @theme inline {
@@ -18,6 +19,7 @@
   --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-on-primary: var(--on-primary);
+  --color-surface: var(--surface);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-cormorant);
@@ -25,7 +27,7 @@
   --radius-card: 1.5rem;
   --radius-button: 1rem;
 
-  --shadow-soft: 0 8px 24px rgb(74 58 51 / 0.08);
+  --shadow-soft: 0 8px 24px rgb(81 65 59 / 0.08);
 }
 
 @layer base {
@@ -38,7 +40,7 @@
     @apply bg-background font-sans text-ink;
   }
 
-  /* accent is decoration-only (2.4:1 as text); primary surfaces use on-primary (4.7:1 #4A3A33 on #C8A58A) */
+  /* accent is decoration-only (low contrast as text); primary surfaces use on-primary (≈9.5:1 #FFFCFA on #51413B AAA) */
   :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
@@ -49,57 +51,82 @@
 .texture-linen {
   background-color: var(--background);
   background-image:
-    radial-gradient(120% 80% at 50% 0%, rgb(200 165 138 / 0.14), transparent 60%),
+    radial-gradient(120% 80% at 50% 0%, rgb(217 154 145 / 0.12), transparent 60%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/></svg>");
 }
 
-.hero-cream {
-  background-color: #f4e9de;
+/* seamless crochet-tools tile (public/patterns/tejido.svg): subtle site background.
+   low opacity is baked into the SVG; main sections stay readable over marfil. */
+.texture-tejido {
+  background-color: var(--background);
+  background-image: url("/patterns/tejido.svg");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+/* hero: fondo rosa pastel + puntos de tejido (tile seamless, tono sobre tono) */
+.hero-pastel {
+  background-color: #f0d2cd;
+  background-image: url("/patterns/punto-tejido.svg");
+  background-repeat: repeat;
+  background-size: 10px 7.5px;
+}
+
+/* hero photo: organic, irregular silhouette (hand-made feel; % scales with the box) */
+.hero-blob {
+  border-radius: 63% 37% 46% 54% / 55% 42% 58% 45%;
+}
+
+
+/* secondary organic shape peeking behind the photo */
+.hero-blob-back {
+  border-radius: 42% 58% 61% 39% / 47% 55% 45% 53%;
 }
 
 /* reveal states are toggled by the use-reveal island (Slice B); reduced motion forces visible */
-/* Hidden state is gated behind .js on <html> (added pre-paint by the root layout script):
-   no-JS renders fully visible — content can never stay permanently hidden. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-  will-change: opacity, transform;
-}
-
-.js .reveal.reveal-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* — navbar: mobile menu gated behind .js exactly like .reveal —
-   No-JS: toggle hidden, panel always rendered (full link list reachable).
-   JS: toggle appears, panel collapses until opened (is-open class toggled by
-   MobileMenu). Desktop never shows either — inline links take over. */
+/* Hidden state is gated behind the `scripting` media feature — the browser resolves it before
+   paint, so no inline script (and no CSP nonce) is needed. No-JS renders fully visible. */
 .nav-toggle {
   display: none;
 }
 
-.js .nav-toggle {
-  display: inline-flex;
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    will-change: opacity, transform;
+  }
+
+  .reveal.reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* — navbar: mobile menu gated the same way —
+     No-JS: toggle stays hidden, panel renders as a plain block (full link list reachable).
+     JS: toggle appears, panel collapses until opened (is-open toggled by MobileMenu). */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-panel {
+    display: none;
+  }
+
+  .nav-panel.is-open {
+    display: block;
+  }
 }
 
-.js .nav-panel {
-  display: none;
-}
-
-.js .nav-panel.is-open {
-  display: block;
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 button{
@@ -107,18 +134,13 @@ button{
 }
 
 @media (min-width: 48rem) {
-  .nav-toggle,
-  .js .nav-toggle {
+  /* desktop: inline bar takes over — toggle and panel are hidden regardless of JS */
+  .nav-toggle {
     display: none;
   }
 
-  /* desktop: hide the panel even without JS — the .js rules above only match once JS is on */
-  .nav-panel {
-    display: none;
-  }
-
-  .js .nav-panel,
-  .js .nav-panel.is-open {
+  .nav-panel,
+  .nav-panel.is-open {
     display: none;
   }
 }

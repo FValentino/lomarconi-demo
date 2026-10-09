@@ -52,7 +52,7 @@ export function Promociones({ promociones }: { promociones: PublicPromotion[] })
             <div className="flex flex-col items-start justify-center p-4 sm:p-10">
               <p className="text-xs font-medium uppercase text-ink/70 sm:text-sm">Oferta especial</p>
               {currentPromocion.discountPercent > 0 ? (
-                <p className="mt-2 rounded-md bg-ink px-3 py-1.5 text-sm font-bold text-white">
+                <p className="mt-2 rounded-md bg-ink px-3 py-1.5 text-sm font-bold text-background">
                   {currentPromocion.discountPercent}% de descuento en productos seleccionados
                 </p>
               ) : null}

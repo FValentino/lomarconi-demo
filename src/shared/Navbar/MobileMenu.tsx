@@ -7,9 +7,9 @@ const PANEL_ID = "nav-menu-panel";
 
 // Mobile-only disclosure: the bar hides the links behind a hamburger toggle.
 // The panel box is always rendered and its visibility is gated in globals.css
-// behind the .js class (same pattern as .reveal), so no-JS users see the full
-// link list without the toggle. Expanded state only toggles a class + aria —
-// nothing that can diverge between server and client HTML.
+// behind the `scripting` media feature (same pattern as .reveal), so no-JS
+// users see the full link list without the toggle. Expanded state only toggles
+// a class + aria — nothing that can diverge between server and client HTML.
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);

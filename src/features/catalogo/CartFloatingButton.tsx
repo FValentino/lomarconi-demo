@@ -10,7 +10,7 @@ export function CartFloatingButton({ onOpen }: { onOpen: () => void }) {
       type="button"
       onClick={onOpen}
       aria-label={`Ver carrito, ${count} ${count === 1 ? "producto" : "productos"}`}
-      className="fixed bottom-28 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-ink text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:bottom-32 sm:right-7"
+      className="fixed bottom-28 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-ink text-background shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:bottom-32 sm:right-7"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-6">
         <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6" />

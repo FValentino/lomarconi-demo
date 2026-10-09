@@ -25,7 +25,7 @@ export function ImageDropzone({ onFiles, label, hint, multiple, disabled = false
         if (!disabled && event.dataTransfer.files.length > 0) onFiles(event.dataTransfer.files);
       }}
       className={`rounded-lg border border-dashed p-4 text-center transition-colors ${
-        isDragging ? "border-ink bg-secondary/40" : "border-ink/25 bg-white"
+        isDragging ? "border-ink bg-secondary/40" : "border-ink/25 bg-surface"
       }`}
     >
       <input

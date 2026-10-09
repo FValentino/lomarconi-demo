@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import hero from "./assets/three-bunnies.jpeg";
+import hero from "./assets/three-bunnies.png";
 import featuredProduct1 from "./assets/producto-destacado-1.jpg";;
 import featuredProduct2 from "./assets/producto-destacado-2.jpg";
 import featuredProduct3 from "./assets/producto-destacado-3.jpg";

@@ -21,7 +21,10 @@ export function proxy(request: NextRequest) {
   const contentSecurityPolicy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self' 'nonce-${nonce}' 'unsafe-inline'`,
+    // Nonces don't cover inline `style` ATTRIBUTES (only <style> elements), so
+    // next/image's built-in `style="color:transparent"` would be blocked and React
+    // reports a hydration mismatch. Styles get 'unsafe-inline'; scripts stay locked.
+    "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     `connect-src 'self' https:${isDevelopment ? " ws: wss:" : ""}`,

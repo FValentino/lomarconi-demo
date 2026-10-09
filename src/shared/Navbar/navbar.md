@@ -40,17 +40,19 @@ keeps its single `h1` in content. The skip link ("Saltar al contenido") targets
 
 ## Behavior
 
-Mobile menu visibility is gated in `globals.css` behind the same `.js` class
-the root layout's confirm-js script adds pre-paint (used by `.reveal`):
+Mobile menu visibility is gated in `globals.css` behind the same `scripting`
+media feature used by `.reveal` (`@media (scripting: enabled)` — resolved by the
+browser before paint, with no inline script and no CSP nonce):
 
 - **No JS**: `.nav-toggle` hidden, `.nav-panel` is a plain block → the full
   link list + CTA are always reachable. Nothing can be permanently hidden.
 - **JS**: toggle appears, panel collapses; clicking toggles `is-open`. Initial
   state (closed) is identical on server and client, so there is no hydration
-  mismatch and no flash of the open menu (the `.js` class lands before paint).
+  mismatch and no flash of the open menu (the `scripting` feature is resolved
+  before paint).
 - **Desktop (≥ md / 48rem)**: the panel is hidden outright at md regardless of
-  JS — a plain `.nav-panel { display: none }` (the `.js`-gated rules alone would
-  leave it visible when JS is off), and the toggle is force-hidden too. The
+  JS — a plain `.nav-panel { display: none }` (the `scripting`-gated rules alone
+  would leave it visible when JS is off), and the toggle is force-hidden too. The
   inline `md:flex` bar is the only navigation. Deliberately one breakpoint so
   the bar never wraps awkwardly between 640–768px.
 
@@ -61,7 +63,7 @@ no animation to suppress.
 ## Tradeoffs
 
 - **CSS-gated panel over `<details>`**: the site already establishes the
-  `.js`-class no-JS contract for reveal; reusing it keeps one mental model and
+  `scripting` no-JS contract for reveal; reusing it keeps one mental model and
   lets React own the disclosure state cleanly. A `<details>` element would need
   awkward `list-style` removal and gives no programmatic close-on-navigate.
 - **CTA composes the shared `Button` (`size="sm"`, primary)**: primary tokens,

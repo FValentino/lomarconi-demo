@@ -42,7 +42,7 @@ export function AdminField({ label, name, defaultValue, type = "text", required 
         max={max}
         step={step}
         placeholder={placeholder}
-        className="mt-1.5 min-h-11 w-full rounded-lg border border-ink/20 bg-white px-3 text-sm text-ink placeholder:text-ink/40"
+        className="mt-1.5 min-h-11 w-full rounded-lg border border-ink/20 bg-surface px-3 text-sm text-ink placeholder:text-ink/40"
       />
     </label>
   );
@@ -65,7 +65,7 @@ export function AdminTextArea({ label, name, defaultValue, rows = 3, placeholder
         rows={rows}
         placeholder={placeholder}
         required={required}
-        className="mt-1.5 w-full rounded-lg border border-ink/20 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink/40"
+        className="mt-1.5 w-full rounded-lg border border-ink/20 bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink/40"
       />
     </label>
   );
@@ -86,7 +86,7 @@ export function AdminCheckbox({ label, name, defaultChecked = false }: {
 
 export function AdminSubmit({ label }: { label: string }) {
   return (
-    <button type="submit" className="min-h-11 rounded-lg bg-ink px-4 text-sm font-medium text-white hover:bg-ink/85">
+    <button type="submit" className="min-h-11 rounded-lg bg-ink px-4 text-sm font-medium text-background hover:bg-ink/85">
       {label}
     </button>
   );
@@ -98,7 +98,7 @@ export function AdminLinkButton({ href, children, tone = "primary" }: {
   tone?: "primary" | "ghost";
 }) {
   const tones = {
-    primary: "bg-ink text-white hover:bg-ink/85",
+    primary: "bg-ink text-background hover:bg-ink/85",
     ghost: "border border-ink/20 text-ink hover:bg-secondary/40",
   };
   return (
@@ -127,7 +127,7 @@ export function AdminSelect({ label, name, options, defaultValue, required = fal
   return (
     <label className="block text-sm font-medium text-ink">
       {label}
-      <select name={name} defaultValue={defaultValue ?? ""} required={required} className="mt-1.5 min-h-11 w-full rounded-lg border border-ink/20 bg-white px-3 text-sm text-ink">
+      <select name={name} defaultValue={defaultValue ?? ""} required={required} className="mt-1.5 min-h-11 w-full rounded-lg border border-ink/20 bg-surface px-3 text-sm text-ink">
         {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
     </label>

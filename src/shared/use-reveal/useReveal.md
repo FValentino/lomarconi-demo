@@ -8,8 +8,8 @@ Everything else stays a Server Component.
 Spec (landing-page `Motion`) allows only fade-in and scroll-reveal: fire once when the
 element enters the viewport, never hide content permanently, and force content fully
 visible under `prefers-reduced-motion`. `Reveal` implements that contract over the CSS
-states defined in `globals.css` (`.js .reveal` / `.js .reveal.reveal-visible` /
-reduced-motion override).
+states defined in `globals.css` (`@media (scripting: enabled) .reveal` /
+`.reveal.reveal-visible` / reduced-motion override).
 
 ## API
 
@@ -29,11 +29,11 @@ reduced-motion override).
 
 ## Tradeoffs
 
-- SSR paints hidden only when JS is confirmed: the root layout adds a `js` class to
-  `<html>` pre-paint (inline `next/script`, `beforeInteractive`), and `globals.css`
-  scopes the `opacity: 0` state to `.js .reveal`. Reduced-motion users are forced
-  visible via the CSS media query; no-JS users never see the hidden state at all —
-  content can't stay permanently hidden by a failed reveal.
+- SSR paints hidden only when JS is enabled: `globals.css` scopes the `opacity: 0`
+  state to `@media (scripting: enabled) .reveal` — a CSS media feature, so there is
+  no inline script, no CSP nonce and no hydration mismatch. Reduced-motion users are
+  forced visible via the CSS media query; no-JS users never see the hidden state at
+  all — content can't stay permanently hidden by a failed reveal.
 - `Reveal` uses `createElement` for the polymorphic `as` prop to keep ref typing
   unambiguous across intrinsic elements (React 19 ref-as-prop).
 

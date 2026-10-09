@@ -81,7 +81,7 @@ export function GalleryPhotoScatter({ items }: GalleryPhotoScatterProps) {
               type="button"
               aria-label={`Ampliar imagen ${index + 1} de ${items.length}`}
               onClick={() => setActiveIndex(index)}
-              className="relative left-1/2 block w-[104%] -translate-x-1/2 rounded-sm border border-black/5 bg-[#fffdf8] p-1.5 pb-5 text-left shadow-[0_6px_12px_rgba(48,35,25,0.18)] transition-transform duration-300 ease-in-out hover:z-50 hover:scale-105 focus-visible:z-50 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="relative left-1/2 block w-[104%] -translate-x-1/2 rounded-sm border border-black/5 bg-surface p-1.5 pb-5 text-left shadow-[0_6px_12px_rgba(48,35,25,0.18)] transition-transform duration-300 ease-in-out hover:z-50 hover:scale-105 focus-visible:z-50 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               style={{
                 transform: scatterTransforms[index % scatterTransforms.length],
                 zIndex: (index * 7) % items.length + 1,
@@ -116,12 +116,12 @@ export function GalleryPhotoScatter({ items }: GalleryPhotoScatterProps) {
               aria-label="Ver imagen anterior"
               title="Imagen anterior"
               onClick={showPrevious}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#fffdf8] text-3xl leading-none text-ink shadow-lg hover:bg-white sm:size-12"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-3xl leading-none text-ink shadow-lg hover:bg-white sm:size-12"
             >
               <span aria-hidden="true">‹</span>
             </button>
 
-            <figure className="min-w-0 rounded-sm border border-black/10 bg-[#fffdf8] p-2 pb-8 shadow-2xl sm:p-4 sm:pb-12">
+            <figure className="min-w-0 rounded-sm border border-black/10 bg-surface p-2 pb-8 shadow-2xl sm:p-4 sm:pb-12">
               <LandingImage
                 src={activeItem.src}
                 alt={activeItem.alt}
@@ -140,7 +140,7 @@ export function GalleryPhotoScatter({ items }: GalleryPhotoScatterProps) {
               aria-label="Ver imagen siguiente"
               title="Imagen siguiente"
               onClick={showNext}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#fffdf8] text-3xl leading-none text-ink shadow-lg hover:bg-white sm:size-12"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-3xl leading-none text-ink shadow-lg hover:bg-white sm:size-12"
             >
               <span aria-hidden="true">›</span>
             </button>
@@ -150,7 +150,7 @@ export function GalleryPhotoScatter({ items }: GalleryPhotoScatterProps) {
               aria-label="Cerrar visor"
               title="Cerrar"
               onClick={() => setActiveIndex(null)}
-              className="absolute right-2 top-2 flex size-10 items-center justify-center rounded-full bg-[#fffdf8] text-2xl leading-none text-ink shadow-lg hover:bg-white"
+              className="absolute right-2 top-2 flex size-10 items-center justify-center rounded-full bg-surface text-2xl leading-none text-ink shadow-lg hover:bg-white"
             >
               <span aria-hidden="true">×</span>
             </button>

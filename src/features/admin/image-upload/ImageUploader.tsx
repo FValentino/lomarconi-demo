@@ -81,7 +81,7 @@ export function ImageUploader({
             onChange={(event) => setExternalUrl(event.target.value)}
             placeholder="https://…"
             aria-label="URL de la imagen"
-            className="min-h-10 flex-1 rounded-lg border border-ink/20 bg-white px-3 text-sm text-ink placeholder:text-ink/40"
+            className="min-h-10 flex-1 rounded-lg border border-ink/20 bg-surface px-3 text-sm text-ink placeholder:text-ink/40"
           />
           <button
             type="button"

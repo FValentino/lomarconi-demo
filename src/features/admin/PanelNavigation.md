@@ -45,8 +45,8 @@ no-op). From `lg` it becomes the flex column that fills the grid track.
   tree. A translate alone would leave a focusable nav parked off-screen. The
   server renders no `inert`: `mobile` is `null` during SSR, so the panel is
   never hidden from assistive tech unless the client proved it is mobile —
-  the same "nothing can stay permanently hidden" contract as the `.js`-gated
-  navbar.
+  the same "nothing can stay permanently hidden" contract as the
+  `scripting`-gated navbar.
 - **Escape** closes and returns focus to the burger (`PanelNavigation.tsx:92`).
 - **The burger is the only close control.** It sits top-right and swaps to an X
   while open, so the tap target never moves and there is exactly one thing to

@@ -30,7 +30,7 @@ const sizeClasses: Record<NonNullable<ButtonBaseProps["size"]>, string> = {
 const baseClasses =
   "inline-flex items-center justify-center gap-2 rounded-radius-button font-medium transition-colors duration-200";
 
-// primary: #4A3A33 on #C8A58A = 4.7:1 AA; secondary: thin border, transparent bg
+// primary: #51413B on #DFA39A ≈ 4.5:1 AA; secondary: thin border, transparent bg
 const variantClasses: Record<NonNullable<ButtonBaseProps["variant"]>, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary/80",
   secondary: "border border-ink/25 bg-transparent text-ink hover:border-ink/50",

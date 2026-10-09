@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Navbar } from "@/shared/Navbar";
+import { Footer } from "@/shared/Footer";
 import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
 import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
@@ -58,6 +59,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
       <div className="texture-tejido flex flex-1 flex-col">
         <Navbar />
         {children}
+        <Footer info={info} />
         <CartDrawerController />
         <FloatingWhatsApp number={info.whatsappNumber} />
       </div>

@@ -242,6 +242,53 @@ Las secciones de la página de inicio (mostrar u ocultar) se manejan desde **Tie
 
 ---
 
+## 9. Usuarios y contraseñas (desarrollador)
+
+Los usuarios del panel se manejan por **línea de comandos** desde el repo; no hay pantalla de usuarios en el panel.
+
+### Crear un administrador
+
+```bash
+ADMIN_EMAIL=dueno@tienda.com \
+ADMIN_PASSWORD=<tu-clave> \
+npm run admin:create
+```
+
+| Variable | Obligatoria | Default |
+|----------|-------------|---------|
+| `ADMIN_EMAIL` | ✅ | — |
+| `ADMIN_PASSWORD` | ✅ | — |
+| `ADMIN_NAME` | — | — |
+| `ADMIN_TENANT_DOMAIN` | — | `localhost` |
+
+La contraseña debe tener al menos **12 caracteres**.
+
+### Generar un link para cambiar la contraseña
+
+Cuando el cliente olvidó la contraseña:
+
+```bash
+ADMIN_EMAIL=dueno@tienda.com npm run admin:reset-link
+```
+
+| Variable | Obligatoria | Default |
+|----------|-------------|---------|
+| `ADMIN_EMAIL` | ✅ | — |
+| `ADMIN_TENANT_DOMAIN` | — | `localhost` |
+| `RESET_TTL_HOURS` | — | `48` |
+
+El comando imprime un link `https://<dominio>/admin/cambiar-contrasena?token=…`. Se lo enviamos al cliente por WhatsApp o email; al abrirlo **sin estar logueado**, elige una contraseña nueva (mínimo 12 caracteres) y queda habilitado para ingresar en `/admin/login`.
+
+Puntos a tener en cuenta:
+
+- El link es **de un solo uso**: al usarlo queda invalidado, y generar uno nuevo invalida los anteriores sin usar del mismo usuario.
+- Expira por defecto a las **48 horas** (configurable con `RESET_TTL_HOURS`).
+- La contraseña anterior **deja de funcionar** en cuanto el cliente guarda la nueva.
+- Al guardar la nueva contraseña se **cierran todas las sesiones admin abiertas** (en todos los dispositivos): hay que volver a iniciar sesión con la clave nueva.
+- El token viaja solo por el link; el sistema guarda únicamente su hash.
+
+---
+
 ## Checklist antes de publicar
 
 - [ ] Fotos: al menos una, en vertical 4:5 (1200 × 1500 px), con la **representativa** marcada y en el orden deseado.

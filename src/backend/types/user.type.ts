@@ -7,6 +7,7 @@ export interface UserDTO {
   name: string | null;
   role: UserRole;
   is_active: boolean;
+  session_version: number;
   created_at: Date;
   updated_at: Date;
 }

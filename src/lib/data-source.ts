@@ -8,6 +8,7 @@ import { User } from "@/backend/entities/User";
 import { Promotion } from "@/backend/entities/Promotion";
 import { BusinessSettings } from "@/backend/entities/BusinessSettings";
 import { HomeContent } from "@/backend/entities/HomeContent";
+import { PasswordResetToken } from "@/backend/entities/PasswordResetToken";
 
 let databasePromise: Promise<DataSource> | null = null;
 let ownerDatabasePromise: Promise<DataSource> | null = null;
@@ -35,7 +36,7 @@ function createDataSource(url: string, overrides: { migrations?: string[] } = {}
     ssl: isLocalPostgres ? false : { rejectUnauthorized: false },
     synchronize: false,
     logging: false,
-    entities: [Category, Product, ProductImage, User, Promotion, BusinessSettings, HomeContent],
+    entities: [Category, Product, ProductImage, User, Promotion, BusinessSettings, HomeContent, PasswordResetToken],
     subscribers: [],
     ...overrides,
   });

@@ -15,6 +15,7 @@ const SESSION_SECONDS = 60 * 60 * 8;
 interface SessionPayload {
   userId: string;
   expiresAt: number;
+  v: number;
 }
 
 function getSecret() {
@@ -27,9 +28,9 @@ function sign(value: string) {
   return createHmac("sha256", getSecret()).update(value).digest("base64url");
 }
 
-export async function createAdminSession(userId: string) {
+export async function createAdminSession(userId: string, sessionVersion: number) {
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-  const payload = Buffer.from(JSON.stringify({ userId, expiresAt } satisfies SessionPayload)).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ userId, expiresAt, v: sessionVersion } satisfies SessionPayload)).toString("base64url");
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, `${payload}.${sign(payload)}`, {
     httpOnly: true,
@@ -59,10 +60,21 @@ export async function getAdminUser(): Promise<(UserDTO & { tenant_id: string }) 
     if (expected.length !== received.length || !timingSafeEqual(expected, received)) return null;
 
     const session = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as SessionPayload;
-    if (!session.userId || typeof session.userId !== "string" || session.expiresAt <= Math.floor(Date.now() / 1000)) return null;
+    // A missing v means a cookie minted before versioning existed: reject it so the
+    // user re-logs in once and picks up a versioned session.
+    if (
+      !session.userId ||
+      typeof session.userId !== "string" ||
+      typeof session.v !== "number" ||
+      session.expiresAt <= Math.floor(Date.now() / 1000)
+    ) {
+      return null;
+    }
 
     const user = await withTenant(tenant.id, () => UserService.getById(session.userId, tenant.id));
     if (!user || user.tenant_id !== tenant.id || !user.is_active || user.role !== UserRole.ADMIN) return null;
+    // Password change bumped the stored marker: every session older than that bump is dead.
+    if (session.v !== user.session_version) return null;
     return user as UserDTO & { tenant_id: string };
   } catch {
     return null;

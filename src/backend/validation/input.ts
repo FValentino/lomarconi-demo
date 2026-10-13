@@ -162,3 +162,9 @@ export const homeContentSectionSchema = z.discriminatedUnion("section", [
   z.object({ section: z.literal("testimonials"), data: homeContentSectionListSchema.max(12, "Podés publicar hasta 12 testimonios.") }),
   z.object({ section: z.literal("gallery"), data: z.array(homeContentGalleryItemSchema).min(1, "Agregá al menos una imagen.").max(30, "La galería puede tener hasta 30 imágenes.") }),
 ]);
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().min(1, "El link es inválido o expiró. Pedí uno nuevo.").max(2048),
+  password: z.string().min(12, "La contraseña debe tener al menos 12 caracteres.").max(1024, "La contraseña es demasiado larga."),
+  confirmPassword: z.string().min(12, "La contraseña debe tener al menos 12 caracteres.").max(1024, "La contraseña es demasiado larga."),
+}).refine((data) => data.password === data.confirmPassword, "Las contraseñas no coinciden.");

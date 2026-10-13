@@ -51,7 +51,7 @@ export async function loginAction(_previous: LoginState, formData: FormData): Pr
     const tenant = await getCurrentTenant();
     if (!tenant) return { error: "No hay una tienda activa configurada para este dominio." };
     const admin = await UserService.login(email, password, tenant.id);
-    await createAdminSession(admin.id);
+    await createAdminSession(admin.id, admin.session_version);
   } catch (error) {
     const reason = isAppError(error) ? error.code : error instanceof Error ? error.name : typeof error;
     console.error(`[loginAction] login failed: ${reason}`, error);

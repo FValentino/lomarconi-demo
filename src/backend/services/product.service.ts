@@ -35,6 +35,11 @@ export class ProductService {
     return product ? mapProductToDTO(product) : null;
   }
 
+  static async getBySubmissionId(submissionId: string, tenantId: string): Promise<ProductDTO | null> {
+    const product = await ProductRepository.findBySubmissionId(submissionId, tenantId);
+    return product ? mapProductToDTO(product) : null;
+  }
+
   static async getProductsForBulkPrice(tenantId: string) {
     return await ProductRepository.findForBulkPrice(tenantId);
   }

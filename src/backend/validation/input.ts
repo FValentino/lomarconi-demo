@@ -75,7 +75,10 @@ const productFields = {
   slug: slugSchema.optional(),
 };
 
-export const productCreateSchema = z.object(productFields);
+export const productCreateSchema = z.object({
+  ...productFields,
+  submission_id: z.uuid().nullable().optional(),
+});
 export const productUpdateSchema = z.object(productFields).partial();
 export const productImagesSchema = z.array(z.object({
   url: z.string().trim().max(2048).refine(isSafeImageUrl, "La imagen debe usar una ruta interna o una URL HTTPS."),
@@ -114,6 +117,14 @@ export const businessSettingsUpdateSchema = z.object({
   business_hours: z.string().max(2000).nullable(),
   address: z.string().max(1000).nullable(),
   description: z.string().max(10_000).nullable(),
+  show_promociones: z.boolean(),
+  show_historia: z.boolean(),
+  show_destacados: z.boolean(),
+  show_proceso: z.boolean(),
+  show_galeria: z.boolean(),
+  show_testimonios: z.boolean(),
+  show_negocio: z.boolean(),
+  show_contacto: z.boolean(),
 });
 
 export const imageUploadInputSchema = z.object({
@@ -151,3 +162,9 @@ export const homeContentSectionSchema = z.discriminatedUnion("section", [
   z.object({ section: z.literal("testimonials"), data: homeContentSectionListSchema.max(12, "Podés publicar hasta 12 testimonios.") }),
   z.object({ section: z.literal("gallery"), data: z.array(homeContentGalleryItemSchema).min(1, "Agregá al menos una imagen.").max(30, "La galería puede tener hasta 30 imágenes.") }),
 ]);
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().min(1, "El link es inválido o expiró. Pedí uno nuevo.").max(2048),
+  password: z.string().min(12, "La contraseña debe tener al menos 12 caracteres.").max(1024, "La contraseña es demasiado larga."),
+  confirmPassword: z.string().min(12, "La contraseña debe tener al menos 12 caracteres.").max(1024, "La contraseña es demasiado larga."),
+}).refine((data) => data.password === data.confirmPassword, "Las contraseñas no coinciden.");

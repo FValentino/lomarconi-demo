@@ -50,6 +50,12 @@ export class ProductRepository {
     return (await this.tenantQuery(tenantId)).andWhere("product.slug = :slug", { slug }).getOne();
   }
 
+  static async findBySubmissionId(submissionId: string, tenantId: string): Promise<Product | null> {
+    return (await this.tenantQuery(tenantId))
+      .andWhere("product.submission_id = :submissionId", { submissionId })
+      .getOne();
+  }
+
   static async findForBulkPrice(tenantId: string): Promise<GenericProductListDTO[]> {
   const repo = await this.getRepo();
 

@@ -10,12 +10,12 @@ export default async function NewPromotionPage({ searchParams }: {
   searchParams: Promise<{ error?: string | string[] }>;
 }) {
   const admin = await requireAdmin();
-  const [categories, products] = await withTenant(admin.tenant_id, async () =>
-    Promise.all([
-      CategoryService.getAll(admin.tenant_id),
-      ProductService.getAll(admin.tenant_id),
-    ])
-  );
+  // Serialized on purpose: these queries share withTenant's single connection.
+  const [categories, products] = await withTenant(admin.tenant_id, async () => {
+    const categories = await CategoryService.getAll(admin.tenant_id);
+    const products = await ProductService.getAll(admin.tenant_id);
+    return [categories, products] as const;
+  });
   const query = await searchParams;
   const error = Array.isArray(query.error) ? query.error[0] : query.error;
 

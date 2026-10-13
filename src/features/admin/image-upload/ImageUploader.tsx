@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ImageDropzone } from "@/features/admin/image-upload/ImageDropzone";
 import { ImageUploaderRow } from "@/features/admin/image-upload/ImageUploaderRow";
 import { useImageUploader } from "@/features/admin/image-upload/useImageUploader";
+import { useImageUploadBusy } from "@/features/admin/ImageUploadBusyContext";
 import type { ImageUploadTarget } from "@/backend/types/image-upload.type";
 
 interface ImageUploaderProps {
@@ -34,8 +35,17 @@ export function ImageUploader({
     initialRepresentativeUrl,
   });
   const [externalUrl, setExternalUrl] = useState("");
+  const { setUploading } = useImageUploadBusy();
 
   const hasBlockingError = items.some((item) => item.status === "uploading" || item.status === "error");
+  const hasUploading = items.some((item) => item.status === "uploading");
+
+  // The submit button consumes this flag, so a product can never be created while its images
+  // are still in flight (the double-submit window the owner reported).
+  useEffect(() => {
+    setUploading(hasUploading);
+    return () => setUploading(false);
+  }, [hasUploading, setUploading]);
 
   return (
     <fieldset className="rounded-lg border border-ink/15 p-4">

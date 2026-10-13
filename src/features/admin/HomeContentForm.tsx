@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 import { updateHomeContentSectionAction } from "@/app/admin/actions";
 import type { HomeContentSectionData } from "@/backend/types/home-content.type";
+import type { BusinessSettingsDTO, SectionVisibilityKey } from "@/backend/types/business-settings.type";
 import { AdminField, AdminNotice, AdminPageHeader, AdminPanel, AdminSubmit, AdminTextArea } from "@/features/admin/AdminComponents";
 import { ImageUploader } from "@/features/admin/image-upload/ImageUploader";
 import { HomeContentItemsEditor, type HomeContentItem } from "@/features/admin/HomeContentItemsEditor";
+import { SectionVisibilityToggle } from "@/features/admin/SectionVisibilityToggle";
+
+type HomeContentSections = Pick<BusinessSettingsDTO, SectionVisibilityKey>;
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -36,11 +40,21 @@ function listOf(content: Record<string, unknown>, key: string): HomeContentItem[
   });
 }
 
-function FormCard({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+function FormCard({ title, description, action, children }: {
+  title: string;
+  description: string;
+  action?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <section aria-label={title} className="max-w-3xl rounded-lg border border-ink/15 p-5">
-      <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
-      <p className="mt-1 text-sm text-ink/70">{description}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
+          <p className="mt-1 text-sm text-ink/70">{description}</p>
+        </div>
+        {action}
+      </div>
       {children}
     </section>
   );
@@ -48,12 +62,24 @@ function FormCard({ title, description, children }: { title: string; description
 
 interface HomeContentFormProps {
   content: Record<string, unknown>;
+  sections: HomeContentSections;
   ownerId: string;
   notice?: string;
   error?: string;
 }
 
-export function HomeContentForm({ content, ownerId, notice, error }: HomeContentFormProps) {
+function sectionToggle(sections: HomeContentSections, sectionKey: SectionVisibilityKey, label: string, hint?: string) {
+  return (
+    <SectionVisibilityToggle
+      sectionKey={sectionKey}
+      defaultChecked={sections[sectionKey] ?? true}
+      label={label}
+      hint={hint}
+    />
+  );
+}
+
+export function HomeContentForm({ content, sections, ownerId, notice, error }: HomeContentFormProps) {
   const brandStory = sectionOf(content, "brandStory");
   const finalCta = sectionOf(content, "finalCta");
   const processItems = listOf(content, "process");
@@ -69,7 +95,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
       />
       <AdminNotice notice={notice} error={error} />
       <div className="space-y-8">
-        <FormCard title="Historia de marca" description="Título, texto e imagen de la sección «Nuestra historia».">
+        <FormCard title="Historia de marca" description="Título, texto e imagen de la sección «Nuestra historia»." action={sectionToggle(sections, "show_historia", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="brandStory" />
             <AdminField label="Título" name="titulo" defaultValue={brandStory.titulo} required />
@@ -90,7 +116,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
           </form>
         </FormCard>
 
-        <FormCard title="Proceso" description="Hasta 6 pasos de «Cómo trabajamos», en orden.">
+        <FormCard title="Proceso" description="Hasta 6 pasos de «Cómo trabajamos», en orden." action={sectionToggle(sections, "show_proceso", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="process" />
             <HomeContentItemsEditor
@@ -106,7 +132,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
           </form>
         </FormCard>
 
-        <FormCard title="Testimonios" description="Hasta 12 testimonios: el nombre encabeza la cita.">
+        <FormCard title="Testimonios" description="Hasta 12 testimonios: el nombre encabeza la cita." action={sectionToggle(sections, "show_testimonios", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="testimonials" />
             <HomeContentItemsEditor
@@ -122,7 +148,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
           </form>
         </FormCard>
 
-        <FormCard title="Galería" description="Hasta 30 imágenes; el orden en que cargás es el orden que se muestra.">
+        <FormCard title="Galería" description="Hasta 30 imágenes; el orden en que cargás es el orden que se muestra." action={sectionToggle(sections, "show_galeria", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="gallery" />
             <ImageUploader
@@ -136,7 +162,7 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
           </form>
         </FormCard>
 
-        <FormCard title="Llamado final" description="Título y texto de la sección de contacto al final de la portada.">
+        <FormCard title="Llamado final" description="Título y texto de la sección de contacto al final de la portada." action={sectionToggle(sections, "show_contacto", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="finalCta" />
             <AdminField label="Título" name="titulo" defaultValue={finalCta.titulo} required />
@@ -146,6 +172,12 @@ export function HomeContentForm({ content, ownerId, notice, error }: HomeContent
             <div className="flex justify-end"><AdminSubmit label="Guardar llamado final" /></div>
           </form>
         </FormCard>
+
+        <FormCard title="Promociones" description="Las ofertas del carrusel de la portada. El contenido se edita en la pestaña Promociones." action={sectionToggle(sections, "show_promociones", "Mostrar en la tienda")} />
+
+        <FormCard title="Productos destacados" description="La grilla de productos marcados como destacados en el catálogo." action={sectionToggle(sections, "show_destacados", "Mostrar en la tienda")} />
+
+        <FormCard title="Datos del negocio" description="Los horarios de atención y la dirección. El contenido se edita en la pestaña Negocio." action={sectionToggle(sections, "show_negocio", "Mostrar en la tienda")} />
       </div>
     </AdminPanel>
   );

@@ -15,6 +15,14 @@ export function mapBusinessSettingsToDTO(settings: BusinessSettings): BusinessSe
     business_hours: settings.business_hours,
     address: settings.address,
     description: settings.description,
+    show_promociones: settings.show_promociones,
+    show_historia: settings.show_historia,
+    show_destacados: settings.show_destacados,
+    show_proceso: settings.show_proceso,
+    show_galeria: settings.show_galeria,
+    show_testimonios: settings.show_testimonios,
+    show_negocio: settings.show_negocio,
+    show_contacto: settings.show_contacto,
     updated_at: settings.updated_at,
   };
 }

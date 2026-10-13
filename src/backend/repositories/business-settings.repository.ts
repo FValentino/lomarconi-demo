@@ -1,6 +1,6 @@
 import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { BusinessSettings } from "@/backend/entities/BusinessSettings";
-import type { UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
+import type { SectionVisibilityKey, UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
 
 export function normalizeDomain(domain: string): string {
   const value = domain.trim().toLowerCase().split(",")[0]?.trim();
@@ -38,5 +38,14 @@ export class BusinessSettingsRepository {
     const repo = await this.getRepo();
     const settings = await this.get(tenantId);
     return repo.save(repo.merge(settings, { ...data, domain: normalizeDomain(data.domain) }));
+  }
+
+  // Targeted single-column update: only the given section flag changes, so overlapping
+  // autosaves of different flags can't resurrect each other's values.
+  static async setSectionVisibility(tenantId: string, key: SectionVisibilityKey, visible: boolean): Promise<BusinessSettings> {
+    const repo = await this.getRepo();
+    const patch: Partial<Record<SectionVisibilityKey, boolean>> = { [key]: visible };
+    await repo.update({ id: tenantId, is_active: true }, patch);
+    return this.get(tenantId);
   }
 }

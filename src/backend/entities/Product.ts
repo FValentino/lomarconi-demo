@@ -5,6 +5,7 @@ import { Promotion } from "./Promotion";
 
 @Entity("products")
 @Index("UQ_products_tenant_slug", ["tenant_id", "slug"], { unique: true })
+@Index("UQ_products_tenant_submission", ["tenant_id", "submission_id"], { unique: true, where: '"submission_id" IS NOT NULL' })
 export class Product {
   @PrimaryGeneratedColumn("uuid")
   id: string;
@@ -41,6 +42,9 @@ export class Product {
 
   @Column("varchar")
   slug: string;
+
+  @Column("uuid", { nullable: true })
+  submission_id: string | null;
 
   @ManyToOne(()=>Category, (category)=>category.products, { onDelete: 'CASCADE' })
   @JoinColumn({ name: "category_id" })

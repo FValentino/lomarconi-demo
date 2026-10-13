@@ -15,6 +15,7 @@ function mapUser(user: NonNullable<Awaited<ReturnType<typeof UserRepository.find
     name: user.name,
     role: user.role,
     is_active: user.is_active,
+    session_version: user.session_version,
     created_at: user.created_at,
     updated_at: user.updated_at,
   };
@@ -69,6 +70,7 @@ export class UserService {
       email: user.email,
       role: user.role,
       name: user.name,
+      session_version: user.session_version,
     };
   }
 
@@ -92,5 +94,20 @@ export class UserService {
     const user = await UserRepository.setActive(id, isActive, tenantId);
     if (!user) throw new Error("Usuario no encontrado");
     return mapUser(user);
+  }
+
+  // Same minimum length as createAdmin: a reset link must never downgrade the rule below
+  // what the creation flow enforces.
+  static async updatePassword(userId: string, tenantId: string, newPassword: string): Promise<void> {
+    if (newPassword.length < 12) throw new Error("La contraseña debe tener al menos 12 caracteres");
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    const updated = await UserRepository.updatePassword(userId, tenantId, passwordHash);
+    // Same generic reset error the flow already shows: a token pointing at a missing,
+    // disabled or non-admin account must not reveal which of those it was.
+    if (!updated) {
+      throw new AppError("RESET_LINK_INVALID", "El link es inválido o expiró. Pedí uno nuevo.", {
+        expose: true,
+      });
+    }
   }
 }

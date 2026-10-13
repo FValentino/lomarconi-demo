@@ -8,12 +8,12 @@ export default async function AdminProductsPage({ searchParams }: {
   searchParams: Promise<{ notice?: string | string[]; error?: string | string[] }>;
 }) {
   const admin = await requireAdmin();
-  const [products, categories] = await withTenant(admin.tenant_id, async () =>
-    Promise.all([
-      ProductService.getAll(admin.tenant_id),
-      CategoryService.getAll(admin.tenant_id),
-    ])
-  );
+  // Serialized on purpose: these queries share withTenant's single connection.
+  const [products, categories] = await withTenant(admin.tenant_id, async () => {
+    const products = await ProductService.getAll(admin.tenant_id);
+    const categories = await CategoryService.getAll(admin.tenant_id);
+    return [products, categories] as const;
+  });
   const query = await searchParams;
   return (
     <ProductManagement

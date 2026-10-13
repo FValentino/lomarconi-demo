@@ -1,6 +1,6 @@
 import { mapBusinessSettingsToDTO } from "@/backend/mappers/business-settings.mapper";
 import { BusinessSettingsRepository, normalizeDomain } from "@/backend/repositories/business-settings.repository";
-import type { BusinessSettingsDTO, UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
+import type { BusinessSettingsDTO, SectionVisibilityKey, UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
 import { businessSettingsUpdateSchema, parseInput } from "@/backend/validation/input";
 
 export class BusinessSettingsService {
@@ -22,5 +22,9 @@ export class BusinessSettingsService {
   static async update(tenantId: string, data: UpdateBusinessSettingsDTO): Promise<BusinessSettingsDTO> {
     data = parseInput(businessSettingsUpdateSchema, data);
     return mapBusinessSettingsToDTO(await BusinessSettingsRepository.update(tenantId, data));
+  }
+
+  static async setSectionVisibility(tenantId: string, key: SectionVisibilityKey, visible: boolean): Promise<BusinessSettingsDTO> {
+    return mapBusinessSettingsToDTO(await BusinessSettingsRepository.setSectionVisibility(tenantId, key, visible));
   }
 }

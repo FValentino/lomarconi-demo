@@ -29,20 +29,21 @@ export default async function Home() {
     ? products.filter((product) => product.isFeatured)
     : undefined;
   const waHref = buildWaLink(waMessages.general, info.whatsappNumber);
+  const { sections } = info;
   return (
     <main id="contenido" tabIndex={-1}>
       <JsonLd data={buildSiteJsonLd(info)} />
       <Hero waHref={waHref} />
-      <Promociones promociones={promotions} />
-      <BrandStory story={homeContent.brandStory} />
-      {featuredProducts === undefined || featuredProducts.length > 0 ? (
+      {sections.promociones ? <Promociones promociones={promotions} /> : null}
+      {sections.historia ? <BrandStory story={homeContent.brandStory} /> : null}
+      {sections.destacados && (featuredProducts === undefined || featuredProducts.length > 0) ? (
         <FeaturedProducts products={featuredProducts} whatsappNumber={info.whatsappNumber} />
       ) : null}
-      <Process steps={homeContent.process} />
-      <Gallery items={homeContent.gallery} />
-      <Testimonials testimonials={homeContent.testimonials} />
-      <BusinessInfo businessHours={info.businessHours} address={info.address} />
-      <FinalCta waHref={waHref} socialLinks={info.socialLinks} content={homeContent.finalCta} />
+      {sections.proceso ? <Process steps={homeContent.process} /> : null}
+      {sections.galeria ? <Gallery items={homeContent.gallery} /> : null}
+      {sections.testimonios ? <Testimonials testimonials={homeContent.testimonials} /> : null}
+      {sections.negocio ? <BusinessInfo businessHours={info.businessHours} address={info.address} /> : null}
+      {sections.contacto ? <FinalCta waHref={waHref} socialLinks={info.socialLinks} content={homeContent.finalCta} /> : null}
     </main>
   );
 }

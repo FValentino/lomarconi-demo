@@ -40,8 +40,13 @@ export function proxy(request: NextRequest) {
   requestHeaders.set("Content-Security-Policy", contentSecurityPolicy);
 
   const pathname = request.nextUrl.pathname;
+  // These admin routes must be reachable without a session: login (no credentials yet)
+  // and the reset page (the whole point is the client has no password yet). The reset
+  // page does nothing without a valid, unexpired, single-use token.
+  const isPublicAdminRoute =
+    pathname === "/admin/login" || pathname === "/admin/cambiar-contrasena";
   const isProtectedAdminRoute =
-    pathname === "/admin" || (pathname.startsWith("/admin/") && pathname !== "/admin/login");
+    pathname === "/admin" || (pathname.startsWith("/admin/") && !isPublicAdminRoute);
   // The cookie-presence check is only an early redirect; the layout and server actions verify its signature.
   if (isProtectedAdminRoute && !request.cookies.get(ADMIN_SESSION_COOKIE)?.value) {
     return applySecurityHeaders(

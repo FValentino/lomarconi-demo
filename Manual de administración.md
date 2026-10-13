@@ -181,6 +181,33 @@ Acá editás los **textos e imágenes de las secciones de la portada** (la pági
 4. Para las imágenes usá los mismos formatos que en productos: **JPG, PNG, WEBP, AVIF o GIF**, hasta **8 MB** cada una.
 5. Esperá a que las imágenes terminen de subir (`Lista`) antes de guardar.
 
+### Mostrar u ocultar secciones
+
+Cada tarjeta de esta página tiene un interruptor **`Mostrar en la tienda`** arriba a la derecha:
+
+- **Se guarda solo:** al cambiar el interruptor, el cambio se aplica al instante (se ve «Guardando…» un momento). No hace falta tocar ningún botón.
+- **Las 8 secciones vienen marcadas por defecto:** mientras no las toques, la portada se muestra completa.
+- Desmarcar una sección la **quita de la página de inicio**. El contenido no se borra: solo deja de mostrarse y vuelve a aparecer cuando la marcás de nuevo.
+- El encabezado (logo, menú y botón de WhatsApp) **no se puede ocultar**: es parte del diseño fijo de la tienda.
+
+Las cinco secciones con editor tienen su propio interruptor:
+
+| Sección | Qué oculta |
+|---------|------------|
+| `Historia` | El bloque "nuestra historia" |
+| `Pasos` | Cómo se trabaja |
+| `Testimonios` | Los comentarios de clientes |
+| `Galería` | Las fotos de la tienda |
+| `Cierre (CTA)` | El bloque final con el botón de WhatsApp y las redes sociales |
+
+Además hay tres tarjetas **solo de visibilidad** (su contenido se edita en otra pestaña):
+
+| Tarjeta | Qué oculta | Dónde se edita el contenido |
+|---------|------------|-----------------------------|
+| `Promociones` | El carrusel de ofertas | Pestaña `Promociones` |
+| `Productos destacados` | La grilla de productos marcados como destacados | Pestaña `Productos` (marcar `Destacado`) |
+| `Datos del negocio` | Los horarios de atención y la dirección | Pestaña `Negocio` |
+
 > 💡 **Si no tocás una sección, se muestra el contenido original.** La tienda usa lo que cargaste acá y, si una sección quedó vacía o nunca se editó, vuelve al diseño actual.
 
 ---
@@ -207,9 +234,58 @@ Acá se cargan los datos públicos que ve el cliente en la tienda. **Los cambios
 - Mientras una red está oculta y tiene URL cargada, el formulario te avisa: *"La red está oculta: no se muestra en la tienda."*
 - Dejando el checkbox marcado sin URL: Instagram muestra el link genérico de Instagram y Facebook directamente no aparece (no hay link que mostrar).
 
+Las secciones de la página de inicio (mostrar u ocultar) se manejan desde **Tienda web** — ver [Mostrar u ocultar secciones](#mostrar-u-ocultar-secciones).
+
 > ⚠️ **Dos avisos importantes:**
 > 1. **No cambies el `Dominio de la tienda` por tu cuenta.** Si no coincide con la dirección del sitio, la tienda da error 404 y el ingreso al panel falla. Cualquier cambio ahí se hace con el desarrollador.
 > 2. **No dejes el WhatsApp vacío.** Si está vacío, se usa un número de ejemplo y los clientes que toquen "Consultar" escriben a un chat que nadie lee. Cargalo siempre, con código de país, sin el `+` (ejemplo: `5491123456789`).
+
+---
+
+## 9. Usuarios y contraseñas (desarrollador)
+
+Los usuarios del panel se manejan por **línea de comandos** desde el repo; no hay pantalla de usuarios en el panel.
+
+### Crear un administrador
+
+```bash
+ADMIN_EMAIL=dueno@tienda.com \
+ADMIN_PASSWORD=<tu-clave> \
+npm run admin:create
+```
+
+| Variable | Obligatoria | Default |
+|----------|-------------|---------|
+| `ADMIN_EMAIL` | ✅ | — |
+| `ADMIN_PASSWORD` | ✅ | — |
+| `ADMIN_NAME` | — | — |
+| `ADMIN_TENANT_DOMAIN` | — | `localhost` |
+
+La contraseña debe tener al menos **12 caracteres**.
+
+### Generar un link para cambiar la contraseña
+
+Cuando el cliente olvidó la contraseña:
+
+```bash
+ADMIN_EMAIL=dueno@tienda.com npm run admin:reset-link
+```
+
+| Variable | Obligatoria | Default |
+|----------|-------------|---------|
+| `ADMIN_EMAIL` | ✅ | — |
+| `ADMIN_TENANT_DOMAIN` | — | `localhost` |
+| `RESET_TTL_HOURS` | — | `48` |
+
+El comando imprime un link `https://<dominio>/admin/cambiar-contrasena?token=…`. Se lo enviamos al cliente por WhatsApp o email; al abrirlo **sin estar logueado**, elige una contraseña nueva (mínimo 12 caracteres) y queda habilitado para ingresar en `/admin/login`.
+
+Puntos a tener en cuenta:
+
+- El link es **de un solo uso**: al usarlo queda invalidado, y generar uno nuevo invalida los anteriores sin usar del mismo usuario.
+- Expira por defecto a las **48 horas** (configurable con `RESET_TTL_HOURS`).
+- La contraseña anterior **deja de funcionar** en cuanto el cliente guarda la nueva.
+- Al guardar la nueva contraseña se **cierran todas las sesiones admin abiertas** (en todos los dispositivos): hay que volver a iniciar sesión con la clave nueva.
+- El token viaja solo por el link; el sistema guarda únicamente su hash.
 
 ---
 

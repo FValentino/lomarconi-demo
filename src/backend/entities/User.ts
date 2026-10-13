@@ -25,6 +25,11 @@ export class User {
   @Column("boolean", { default: true })
   is_active: boolean;
 
+  // Bumped on every password change: sessions embed this value at login and are
+  // rejected when it no longer matches, so a stolen cookie dies on reset.
+  @Column("integer", { default: 1 })
+  session_version: number;
+
   @CreateDateColumn()
   created_at: Date;
 

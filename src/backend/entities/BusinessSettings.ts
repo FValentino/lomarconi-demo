@@ -38,6 +38,30 @@ export class BusinessSettings {
   @Column("text", { nullable: true })
   description: string | null;
 
+  @Column("boolean", { default: true })
+  show_promociones: boolean;
+
+  @Column("boolean", { default: true })
+  show_historia: boolean;
+
+  @Column("boolean", { default: true })
+  show_destacados: boolean;
+
+  @Column("boolean", { default: true })
+  show_proceso: boolean;
+
+  @Column("boolean", { default: true })
+  show_galeria: boolean;
+
+  @Column("boolean", { default: true })
+  show_testimonios: boolean;
+
+  @Column("boolean", { default: true })
+  show_negocio: boolean;
+
+  @Column("boolean", { default: true })
+  show_contacto: boolean;
+
   @UpdateDateColumn({ type: "timestamptz" })
   updated_at: Date;
 }

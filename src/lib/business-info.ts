@@ -7,6 +7,7 @@ import { resolveWaNumber } from "@/shared/whatsapp";
 import { lookupCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
 import { resolveSocialLinks, type SocialLink } from "@/lib/social-links";
+import { resolveStoreSections, type StoreSections } from "@/lib/store-sections";
 
 // The pure link-resolution rules live in social-links.ts (no server-only/react imports) so
 // scripts/test-social-links.ts can exercise them from a plain node script.
@@ -18,6 +19,7 @@ export interface PublicBusinessInfo {
   socialLinks: SocialLink[];
   businessHours: string | null;
   address: string | null;
+  sections: StoreSections;
 }
 
 const DEFAULT_BUSINESS_NAME = "Abrazo de Oso";
@@ -28,6 +30,7 @@ const fallback: PublicBusinessInfo = {
   socialLinks: resolveSocialLinks(null),
   businessHours: null,
   address: null,
+  sections: resolveStoreSections(null),
 };
 
 // Deliberately zero-argument: the storefront layout and each page both need this config, and a
@@ -50,6 +53,7 @@ export const getPublicBusinessInfo = cache(async (): Promise<PublicBusinessInfo>
       socialLinks: resolveSocialLinks(settings),
       businessHours: settings.business_hours?.trim() || null,
       address: settings.address?.trim() || null,
+      sections: resolveStoreSections(settings),
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

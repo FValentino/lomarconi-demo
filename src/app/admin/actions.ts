@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { isAppError, toUserMessage } from "@/backend/errors/app-error";
+import { AppError, isAppError, toUserMessage } from "@/backend/errors/app-error";
 import { CategoryService } from "@/backend/services/category.service";
 import { ProductService } from "@/backend/services/product.service";
 import { ProductImageService } from "@/backend/services/productImage.service";
@@ -14,6 +14,8 @@ import { createAdminSession, clearAdminSession, requireAdmin } from "@/lib/admin
 import { getCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
 import { homeContentSectionInput } from "@/app/admin/home-content-form-data";
+import { SECTION_VISIBILITY_KEYS, type SectionVisibilityKey } from "@/backend/types/business-settings.type";
+import { isUniqueViolation } from "@/backend/utils/pg-error";
 
 export interface LoginState {
   error?: string;
@@ -115,6 +117,16 @@ function checked(formData: FormData, key: string) {
   return formData.get(key) === "on";
 }
 
+const SUBMISSION_KEY_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Un submission_id ausente o malformado se ignora: evita mandar basura a la
+// columna uuid (error de Postgres) y cae al camino de creación normal.
+function submissionKey(formData: FormData): string | null {
+  const value = optionalText(formData, "submission_id");
+  return value && SUBMISSION_KEY_PATTERN.test(value) ? value : null;
+}
+
 function imagesFrom(formData: FormData) {
   const representative = optionalText(formData, "image_representative_url");
   return text(formData, "image_urls")
@@ -127,17 +139,35 @@ function imagesFrom(formData: FormData) {
 
 export async function createProductAction(formData: FormData) {
   return performAdminAction("/admin/productos", async (tenantId) => {
+    const submissionId = submissionKey(formData);
+    // Retry del mismo submit (Enter repetido, doble tap pre-hidratacion, retry de
+    // red): si este submission_id ya creo un producto, es un replay exitoso y no
+    // se vuelven a crear imagenes.
+    if (submissionId) {
+      const existing = await ProductService.getBySubmissionId(submissionId, tenantId);
+      if (existing) return;
+    }
+
     const name = text(formData, "name");
-    const created = await ProductService.create({
-      name,
-      description: text(formData, "description"),
-      price: numberField(formData, "price"),
-      stock: numberField(formData, "stock"),
-      category_id: stringField(formData, "category_id"),
-      is_active: checked(formData, "is_active"),
-      is_feature: checked(formData, "is_feature"),
-    }, tenantId);
-    await ProductImageService.createForProduct(created.id, imagesFrom(formData), tenantId);
+    try {
+      const created = await ProductService.create({
+        name,
+        description: text(formData, "description"),
+        price: numberField(formData, "price"),
+        stock: numberField(formData, "stock"),
+        category_id: stringField(formData, "category_id"),
+        is_active: checked(formData, "is_active"),
+        is_feature: checked(formData, "is_feature"),
+        submission_id: submissionId,
+      }, tenantId);
+      await ProductImageService.createForProduct(created.id, imagesFrom(formData), tenantId);
+    } catch (error) {
+      // Dos requests corrieron a la vez y el indice unico freno al segundo: el
+      // producto ya existe, asi que el replay se considera exitoso. Cualquier
+      // otro error (slug duplicado incluido) sigue su curso normal.
+      if (submissionId && isUniqueViolation(error, "UQ_products_tenant_submission")) return;
+      throw error;
+    }
   }, { errorPath: "/admin/productos/nuevo" });
 }
 
@@ -257,6 +287,10 @@ export async function deletePromotionAction(formData: FormData) {
 export async function updateBusinessSettingsAction(formData: FormData) {
   return performAdminAction("/admin/configuracion", async (tenantId) => {
     const whatsapp = optionalText(formData, "whatsapp_number");
+    // The 8 storefront section toggles moved out of this form to /admin/inicio.
+    // Reading the current values back keeps a "Negocio" save from resetting them
+    // to false (an absent checkbox submits as unchecked).
+    const current = await BusinessSettingsService.get(tenantId);
     await BusinessSettingsService.update(tenantId, {
       domain: text(formData, "domain"),
       is_active: true,
@@ -269,7 +303,26 @@ export async function updateBusinessSettingsAction(formData: FormData) {
       business_hours: optionalText(formData, "business_hours"),
       address: optionalText(formData, "address"),
       description: optionalText(formData, "description"),
+      show_promociones: current.show_promociones,
+      show_historia: current.show_historia,
+      show_destacados: current.show_destacados,
+      show_proceso: current.show_proceso,
+      show_galeria: current.show_galeria,
+      show_testimonios: current.show_testimonios,
+      show_negocio: current.show_negocio,
+      show_contacto: current.show_contacto,
     });
+  });
+}
+
+export async function updateSectionVisibilityAction(formData: FormData) {
+  return performAdminAction("/admin/inicio", async (tenantId) => {
+    const key = stringField(formData, "key");
+    if (!(SECTION_VISIBILITY_KEYS as readonly string[]).includes(key)) {
+      throw new AppError("VALIDATION_FAILED", "Sección no válida.", { expose: true });
+    }
+    const visible = checked(formData, "visible");
+    await BusinessSettingsService.setSectionVisibility(tenantId, key as SectionVisibilityKey, visible);
   });
 }
 

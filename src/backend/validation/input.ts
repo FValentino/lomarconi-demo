@@ -75,7 +75,10 @@ const productFields = {
   slug: slugSchema.optional(),
 };
 
-export const productCreateSchema = z.object(productFields);
+export const productCreateSchema = z.object({
+  ...productFields,
+  submission_id: z.uuid().nullable().optional(),
+});
 export const productUpdateSchema = z.object(productFields).partial();
 export const productImagesSchema = z.array(z.object({
   url: z.string().trim().max(2048).refine(isSafeImageUrl, "La imagen debe usar una ruta interna o una URL HTTPS."),
@@ -114,6 +117,14 @@ export const businessSettingsUpdateSchema = z.object({
   business_hours: z.string().max(2000).nullable(),
   address: z.string().max(1000).nullable(),
   description: z.string().max(10_000).nullable(),
+  show_promociones: z.boolean(),
+  show_historia: z.boolean(),
+  show_destacados: z.boolean(),
+  show_proceso: z.boolean(),
+  show_galeria: z.boolean(),
+  show_testimonios: z.boolean(),
+  show_negocio: z.boolean(),
+  show_contacto: z.boolean(),
 });
 
 export const imageUploadInputSchema = z.object({

@@ -9,13 +9,13 @@ export default async function AdminPromotionsPage({ searchParams }: {
   searchParams: Promise<{ notice?: string | string[]; error?: string | string[] }>;
 }) {
   const admin = await requireAdmin();
-  const [promotions, categories, products] = await withTenant(admin.tenant_id, async () =>
-    Promise.all([
-      PromotionService.getAllForTenant(admin.tenant_id),
-      CategoryService.getAll(admin.tenant_id),
-      ProductService.getAll(admin.tenant_id),
-    ])
-  );
+  // Serialized on purpose: these queries share withTenant's single connection.
+  const [promotions, categories, products] = await withTenant(admin.tenant_id, async () => {
+    const promotions = await PromotionService.getAllForTenant(admin.tenant_id);
+    const categories = await CategoryService.getAll(admin.tenant_id);
+    const products = await ProductService.getAll(admin.tenant_id);
+    return [promotions, categories, products] as const;
+  });
   const query = await searchParams;
   return (
     <PromotionManagement

@@ -7,13 +7,13 @@ import { requireAdmin } from "@/lib/admin-auth";
 
 export default async function AdminHome() {
   const admin = await requireAdmin();
-  const [products, categories, promotions] = await withTenant(admin.tenant_id, async () =>
-    Promise.all([
-      ProductService.getAll(admin.tenant_id),
-      CategoryService.getAll(admin.tenant_id),
-      PromotionService.getAllForTenant(admin.tenant_id),
-    ])
-  );
+  // Serialized on purpose: these queries share withTenant's single connection.
+  const [products, categories, promotions] = await withTenant(admin.tenant_id, async () => {
+    const products = await ProductService.getAll(admin.tenant_id);
+    const categories = await CategoryService.getAll(admin.tenant_id);
+    const promotions = await PromotionService.getAllForTenant(admin.tenant_id);
+    return [products, categories, promotions] as const;
+  });
   const stats = [
     { label: "Productos activos", value: products.filter((item) => item.is_active).length, total: products.length },
     { label: "Categorías", value: categories.filter((item) => item.is_active).length, total: categories.length },

@@ -181,6 +181,33 @@ Acá editás los **textos e imágenes de las secciones de la portada** (la pági
 4. Para las imágenes usá los mismos formatos que en productos: **JPG, PNG, WEBP, AVIF o GIF**, hasta **8 MB** cada una.
 5. Esperá a que las imágenes terminen de subir (`Lista`) antes de guardar.
 
+### Mostrar u ocultar secciones
+
+Cada tarjeta de esta página tiene un interruptor **`Mostrar en la tienda`** arriba a la derecha:
+
+- **Se guarda solo:** al cambiar el interruptor, el cambio se aplica al instante (se ve «Guardando…» un momento). No hace falta tocar ningún botón.
+- **Las 8 secciones vienen marcadas por defecto:** mientras no las toques, la portada se muestra completa.
+- Desmarcar una sección la **quita de la página de inicio**. El contenido no se borra: solo deja de mostrarse y vuelve a aparecer cuando la marcás de nuevo.
+- El encabezado (logo, menú y botón de WhatsApp) **no se puede ocultar**: es parte del diseño fijo de la tienda.
+
+Las cinco secciones con editor tienen su propio interruptor:
+
+| Sección | Qué oculta |
+|---------|------------|
+| `Historia` | El bloque "nuestra historia" |
+| `Pasos` | Cómo se trabaja |
+| `Testimonios` | Los comentarios de clientes |
+| `Galería` | Las fotos de la tienda |
+| `Cierre (CTA)` | El bloque final con el botón de WhatsApp y las redes sociales |
+
+Además hay tres tarjetas **solo de visibilidad** (su contenido se edita en otra pestaña):
+
+| Tarjeta | Qué oculta | Dónde se edita el contenido |
+|---------|------------|-----------------------------|
+| `Promociones` | El carrusel de ofertas | Pestaña `Promociones` |
+| `Productos destacados` | La grilla de productos marcados como destacados | Pestaña `Productos` (marcar `Destacado`) |
+| `Datos del negocio` | Los horarios de atención y la dirección | Pestaña `Negocio` |
+
 > 💡 **Si no tocás una sección, se muestra el contenido original.** La tienda usa lo que cargaste acá y, si una sección quedó vacía o nunca se editó, vuelve al diseño actual.
 
 ---
@@ -206,6 +233,8 @@ Acá se cargan los datos públicos que ve el cliente en la tienda. **Los cambios
 - Si ocultás una red pero igual cargás su URL, el valor se guarda; vuelve a mostrarse cuando marques de nuevo el checkbox.
 - Mientras una red está oculta y tiene URL cargada, el formulario te avisa: *"La red está oculta: no se muestra en la tienda."*
 - Dejando el checkbox marcado sin URL: Instagram muestra el link genérico de Instagram y Facebook directamente no aparece (no hay link que mostrar).
+
+Las secciones de la página de inicio (mostrar u ocultar) se manejan desde **Tienda web** — ver [Mostrar u ocultar secciones](#mostrar-u-ocultar-secciones).
 
 > ⚠️ **Dos avisos importantes:**
 > 1. **No cambies el `Dominio de la tienda` por tu cuenta.** Si no coincide con la dirección del sitio, la tienda da error 404 y el ingreso al panel falla. Cualquier cambio ahí se hace con el desarrollador.

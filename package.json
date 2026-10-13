@@ -1,27 +1,47 @@
 {
-  "name": "abraso-de-oso",
+  "name": "abrazo-de-oso",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:tenant-isolation": "tsx -r tsconfig-paths/register scripts/test-tenant-isolation.ts",
+    "test:security-inputs": "tsx -r tsconfig-paths/register scripts/test-security-inputs.ts",
+    "test:errors": "tsx -r tsconfig-paths/register scripts/test-error-mapping.ts",
+    "test:slug": "tsx -r tsconfig-paths/register scripts/test-slug.ts",
+    "test:social-links": "tsx -r tsconfig-paths/register scripts/test-social-links.ts",
+    "admin:create": "tsx -r tsconfig-paths/register scripts/admin.ts create-admin",
+    "db:generate": "tsx scripts/db.ts generate",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:revert": "tsx scripts/db.ts revert",
+    "db:show": "tsx scripts/db.ts show"
   },
   "dependencies": {
-    "next": "16.3.5",
+    "@aws-sdk/client-s3": "^3.1146.0",
+    "@aws-sdk/s3-request-presigner": "^3.1146.0",
+    "bcryptjs": "^3.0.3",
+    "next": "16.3.8",
+    "pg": "^8.23.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "typeorm": "^1.1.1",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.5",
+    "eslint-config-next": "^16.3.8",
     "tailwindcss": "^4",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

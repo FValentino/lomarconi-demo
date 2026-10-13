@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { AdminSubmitButton } from "@/features/admin/AdminSubmitButton";
 
 export function AdminPageHeader({ eyebrow, title, description, action }: {
   eyebrow: string;
@@ -84,12 +85,8 @@ export function AdminCheckbox({ label, name, defaultChecked = false }: {
   );
 }
 
-export function AdminSubmit({ label }: { label: string }) {
-  return (
-    <button type="submit" className="min-h-11 rounded-lg bg-ink px-4 text-sm font-medium text-background hover:bg-ink/85">
-      {label}
-    </button>
-  );
+export function AdminSubmit({ label, pendingLabel = "Guardando…" }: { label: string; pendingLabel?: string }) {
+  return <AdminSubmitButton pendingLabel={pendingLabel}>{label}</AdminSubmitButton>;
 }
 
 export function AdminLinkButton({ href, children, tone = "primary" }: {

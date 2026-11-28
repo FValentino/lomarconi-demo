@@ -9,6 +9,7 @@ import {
   type PresignedUpload,
   type PresignedUploadRequest,
 } from "@/backend/types/image-upload.type";
+import type { HomeContentSection } from "@/backend/types/home-content.type";
 import { imageUploadInputSchema, parseInput } from "@/backend/validation/input";
 
 const PRESIGN_TTL_SECONDS = 300;
@@ -43,17 +44,25 @@ function sanitizeFilename(original: string, extension: string): string {
   return `${base || "imagen"}-${uniqueSegment()}.${extension}`;
 }
 
-async function buildPrefix(target: ImageUploadTarget, ownerId: string | null, tenantId: string): Promise<string> {
+export async function buildPrefix(
+  target: ImageUploadTarget,
+  ownerId: string | null,
+  tenantId: string,
+  section: HomeContentSection | null,
+): Promise<string> {
   const root = ROOTS[target];
 
   // The home content row carries no per-image id, so the ownerId is the tenant id itself and
-  // the object path gets a stable "home" segment under that tenant.
+  // the object path gets a stable "home/{section}" segment under that tenant.
   if (target === "home") {
     if (ownerId && ownerId !== tenantId) {
       throw new Error("El contenido de inicio no pertenece a esta tienda.");
     }
-    if (ownerId) return `${root}/${tenantId}/home`;
-    return `${root}/${tenantId}/${PENDING_SEGMENT}/${uniqueSegment()}`;
+    if (!section) {
+      throw new Error("La sección de contenido de inicio es obligatoria.");
+    }
+    if (ownerId) return `${root}/${tenantId}/home/${section}`;
+    return `${root}/${tenantId}/home/${section}/${PENDING_SEGMENT}/${uniqueSegment()}`;
   }
 
   if (ownerId) {
@@ -81,13 +90,14 @@ export class ImageUploadService {
     request = parseInput(imageUploadInputSchema, request);
 
     const ownerId = request.ownerId?.trim() || null;
+    const section = request.section ?? null;
 
     const extension = ALLOWED_CONTENT_TYPES[request.contentType];
     if (!extension) {
       throw new Error("Formato o tamaño de imagen no permitido.");
     }
 
-    const key = `${await buildPrefix(request.target, ownerId, tenantId)}/${sanitizeFilename(request.filename, extension)}`;
+    const key = `${await buildPrefix(request.target, ownerId, tenantId, section)}/${sanitizeFilename(request.filename, extension)}`;
     const command = new PutObjectCommand({
       Bucket: getR2Bucket(),
       Key: key,

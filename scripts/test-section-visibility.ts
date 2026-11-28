@@ -3,7 +3,7 @@ import { resolveStoreSections, ALL_SECTIONS_VISIBLE, type StoreSections } from "
 import type { BusinessSettingsDTO } from "@/backend/types/business-settings.type";
 
 // Simula una fila completa; los overrides permiten dejar show_* sin definir para reproducir
-// una fila anterior a la migracion (Undefined/old row debe comportarse como visible).
+// una fila anterior a la migracion (Undefined/old row mantiene visibles las secciones salvo puntuaciones).
 const row = (overrides: Partial<BusinessSettingsDTO> = {}): BusinessSettingsDTO => ({
   id: "00000000-0000-0000-0000-000000000000",
   domain: "mi-tienda.com",
@@ -23,6 +23,7 @@ const row = (overrides: Partial<BusinessSettingsDTO> = {}): BusinessSettingsDTO 
   show_proceso: true,
   show_galeria: true,
   show_testimonios: true,
+  show_puntuaciones: true,
   show_negocio: true,
   show_contacto: true,
   updated_at: new Date("2026-10-09T00:00:00.000Z"),
@@ -36,6 +37,7 @@ const SECTION_KEYS: (keyof StoreSections)[] = [
   "proceso",
   "galeria",
   "testimonios",
+  "puntuaciones",
   "negocio",
   "contacto",
 ];
@@ -45,10 +47,10 @@ function assertAllVisible(sections: StoreSections, message: string) {
 }
 
 async function main() {
-  // Sin base de datos (settings = null): todas las secciones visibles.
-  assertAllVisible(resolveStoreSections(null), "null settings must keep every section visible");
+  // Sin base de datos (settings = null): secciones visibles salvo puntuaciones.
+  assertAllVisible(resolveStoreSections(null), "null settings must keep default section visibility");
 
-  // Fila vieja (columnas ausentes): todas las secciones visibles.
+  // Fila vieja (columnas ausentes): secciones visibles salvo puntuaciones.
   assertAllVisible(
     resolveStoreSections(row({
       show_promociones: undefined,
@@ -57,14 +59,16 @@ async function main() {
       show_proceso: undefined,
       show_galeria: undefined,
       show_testimonios: undefined,
+      show_puntuaciones: undefined,
       show_negocio: undefined,
       show_contacto: undefined,
     })),
-    "undefined flags must default to visible"
+    "undefined flags must keep sections visible except ratings"
   );
 
-  // Fila actual con todo en true: todas visibles.
-  assertAllVisible(resolveStoreSections(row()), "explicit true must keep every section visible");
+  // Fila actual con todo en true: todas visibles (puntuaciones solo si esta habilitado explicitamente).
+  assert.deepEqual(resolveStoreSections(row()), { ...ALL_SECTIONS_VISIBLE, puntuaciones: true },
+    "explicit true must keep every section visible");
 
   // Un flag en false oculta SOLO esa seccion; el resto sigue visible.
   for (const key of SECTION_KEYS) {
@@ -83,6 +87,7 @@ async function main() {
     show_proceso: false,
     show_galeria: false,
     show_testimonios: false,
+    show_puntuaciones: false,
     show_negocio: false,
     show_contacto: false,
   }));
@@ -96,11 +101,19 @@ async function main() {
     show_proceso: false,
     show_galeria: true,
     show_testimonios: false,
+    show_puntuaciones: false,
     show_negocio: false,
     show_contacto: false,
   }));
   assert.equal(onlyGallery.galeria, true);
   assert.equal(SECTION_KEYS.filter((key) => onlyGallery[key]).length, 1);
+
+  // Ratings are a global toggle, independent of the testimonials section itself.
+  assert.equal(resolveStoreSections(row({ show_puntuaciones: false })).puntuaciones, false);
+  assert.equal(resolveStoreSections(row({ show_puntuaciones: true })).puntuaciones, true);
+  assert.equal(resolveStoreSections(row({ show_puntuaciones: undefined })).puntuaciones, false,
+    "missing ratings must default to hidden");
+  assert.equal(resolveStoreSections(null).puntuaciones, false);
 
   console.info("Store section visibility checks passed.");
 }

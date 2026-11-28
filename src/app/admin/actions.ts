@@ -287,7 +287,7 @@ export async function deletePromotionAction(formData: FormData) {
 export async function updateBusinessSettingsAction(formData: FormData) {
   return performAdminAction("/admin/configuracion", async (tenantId) => {
     const whatsapp = optionalText(formData, "whatsapp_number");
-    // The 8 storefront section toggles moved out of this form to /admin/inicio.
+    // The storefront section flags moved out of this form to /admin/inicio.
     // Reading the current values back keeps a "Negocio" save from resetting them
     // to false (an absent checkbox submits as unchecked).
     const current = await BusinessSettingsService.get(tenantId);
@@ -309,6 +309,7 @@ export async function updateBusinessSettingsAction(formData: FormData) {
       show_proceso: current.show_proceso,
       show_galeria: current.show_galeria,
       show_testimonios: current.show_testimonios,
+      show_puntuaciones: current.show_puntuaciones,
       show_negocio: current.show_negocio,
       show_contacto: current.show_contacto,
     });

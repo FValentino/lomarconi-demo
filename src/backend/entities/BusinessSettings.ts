@@ -56,6 +56,9 @@ export class BusinessSettings {
   @Column("boolean", { default: true })
   show_testimonios: boolean;
 
+  @Column("boolean", { default: false })
+  show_puntuaciones: boolean;
+
   @Column("boolean", { default: true })
   show_negocio: boolean;
 

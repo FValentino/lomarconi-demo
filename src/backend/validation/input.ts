@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AppError } from "@/backend/errors/app-error";
 import { MAX_IMAGE_BYTES } from "@/backend/types/image-upload.type";
+import { homeContentSections } from "@/backend/types/home-content.type";
 
 export function parseInput<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
   const result = schema.safeParse(input);
@@ -123,6 +124,7 @@ export const businessSettingsUpdateSchema = z.object({
   show_proceso: z.boolean(),
   show_galeria: z.boolean(),
   show_testimonios: z.boolean(),
+  show_puntuaciones: z.boolean(),
   show_negocio: z.boolean(),
   show_contacto: z.boolean(),
 });
@@ -130,9 +132,18 @@ export const businessSettingsUpdateSchema = z.object({
 export const imageUploadInputSchema = z.object({
   target: z.enum(["product", "promotion", "home"]),
   ownerId: z.uuid("Identificador de imagen inválido.").nullable().optional(),
+  section: z.enum(homeContentSections).optional(),
   filename: z.string().trim().min(1).max(255),
   contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]),
   fileSize: z.number().int().min(1).max(MAX_IMAGE_BYTES, "Las imágenes no pueden superar los 8 MB."),
+}).superRefine((data, ctx) => {
+  if (data.target === "home" && !data.section) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["section"],
+      message: "La sección es obligatoria para imágenes de inicio.",
+    });
+  }
 });
 
 const homeContentImageValueSchema = z.string().trim().max(2048)
@@ -142,6 +153,8 @@ export const homeContentItemSchema = z.object({
   titulo: z.string().trim().min(1, "El título es obligatorio.").max(200),
   contenido: z.string().max(10_000),
   imagen: homeContentImageValueSchema,
+  imagenes: z.array(homeContentImageValueSchema).max(12, "Cada testimonio puede tener hasta 12 fotos.").optional(),
+  puntuacion: z.coerce.number().int().min(1).max(5).optional(),
 });
 
 export const homeContentSectionListSchema = z.array(homeContentItemSchema)

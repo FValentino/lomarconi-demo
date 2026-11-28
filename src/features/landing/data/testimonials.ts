@@ -2,8 +2,12 @@ export interface Testimonial {
   id: string;
   quote: string;
   name: string;
-  /** initials avatar — no photos needed (design "Open Questions") */
+  /** Initials shown when no photo is configured. */
   initials: string;
+  /** Optional photo URL; the demo entries intentionally omit it. */
+  image?: string;
+  /** Legacy demo copy has no rating; omitting it renders no stars. */
+  rating?: number;
 }
 
 // Quotes are supporting copy in the approved tone; not in the spec — review wording

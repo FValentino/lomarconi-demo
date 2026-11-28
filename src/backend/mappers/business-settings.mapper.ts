@@ -21,6 +21,7 @@ export function mapBusinessSettingsToDTO(settings: BusinessSettings): BusinessSe
     show_proceso: settings.show_proceso,
     show_galeria: settings.show_galeria,
     show_testimonios: settings.show_testimonios,
+    show_puntuaciones: settings.show_puntuaciones,
     show_negocio: settings.show_negocio,
     show_contacto: settings.show_contacto,
     updated_at: settings.updated_at,

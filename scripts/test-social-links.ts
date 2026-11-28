@@ -23,6 +23,7 @@ const row = (overrides: Partial<BusinessSettingsDTO> = {}): BusinessSettingsDTO 
   show_proceso: true,
   show_galeria: true,
   show_testimonios: true,
+  show_puntuaciones: true,
   show_negocio: true,
   show_contacto: true,
   updated_at: new Date("2026-10-07T00:00:00.000Z"),

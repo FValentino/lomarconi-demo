@@ -41,7 +41,12 @@ export default async function Home() {
       ) : null}
       {sections.proceso ? <Process steps={homeContent.process} /> : null}
       {sections.galeria ? <Gallery items={homeContent.gallery} /> : null}
-      {sections.testimonios ? <Testimonials testimonials={homeContent.testimonials} /> : null}
+      {sections.testimonios ? (
+        <Testimonials
+          testimonials={homeContent.testimonials}
+          showRatings={sections.puntuaciones}
+        />
+      ) : null}
       {sections.negocio ? <BusinessInfo businessHours={info.businessHours} address={info.address} /> : null}
       {sections.contacto ? <FinalCta waHref={waHref} socialLinks={info.socialLinks} content={homeContent.finalCta} /> : null}
     </main>

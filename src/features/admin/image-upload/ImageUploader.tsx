@@ -6,30 +6,37 @@ import { ImageUploaderRow } from "@/features/admin/image-upload/ImageUploaderRow
 import { useImageUploader } from "@/features/admin/image-upload/useImageUploader";
 import { useImageUploadBusy } from "@/features/admin/ImageUploadBusyContext";
 import type { ImageUploadTarget } from "@/backend/types/image-upload.type";
+import type { HomeContentSection } from "@/backend/types/home-content.type";
 
 interface ImageUploaderProps {
   target: ImageUploadTarget;
   ownerId?: string;
+  section?: HomeContentSection;
   multiple: boolean;
   legend: string;
   initialUrls?: string[];
   initialRepresentativeUrl?: string;
   /** Overrides the hidden-input name so several uploaders can coexist in one form. */
   inputName?: string;
+  /** Scopes the representative radios when several multiple uploaders share a form. */
+  representativeChoiceName?: string;
 }
 
 export function ImageUploader({
   target,
   ownerId,
+  section,
   multiple,
   legend,
   initialUrls = [],
   initialRepresentativeUrl,
   inputName,
+  representativeChoiceName = "representative_choice",
 }: ImageUploaderProps) {
   const { items, message, representativeUrl, readyUrls, addFiles, addUrl, remove, move, setRepresentativeUrl } = useImageUploader({
     target,
     ownerId,
+    section,
     multiple,
     initialUrls,
     initialRepresentativeUrl,
@@ -48,7 +55,7 @@ export function ImageUploader({
   }, [hasUploading, setUploading]);
 
   return (
-    <fieldset className="rounded-lg border border-ink/15 p-4">
+    <fieldset className="min-w-0 rounded-lg border border-ink/15 p-4">
       <legend className="px-1 text-sm font-semibold text-ink">{legend}</legend>
 
       <ImageDropzone
@@ -69,6 +76,7 @@ export function ImageUploader({
             <ImageUploaderRow
               key={item.id}
               item={item}
+              representativeChoiceName={representativeChoiceName}
               canPromote={multiple}
               canMoveUp={multiple && item.status === "ready" && index > 0}
               canMoveDown={multiple && item.status === "ready" && index < items.length - 1}
@@ -91,7 +99,7 @@ export function ImageUploader({
             onChange={(event) => setExternalUrl(event.target.value)}
             placeholder="https://…"
             aria-label="URL de la imagen"
-            className="min-h-10 flex-1 rounded-lg border border-ink/20 bg-surface px-3 text-sm text-ink placeholder:text-ink/40"
+            className="min-h-10 min-w-0 flex-1 rounded-lg border border-ink/20 bg-surface px-3 text-sm text-ink placeholder:text-ink/40"
           />
           <button
             type="button"

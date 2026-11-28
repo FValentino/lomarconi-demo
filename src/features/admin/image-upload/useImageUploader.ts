@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { presignImageUploadAction } from "@/app/admin/upload-actions";
 import { MAX_IMAGE_BYTES, type ImageUploadTarget } from "@/backend/types/image-upload.type";
+import type { HomeContentSection } from "@/backend/types/home-content.type";
 
 export interface UploaderItem {
   id: string;
@@ -17,6 +18,7 @@ export interface UploaderItem {
 interface UseImageUploaderOptions {
   target: ImageUploadTarget;
   ownerId?: string;
+  section?: HomeContentSection;
   multiple: boolean;
   initialUrls?: string[];
   initialRepresentativeUrl?: string;
@@ -57,6 +59,7 @@ function uploadWithProgress(
 export function useImageUploader({
   target,
   ownerId,
+  section,
   multiple,
   initialUrls = [],
   initialRepresentativeUrl,
@@ -101,6 +104,7 @@ export function useImageUploader({
         const signed = await presignImageUploadAction({
           target,
           ownerId: ownerId ?? null,
+          section,
           filename: file.name,
           contentType: file.type,
           fileSize: file.size,
@@ -111,7 +115,7 @@ export function useImageUploader({
         patchItem(id, { status: "error", error: error instanceof Error ? error.message : "Falló la carga." });
       }
     },
-    [multiple, ownerId, patchItem, target]
+    [multiple, ownerId, patchItem, section, target]
   );
 
   const addFiles = useCallback(

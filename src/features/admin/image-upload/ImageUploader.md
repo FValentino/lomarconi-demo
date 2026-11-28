@@ -48,11 +48,18 @@ Cada archivo es un `UploaderItem` con `status` en `uploading` | `ready` | `error
 ## Claves de objeto
 
 ```
-productos/{tenant_id}/{slug}/{archivo}            # producto ya existente
-productos/{tenant_id}/pendiente/{id}/{archivo}    # producto en alta
-promociones/{tenant_id}/{promotion_id}/{archivo}  # promoción ya existente
-promociones/{tenant_id}/pendiente/{id}/{archivo}  # promoción en alta
+productos/{tenant_id}/{slug}/{archivo}                         # producto ya existente
+productos/{tenant_id}/pendiente/{id}/{archivo}                 # producto en alta
+promociones/{tenant_id}/{promotion_id}/{archivo}               # promoción ya existente
+promociones/{tenant_id}/pendiente/{id}/{archivo}               # promoción en alta
+inicio/{tenant_id}/home/{section}/{archivo}                    # contenido de inicio
+inicio/{tenant_id}/home/{section}/pendiente/{id}/{archivo}     # contenido de inicio sin owner
 ```
+
+`{section}` usa el valor existente de `HomeContentSection`: `brandStory`, `process`,
+`testimonials`, `gallery` o `finalCta`. El admin envía esa sección al pedir la URL prefirmada y el
+backend la valida; las subidas de inicio sin sección se rechazan. `finalCta` está en el tipo, pero
+hoy no tiene uploader: la vista pública no muestra imagen para esa sección.
 
 `tenant_id` va primero a propósito: sin él dos tiendas con un producto llamado igual se
 pisarían en silencio. En alta no existe todavía ni el slug ni el id de promoción (la

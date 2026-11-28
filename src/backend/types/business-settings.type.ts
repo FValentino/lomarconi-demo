@@ -17,6 +17,7 @@ export interface BusinessSettingsDTO {
   show_proceso: boolean;
   show_galeria: boolean;
   show_testimonios: boolean;
+  show_puntuaciones: boolean;
   show_negocio: boolean;
   show_contacto: boolean;
   updated_at: Date;
@@ -33,6 +34,7 @@ export const SECTION_VISIBILITY_KEYS = [
   "show_proceso",
   "show_galeria",
   "show_testimonios",
+  "show_puntuaciones",
   "show_negocio",
   "show_contacto",
 ] as const;

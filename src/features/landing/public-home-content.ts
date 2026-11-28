@@ -12,7 +12,7 @@ import {
   finalCta as finalCtaCopy,
   processSteps,
 } from "@/features/landing/data/copy";
-import { testimonials as staticTestimonials } from "@/features/landing/data/testimonials";
+import { normalizeTestimonials, type PublicTestimonial } from "@/features/landing/normalize-testimonials";
 import { gallery as staticGallery } from "@/features/landing/data/gallery";
 import { brandHistoryImage, howWeWorkImages } from "@/features/landing/images";
 
@@ -39,12 +39,7 @@ export interface PublicProcessStep {
   image: LandingImageData;
 }
 
-export interface PublicTestimonial {
-  id: string;
-  name: string;
-  quote: string;
-  initials: string;
-}
+export type { PublicTestimonial } from "@/features/landing/normalize-testimonials";
 
 export interface PublicGalleryItem {
   id: string;
@@ -79,13 +74,6 @@ const defaultProcess: PublicProcessStep[] = processSteps.map((step) => ({
   titulo: step.title,
   contenido: step.description,
   image: howWeWorkImages[step.id],
-}));
-
-const defaultTestimonials: PublicTestimonial[] = staticTestimonials.map((item) => ({
-  id: item.id,
-  name: item.name,
-  quote: item.quote,
-  initials: item.initials,
 }));
 
 const defaultGallery: PublicGalleryItem[] = staticGallery.map((item) => ({
@@ -139,16 +127,6 @@ function stepFallback(index: number): PublicProcessStep {
   };
 }
 
-function initialsFrom(name: string): string {
-  const initials = name
-    .split(/\s+/)
-    .map((word) => word.charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("");
-  return initials.toUpperCase() || "?";
-}
-
 function normalizeBrandStory(content: Record<string, unknown>): PublicBrandStory {
   const section = asRecord(content.brandStory);
   if (!section) return defaultBrandStory;
@@ -181,20 +159,6 @@ function normalizeProcess(content: Record<string, unknown>): PublicProcessStep[]
         : fallback.image,
     };
   });
-}
-
-function normalizeTestimonials(content: Record<string, unknown>): PublicTestimonial[] {
-  const section = asList(content.testimonials);
-  if (!section || section.length === 0) return defaultTestimonials;
-
-  const items = section.slice(0, 12).flatMap((raw, index) => {
-    const record = asRecord(raw);
-    const name = asString(record?.titulo).trim();
-    const quote = asString(record?.contenido).trim();
-    if (!name || !quote) return [];
-    return [{ id: `t-${index + 1}`, name, quote, initials: initialsFrom(name) }];
-  });
-  return items.length > 0 ? items : defaultTestimonials;
 }
 
 function normalizeGallery(content: Record<string, unknown>): PublicGalleryItem[] {

@@ -26,16 +26,43 @@ function galleryFrom(formData: FormData): HomeContentSectionData[] {
     .map((url) => ({ titulo: "", contenido: "", imagen: url }));
 }
 
+const MAX_IMAGES_PER_ITEM = 12;
+const ROW_FIELD_PATTERN = /^item_(.+)_(titulo|contenido|imagenes|imagenes_representative|imagen|puntuacion)$/;
+type RowField = "titulo" | "contenido" | "imagenes" | "imagenes_representative" | "imagen" | "puntuacion";
+
 // Rows are named `item_{rowKey}_{field}` by the editor; iterating FormData keeps the visual
 // order because React builds it from the DOM.
 function listFrom(formData: FormData): HomeContentSectionData[] {
   const rows = new Map<string, HomeContentSectionData>();
+  const representatives = new Map<string, string>();
   for (const [key, value] of formData.entries()) {
-    const match = /^item_(.+)_(titulo|contenido|imagen)$/.exec(key);
+    const match = ROW_FIELD_PATTERN.exec(key);
     if (!match || typeof value !== "string") continue;
-    const row = rows.get(match[1]) ?? { titulo: "", contenido: "", imagen: "" };
-    row[match[2] as keyof HomeContentSectionData] = value;
-    rows.set(match[1], row);
+    const rowKey = match[1];
+    const field = match[2] as RowField;
+    const row = rows.get(rowKey) ?? { titulo: "", contenido: "", imagen: "" };
+    if (field === "puntuacion") {
+      const rating = value.trim();
+      // An empty select must be omitted: z.coerce.number() turns "" into 0 and fails min(1).
+      if (rating) row.puntuacion = Number(rating);
+    } else if (field === "imagenes") {
+      row.imagenes = value.split(/\r?\n/).map((url) => url.trim()).filter(Boolean)
+        .slice(0, MAX_IMAGES_PER_ITEM);
+    } else if (field === "imagenes_representative") {
+      representatives.set(rowKey, value.trim());
+    } else {
+      row[field] = value;
+    }
+    rows.set(rowKey, row);
+  }
+  // The representative radio only reorders gallery photos; the profile photo has its own field.
+  for (const [rowKey, representative] of representatives) {
+    const row = rows.get(rowKey);
+    const imagenes = row?.imagenes;
+    if (!row || !imagenes) continue;
+    const index = imagenes.indexOf(representative);
+    if (index <= 0) continue;
+    row.imagenes = [representative, ...imagenes.slice(0, index), ...imagenes.slice(index + 1)];
   }
   return [...rows.values()];
 }

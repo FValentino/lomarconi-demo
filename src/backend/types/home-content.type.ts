@@ -13,6 +13,10 @@ export interface HomeContentSectionData {
   titulo: string;
   contenido: string;
   imagen: string;
+  /** Up to 12 photos; testimonials render them as a thumbnail strip. */
+  imagenes?: string[];
+  /** 1–5 star rating; only meaningful for testimonials. */
+  puntuacion?: number;
 }
 
 export interface HomeContentDTO {

@@ -12,9 +12,10 @@ const STATUS_LABEL: Record<UploaderItem["status"], string> = {
   error: "Error",
 };
 
-export function ImageUploaderRow({ item, isRepresentative, canPromote, canMoveUp, canMoveDown, onPromote, onMoveUp, onMoveDown, onRemove }: {
+export function ImageUploaderRow({ item, isRepresentative, representativeChoiceName, canPromote, canMoveUp, canMoveDown, onPromote, onMoveUp, onMoveDown, onRemove }: {
   item: UploaderItem;
   isRepresentative: boolean;
+  representativeChoiceName: string;
   canPromote: boolean;
   canMoveUp: boolean;
   canMoveDown: boolean;
@@ -26,7 +27,7 @@ export function ImageUploaderRow({ item, isRepresentative, canPromote, canMoveUp
   const moveButtonClass = "grid size-6 shrink-0 place-items-center rounded-md border border-ink/20 text-xs font-medium text-ink hover:bg-secondary/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
-    <li className="flex items-center gap-3 rounded-lg border border-ink/10 bg-surface p-2">
+    <li className="flex flex-wrap items-center gap-3 rounded-lg border border-ink/10 bg-surface p-2">
       <img
         src={item.previewUrl}
         alt=""
@@ -47,7 +48,7 @@ export function ImageUploaderRow({ item, isRepresentative, canPromote, canMoveUp
       </div>
       {canPromote ? (
         <label className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink">
-          <input type="radio" name="representative_choice" checked={isRepresentative} onChange={onPromote} className="size-4 accent-ink" />
+          <input type="radio" name={representativeChoiceName} checked={isRepresentative} onChange={onPromote} className="size-4 accent-ink" />
           Representativa
         </label>
       ) : null}

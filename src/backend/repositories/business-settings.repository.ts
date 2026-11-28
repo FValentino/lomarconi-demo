@@ -37,14 +37,17 @@ export class BusinessSettingsRepository {
   static async update(tenantId: string, data: UpdateBusinessSettingsDTO): Promise<BusinessSettings> {
     const repo = await this.getRepo();
     const settings = await this.get(tenantId);
-    return repo.save(repo.merge(settings, { ...data, domain: normalizeDomain(data.domain) }));
+    return repo.save(repo.merge(settings, {
+      ...data,
+      domain: normalizeDomain(data.domain),
+    }));
   }
 
   // Targeted single-column update: only the given section flag changes, so overlapping
   // autosaves of different flags can't resurrect each other's values.
   static async setSectionVisibility(tenantId: string, key: SectionVisibilityKey, visible: boolean): Promise<BusinessSettings> {
     const repo = await this.getRepo();
-    const patch: Partial<Record<SectionVisibilityKey, boolean>> = { [key]: visible };
+    const patch = { [key]: visible } as Partial<BusinessSettings>;
     await repo.update({ id: tenantId, is_active: true }, patch);
     return this.get(tenantId);
   }

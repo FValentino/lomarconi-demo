@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { updateHomeContentSectionAction } from "@/app/admin/actions";
 import type { HomeContentSectionData } from "@/backend/types/home-content.type";
 import type { BusinessSettingsDTO, SectionVisibilityKey } from "@/backend/types/business-settings.type";
+import { isSafeImageUrl } from "@/backend/validation/input";
 import { AdminField, AdminNotice, AdminPageHeader, AdminPanel, AdminSubmit, AdminTextArea } from "@/features/admin/AdminComponents";
 import { ImageUploader } from "@/features/admin/image-upload/ImageUploader";
 import { HomeContentItemsEditor, type HomeContentItem } from "@/features/admin/HomeContentItemsEditor";
@@ -19,6 +20,10 @@ function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
+function asRating(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5 ? value : undefined;
+}
+
 function sectionOf(content: Record<string, unknown>, key: string): HomeContentSectionData {
   const section = asRecord(content[key]);
   return {
@@ -32,10 +37,19 @@ function listOf(content: Record<string, unknown>, key: string): HomeContentItem[
   const list = Array.isArray(content[key]) ? content[key] : [];
   return list.map((raw) => {
     const item = asRecord(raw);
+    const imagenes = Array.isArray(item?.imagenes)
+      ? item.imagenes
+        .filter((url): url is string => typeof url === "string")
+        .map((url) => url.trim())
+        .filter(isSafeImageUrl)
+        .slice(0, 12)
+      : [];
     return {
       titulo: asString(item?.titulo),
       contenido: asString(item?.contenido),
       imagen: asString(item?.imagen),
+      imagenes,
+      puntuacion: asRating(item?.puntuacion),
     };
   });
 }
@@ -69,10 +83,11 @@ interface HomeContentFormProps {
 }
 
 function sectionToggle(sections: HomeContentSections, sectionKey: SectionVisibilityKey, label: string, hint?: string) {
+  const fallback = sectionKey === "show_puntuaciones" ? false : true;
   return (
     <SectionVisibilityToggle
       sectionKey={sectionKey}
-      defaultChecked={sections[sectionKey] ?? true}
+      defaultChecked={sections[sectionKey] ?? fallback}
       label={label}
       hint={hint}
     />
@@ -108,6 +123,7 @@ export function HomeContentForm({ content, sections, ownerId, notice, error }: H
             <ImageUploader
               target="home"
               ownerId={ownerId}
+              section="brandStory"
               multiple={false}
               legend="Imagen de la sección"
               initialUrls={brandStory.imagen ? [brandStory.imagen] : []}
@@ -126,13 +142,28 @@ export function HomeContentForm({ content, sections, ownerId, notice, error }: H
               itemNoun="Paso"
               tituloLabel="Título del paso"
               contenidoLabel="Descripción"
+              section="process"
               showImage
             />
             <div className="flex justify-end"><AdminSubmit label="Guardar proceso" /></div>
           </form>
         </FormCard>
 
-        <FormCard title="Testimonios" description="Hasta 12 testimonios: el nombre encabeza la cita." action={sectionToggle(sections, "show_testimonios", "Mostrar en la tienda")}>
+        <FormCard
+          title="Testimonios"
+          description="Hasta 12 testimonios: el nombre encabeza la cita."
+          action={
+            <div className="space-y-2">
+              {sectionToggle(sections, "show_testimonios", "Mostrar en la tienda")}
+              {sectionToggle(
+                sections,
+                "show_puntuaciones",
+                "Mostrar puntuaciones",
+                "Oculta las estrellas de todos los testimonios; conserva las puntuaciones guardadas.",
+              )}
+            </div>
+          }
+        >
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="testimonials" />
             <HomeContentItemsEditor
@@ -142,7 +173,9 @@ export function HomeContentForm({ content, sections, ownerId, notice, error }: H
               itemNoun="Testimonio"
               tituloLabel="Nombre"
               contenidoLabel="Testimonio"
-              showImage={false}
+              section="testimonials"
+              showImages
+              showRating
             />
             <div className="flex justify-end"><AdminSubmit label="Guardar testimonios" /></div>
           </form>
@@ -154,6 +187,7 @@ export function HomeContentForm({ content, sections, ownerId, notice, error }: H
             <ImageUploader
               target="home"
               ownerId={ownerId}
+              section="gallery"
               multiple
               legend="Imágenes de la galería"
               initialUrls={galleryImages}

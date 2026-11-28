@@ -7,6 +7,7 @@ export interface StoreSections {
   proceso: boolean;
   galeria: boolean;
   testimonios: boolean;
+  puntuaciones: boolean;
   negocio: boolean;
   contacto: boolean;
 }
@@ -18,12 +19,13 @@ export const ALL_SECTIONS_VISIBLE: StoreSections = {
   proceso: true,
   galeria: true,
   testimonios: true,
+  puntuaciones: false,
   negocio: true,
   contacto: true,
 };
 
-// A missing/undefined flag defaults to visible (true), so stores that predate the columns
-// keep every section until the owner toggles one off in the admin panel.
+// Missing flags default to visible (true), so stores that predate the columns keep their
+// sections; ratings are opt-in and stay off until the owner enables them.
 export function resolveStoreSections(settings: BusinessSettingsDTO | null): StoreSections {
   return {
     promociones: settings?.show_promociones ?? true,
@@ -32,6 +34,7 @@ export function resolveStoreSections(settings: BusinessSettingsDTO | null): Stor
     proceso: settings?.show_proceso ?? true,
     galeria: settings?.show_galeria ?? true,
     testimonios: settings?.show_testimonios ?? true,
+    puntuaciones: settings?.show_puntuaciones ?? false,
     negocio: settings?.show_negocio ?? true,
     contacto: settings?.show_contacto ?? true,
   };

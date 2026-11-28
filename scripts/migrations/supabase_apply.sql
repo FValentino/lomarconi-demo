@@ -98,6 +98,30 @@ ALTER TABLE public."User" ADD COLUMN IF NOT EXISTS "session_version" integer NOT
 
 COMMIT;
 
+-- --- 5) Visibilidad global de las puntuaciones de testimonios ----------------
+-- Un único flag para todas las estrellas de la portada. Las puntuaciones
+-- arrancan ocultas: el default es false y el dueño las habilita desde el panel
+-- de administración. Mostrarlas no borra los valores guardados; "Sin puntuación"
+-- sigue significando que ese testimonio concreto no tiene estrellas.
+
+BEGIN;
+
+ALTER TABLE "business_settings" ADD COLUMN IF NOT EXISTS "show_puntuaciones" boolean NOT NULL DEFAULT false;
+
+COMMIT;
+
+-- --- 6) Estilo con fotos para los testimonios -------------------------------
+-- Un único flag global para la presentación de los testimonios en la portada.
+-- Default false: se mantiene el estilo simple actual hasta que el dueño active
+-- "Estilo con fotos" en el panel. Cambiarlo no modifica las fotos ni las
+-- puntuaciones guardadas. Aplicar ANTES del deploy (synchronize desactivado).
+
+BEGIN;
+
+ALTER TABLE "business_settings" ADD COLUMN IF NOT EXISTS "testimonios_con_fotos" boolean NOT NULL DEFAULT false;
+
+COMMIT;
+
 -- ===========================================================================
 -- Verificación (correr aparte, después del bloque anterior)
 -- ===========================================================================
@@ -127,4 +151,14 @@ COMMIT;
 --   SELECT relrowsecurity FROM pg_class WHERE relname = 'password_reset_tokens';
 --
 --   SELECT policyname FROM pg_policies WHERE tablename = 'password_reset_tokens';
+--
+-- 5) Debe devolver 1 fila
+--
+--   SELECT column_name FROM information_schema.columns
+--   WHERE table_name = 'business_settings' AND column_name = 'show_puntuaciones';
+--
+-- 6) Debe devolver 1 fila
+--
+--   SELECT column_name FROM information_schema.columns
+--   WHERE table_name = 'business_settings' AND column_name = 'testimonios_con_fotos';
 -- ===========================================================================

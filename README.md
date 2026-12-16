@@ -112,6 +112,17 @@ pnpm dev
 
 Pure test scripts live under `scripts/test-*.ts` and are exposed as `pnpm test:<name>`.
 
+## Cloudflare Workers
+
+OpenNext packages the Next.js server for Workers; do not deploy the plain `next build` output
+directly with Wrangler.
+
+- Set the Workers build command to `npm run cf:build`.
+- Set the Workers deploy command to `npx opennextjs-cloudflare deploy`.
+- For a local build and deployment, run `npm run cf:deploy`.
+- Configure the required application environment variables from `.env.example` in Cloudflare.
+  Keep `DATABASE_URL_OWNER` out of the Worker runtime; it is only for migrations and provisioning.
+
 ## Operational notes
 
 - Keep `DATABASE_URL_OWNER` out of the application runtime path. Only scripts and migrations use it.

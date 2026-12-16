@@ -1,6 +1,6 @@
 import type { HomeContentSection } from "@/backend/types/home-content.type";
 
-export type ImageUploadTarget = "product" | "promotion" | "home";
+export type ImageUploadTarget = "product" | "promotion" | "home" | "brand";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 

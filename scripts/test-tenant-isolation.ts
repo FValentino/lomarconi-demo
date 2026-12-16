@@ -20,7 +20,7 @@ async function main() {
     throw new Error("Definí DATABASE_URL (o DATABASE_URL_OWNER) para ejecutar la prueba contra una base de prueba");
   }
   if (!process.env.DATABASE_URL_APP) {
-    throw new Error("Definí DATABASE_URL_APP con el DSN de abrazo_app para ejecutar las pruebas RLS");
+    throw new Error("Definí DATABASE_URL_APP con el DSN del rol de aplicación restringido para ejecutar las pruebas RLS");
   }
 
   const database = await getOwnerDatabase();

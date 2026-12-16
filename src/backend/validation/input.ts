@@ -2,6 +2,8 @@ import { z } from "zod";
 import { AppError } from "@/backend/errors/app-error";
 import { MAX_IMAGE_BYTES } from "@/backend/types/image-upload.type";
 import { homeContentSections } from "@/backend/types/home-content.type";
+import { STORE_SECTION_KEYS } from "@/lib/store-design";
+import { isSafeColor, isSafeLength, isSafeShadow, STORE_FONT_KEYS, STORE_TEXTURE_KEYS } from "@/lib/store-theme";
 
 export function parseInput<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
   const result = schema.safeParse(input);
@@ -129,8 +131,55 @@ export const businessSettingsUpdateSchema = z.object({
   show_contacto: z.boolean(),
 });
 
+const storeColorSchema = z.string().trim().max(64)
+  .refine(isSafeColor, "Usá un color hex, rgb o hsl válido.");
+const storeLengthSchema = z.string().trim().max(32)
+  .refine(isSafeLength, "Usá una medida CSS válida (por ejemplo 1rem o 12px).");
+const storeShadowSchema = z.string().trim().max(200)
+  .refine(isSafeShadow, "La sombra contiene caracteres no permitidos.");
+const storeImageUrlSchema = z.string().trim().max(2048)
+  .refine(isSafeImageUrl, "La imagen debe usar una ruta interna o una URL HTTPS.");
+const storeLocaleSchema = z.string().trim().max(20)
+  .regex(/^[a-z]{2}(?:-[A-Za-z]{2,8})?$/, "Usá un idioma como es-AR o en-US.");
+
+export const storeDesignConfigSchema = z.object({
+  brand: z.object({
+    displayName: z.string().trim().max(160, "El nombre visible no puede superar 160 caracteres.").nullable().optional(),
+    tagline: z.string().trim().max(240, "La frase corta no puede superar 240 caracteres.").nullable().optional(),
+    logoUrl: storeImageUrlSchema.nullable().optional(),
+    faviconUrl: storeImageUrlSchema.nullable().optional(),
+    ogImageUrl: storeImageUrlSchema.nullable().optional(),
+    locale: storeLocaleSchema.optional(),
+    whatsappDefaultMessage: z.string().max(1000, "El mensaje no puede superar 1000 caracteres.").nullable().optional(),
+  }).optional(),
+  theme: z.object({
+    palette: z.object({
+      background: storeColorSchema.optional(),
+      foreground: storeColorSchema.optional(),
+      primary: storeColorSchema.optional(),
+      secondary: storeColorSchema.optional(),
+      ink: storeColorSchema.optional(),
+      accent: storeColorSchema.optional(),
+      onPrimary: storeColorSchema.optional(),
+      surface: storeColorSchema.optional(),
+    }).optional(),
+    fonts: z.object({
+      sans: z.enum(STORE_FONT_KEYS).optional(),
+      display: z.enum(STORE_FONT_KEYS).optional(),
+    }).optional(),
+    radiusCard: storeLengthSchema.optional(),
+    radiusButton: storeLengthSchema.optional(),
+    shadowSoft: storeShadowSchema.optional(),
+    texture: z.enum(STORE_TEXTURE_KEYS).optional(),
+  }).optional(),
+  layout: z.object({
+    heroVariant: z.enum(["split-photo", "centered", "minimal"]).optional(),
+    sectionOrder: z.array(z.enum(STORE_SECTION_KEYS)).max(STORE_SECTION_KEYS.length).optional(),
+  }).optional(),
+});
+
 export const imageUploadInputSchema = z.object({
-  target: z.enum(["product", "promotion", "home"]),
+  target: z.enum(["product", "promotion", "home", "brand"]),
   ownerId: z.uuid("Identificador de imagen inválido.").nullable().optional(),
   section: z.enum(homeContentSections).optional(),
   filename: z.string().trim().min(1).max(255),
@@ -169,6 +218,7 @@ const homeContentGalleryItemSchema = z.object({
 
 /** The admin saves ONE section per submit, so validation takes `{ section, data }`. */
 export const homeContentSectionSchema = z.discriminatedUnion("section", [
+  z.object({ section: z.literal("hero"), data: homeContentItemSchema }),
   z.object({ section: z.literal("brandStory"), data: homeContentItemSchema }),
   z.object({ section: z.literal("finalCta"), data: homeContentItemSchema }),
   z.object({ section: z.literal("process"), data: homeContentSectionListSchema.max(6, "El proceso puede tener hasta 6 pasos.") }),

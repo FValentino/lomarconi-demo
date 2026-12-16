@@ -24,7 +24,7 @@ The system MUST resolve the WhatsApp business number from a single configuration
 
 ### Requirement: Deep-Link Builder
 
-The system MUST provide a helper that builds `https://wa.me/{number}?text={message}` with proper URL encoding of Spanish text (accents, spaces, punctuation). It MUST support message templates: general CTA, custom-order, and per-product. The custom-order message MUST be pre-composed (e.g. "¡Hola! Quiero encargar un amigurumi personalizado.") requiring no form input.
+The system MUST provide a helper that builds `https://wa.me/{number}?text={message}` with proper URL encoding of Spanish text (accents, spaces, punctuation). It MUST support message templates: general CTA, custom-order, and per-product. The custom-order message MUST be pre-composed (e.g. "¡Hola Lorena! Me gustaría conversar sobre un vestido a medida.") requiring no form input.
 
 #### Scenario: Encoding
 

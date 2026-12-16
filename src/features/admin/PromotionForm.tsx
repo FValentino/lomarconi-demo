@@ -17,7 +17,7 @@ export function PromotionForm({ promotion, categories, products }: {
       <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label="Título" name="title" defaultValue={promotion?.title} required />
         <AdminField label="Texto del botón" name="cta_text" defaultValue={promotion?.cta_text ?? "Ver productos"} required />
-        <AdminField label="Enlace" name="href" defaultValue={promotion?.href ?? "/catalogo"} required />
+        <AdminField label="Enlace" name="href" defaultValue={promotion?.href ?? "/trabajos"} required />
         <AdminField label="Orden" name="sort_order" type="number" min={0} step={1} defaultValue={promotion?.sort_order ?? 0} required />
         <AdminField label="Descuento automático (%)" name="discount_percent" type="number" min={0} max={99.99} step={0.01} defaultValue={promotion?.discount_percent ?? 0} required />
         <AdminField label="Texto alternativo de imagen" name="image_alt" defaultValue={promotion?.image_alt} />

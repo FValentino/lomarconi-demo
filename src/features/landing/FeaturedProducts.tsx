@@ -1,21 +1,10 @@
-import Image from "next/image";
 import { Reveal } from "@/shared/use-reveal";
 import { Section } from "@/shared/Section";
-import {
-  featuredProducts,
-  featuredSection,
-} from "@/features/landing/data/copy";
-import { productImages } from "@/features/landing/images";
+import { featuredSection } from "@/features/landing/data/copy";
 import type { Product } from "@/features/catalogo/products";
 import { ProductCard } from "@/features/catalogo/ProductCard";
 
-export function FeaturedProducts({
-  products,
-  whatsappNumber,
-}: {
-  products?: Product[];
-  whatsappNumber: string;
-}) {
+export function FeaturedProducts({ products }: { products: Product[] }) {
   return (
     <Section
       headingId="featured-heading"
@@ -24,31 +13,20 @@ export function FeaturedProducts({
       lead={featuredSection.lead}
       align="center"
     >
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {products !== undefined ? products.map((product) => (
-          <Reveal as="li" key={product.id}>
-            <ProductCard product={product} whatsappNumber={whatsappNumber} />
-          </Reveal>
-        )) : featuredProducts.map((product) => {
-          const image = productImages[product.imageKey];
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+        {products.map((product, index) => {
+          const isLead = index === 0;
           return (
-            <Reveal as="li" key={product.id}>
-              <article className="h-full overflow-hidden rounded-radius-card bg-secondary/30 shadow-soft">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full object-cover rounded"
-                  style={{ aspectRatio: image.aspect }}
-                />
-                <div className="p-5">
-                  <h3 className="font-display text-xl font-semibold text-ink">
-                    {product.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
-                    {product.description}
-                  </p>
-                </div>
-              </article>
+            <Reveal
+              as="li"
+              key={product.id}
+              className={isLead ? "col-span-2 md:col-span-2" : undefined}
+            >
+              <ProductCard
+                product={product}
+                priority={index < 2}
+                aspectClassName={isLead ? "aspect-[16/10]" : "aspect-[4/5]"}
+              />
             </Reveal>
           );
         })}

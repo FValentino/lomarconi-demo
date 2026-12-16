@@ -14,6 +14,7 @@ import { createAdminSession, clearAdminSession, requireAdmin } from "@/lib/admin
 import { getCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
 import { homeContentSectionInput } from "@/app/admin/home-content-form-data";
+import { parseStoreDesignForm } from "@/features/admin/store-design-form-data";
 import { SECTION_VISIBILITY_KEYS, type SectionVisibilityKey } from "@/backend/types/business-settings.type";
 import { isUniqueViolation } from "@/backend/utils/pg-error";
 
@@ -21,7 +22,7 @@ export interface LoginState {
   error?: string;
 }
 
-type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion" | "/admin/inicio";
+type AdminPath = "/admin/productos" | "/admin/categorias" | "/admin/promociones" | "/admin/configuracion" | "/admin/inicio" | "/admin/diseno";
 type AdminCreatePath = "/admin/productos/nuevo" | "/admin/categorias/nuevo" | "/admin/promociones/nuevo";
 
 const SERVER_UNREACHABLE = "No pudimos conectar con el servidor. Intentá de nuevo en un momento.";
@@ -331,5 +332,11 @@ export async function updateHomeContentSectionAction(formData: FormData) {
   return performAdminAction("/admin/inicio", async (tenantId) => {
     const { section, data } = homeContentSectionInput(formData);
     await HomeContentService.updateSection(tenantId, section, data);
+  });
+}
+
+export async function updateDesignConfigAction(formData: FormData) {
+  return performAdminAction("/admin/diseno", async (tenantId) => {
+    await BusinessSettingsService.setDesignConfig(tenantId, parseStoreDesignForm(formData));
   });
 }

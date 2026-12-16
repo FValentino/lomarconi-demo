@@ -1,40 +1,58 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
-import { products as fallbackProducts, type Product } from "@/features/catalogo/products";
-import { waNumber as defaultWhatsappNumber } from "@/shared/whatsapp";
+import type { Product } from "@/features/catalogo/products";
 
-const STORAGE_KEY = "abrazo-de-oso-cart";
-const EMPTY_CART: StoredCartItem[] = [];
+const STORAGE_KEY = "store-consulta";
+const LEGACY_STORAGE_KEYS = ["store-cart", "abrazo-de-oso-cart"];
+const EMPTY_SELECTION: StoredSelectionItem[] = [];
 
-interface StoredCartItem {
-  productId: string;
-  quantity: number;
+function migrateLegacyStorage() {
+  if (typeof window === "undefined") return;
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) return;
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      const legacy = localStorage.getItem(legacyKey);
+      if (legacy) {
+        localStorage.setItem(STORAGE_KEY, legacy);
+        localStorage.removeItem(legacyKey);
+        return;
+      }
+    }
+  } catch {
+    // localStorage can be unavailable; selection still works in memory.
+  }
 }
 
-export interface CartItem extends StoredCartItem {
+if (typeof window !== "undefined") migrateLegacyStorage();
+
+interface StoredSelectionItem {
+  productId: string;
+}
+
+export interface ConsultationItem {
+  productId: string;
   product: Product;
 }
 
 interface CartContextValue {
   products: Product[];
-  whatsappNumber: string;
-  items: CartItem[];
+  whatsappNumber: string | null;
+  items: ConsultationItem[];
   count: number;
-  subtotal: number;
   addItem: (productId: string) => void;
-  setQuantity: (productId: string, quantity: number) => void;
   removeItem: (productId: string) => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
 let cachedSerialized: string | null = null;
-let cachedItems: StoredCartItem[] = EMPTY_CART;
+let cachedItems: StoredSelectionItem[] = EMPTY_SELECTION;
 const listeners = new Set<() => void>();
 
 function getStoredItems(products: Product[]) {
-  if (typeof window === "undefined") return EMPTY_CART;
+  if (typeof window === "undefined") return EMPTY_SELECTION;
 
   const serialized = localStorage.getItem(STORAGE_KEY);
   if (serialized === cachedSerialized) return cachedItems;
@@ -43,19 +61,22 @@ function getStoredItems(products: Product[]) {
   try {
     const parsed: unknown = serialized ? JSON.parse(serialized) : [];
     const validIds = new Set(products.map((product) => product.id));
+    const seen = new Set<string>();
     cachedItems = Array.isArray(parsed)
-      ? parsed.filter(
-          (item): item is StoredCartItem =>
-            typeof item?.productId === "string" &&
-            validIds.has(item.productId) &&
-            Number.isInteger(item.quantity) &&
-            item.quantity > 0,
-        )
-      : EMPTY_CART;
+      ? parsed.flatMap((item): StoredSelectionItem[] => {
+          const productId =
+            typeof (item as { productId?: unknown })?.productId === "string"
+              ? (item as { productId: string }).productId
+              : null;
+          if (!productId || !validIds.has(productId) || seen.has(productId)) return [];
+          seen.add(productId);
+          return [{ productId }];
+        })
+      : EMPTY_SELECTION;
   } catch {
     localStorage.removeItem(STORAGE_KEY);
     cachedSerialized = null;
-    cachedItems = EMPTY_CART;
+    cachedItems = EMPTY_SELECTION;
   }
   return cachedItems;
 }
@@ -71,7 +92,7 @@ function subscribeToCart(listener: () => void) {
   };
 }
 
-function writeStoredItems(items: StoredCartItem[]) {
+function writeStoredItems(items: StoredSelectionItem[]) {
   const serialized = JSON.stringify(items);
   localStorage.setItem(STORAGE_KEY, serialized);
   cachedSerialized = serialized;
@@ -81,51 +102,23 @@ function writeStoredItems(items: StoredCartItem[]) {
 
 export function CartProvider({
   children,
-  products = fallbackProducts,
-  whatsappNumber = defaultWhatsappNumber,
+  products = [],
+  whatsappNumber = null,
 }: {
   children: ReactNode;
   products?: Product[];
-  whatsappNumber?: string;
+  whatsappNumber?: string | null;
 }) {
   const storedItems = useSyncExternalStore(
     subscribeToCart,
     () => getStoredItems(products),
-    () => EMPTY_CART,
+    () => EMPTY_SELECTION,
   );
 
   function addItem(productId: string) {
     const items = getStoredItems(products);
-    const product = products.find((entry) => entry.id === productId);
-    const stock = typeof product?.stock === "number" ? product.stock : Number.POSITIVE_INFINITY;
-
-    if (stock <= 0) return;
-
-    const existing = items.find((item) => item.productId === productId);
-    const nextQuantity = (existing?.quantity ?? 0) + 1;
-    if (nextQuantity > stock) return;
-
-    const nextItems = existing
-      ? items.map((item) =>
-          item.productId === productId ? { ...item, quantity: nextQuantity } : item,
-        )
-      : [...items, { productId, quantity: 1 }];
-
-    writeStoredItems(nextItems);
-  }
-
-  function setQuantity(productId: string, quantity: number) {
-    if (!Number.isInteger(quantity) || quantity < 0) return;
-
-    const product = products.find((entry) => entry.id === productId);
-    const stock = typeof product?.stock === "number" ? product.stock : Number.POSITIVE_INFINITY;
-    const nextQuantity = Number.isFinite(stock) ? Math.min(quantity, stock) : quantity;
-
-    const nextItems = getStoredItems(products)
-      .map((item) => (item.productId === productId ? { ...item, quantity: nextQuantity } : item))
-      .filter((item) => item.quantity > 0);
-
-    writeStoredItems(nextItems);
+    if (items.some((item) => item.productId === productId)) return;
+    writeStoredItems([...items, { productId }]);
   }
 
   function removeItem(productId: string) {
@@ -135,12 +128,8 @@ export function CartProvider({
 
   const items = storedItems.flatMap((item) => {
     const product = products.find((entry) => entry.id === item.productId);
-    return product ? [{ ...item, product }] : [];
+    return product ? [{ productId: item.productId, product }] : [];
   });
-  const subtotal = items.reduce(
-    (total, item) => total + (item.product.priceFrom ?? 0) * item.quantity,
-    0,
-  );
 
   return (
     <CartContext.Provider
@@ -148,10 +137,8 @@ export function CartProvider({
         products,
         whatsappNumber,
         items,
-        count: items.reduce((total, item) => total + item.quantity, 0),
-        subtotal,
+        count: items.length,
         addItem,
-        setQuantity,
         removeItem,
       }}
     >

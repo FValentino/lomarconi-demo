@@ -1,34 +1,35 @@
-# Catalog products
+# Catalog product contract
 
-Typed, self-contained product dataset for `/catalogo` (catalogo spec D1 — typed local
-arrays, no CMS/DB). The catalog page renders `products` directly.
+Shared product shape and display helpers for the public catalog.
 
-## Adding or removing a product
+## Responsibilities
 
-Edit one entry in the `drafts` array in this module — nothing else changes:
+- `Product` is the boundary the storefront renders. It is already tenant-scoped and mapped from
+  persistence; components never receive ORM entities.
+- `isProductOutOfStock` centralizes the availability rule (`stock <= 0`).
+- `getProductAvailabilityText` turns the internal availability values into the visible label.
 
-- **With price**: set `priceFrom` (ARS). The card shows `desde $X` via `formatPriceFrom`.
-- **No price**: omit `priceFrom`. The card shows `Precio a consultar`.
-- **New product needs a photo**: add an asset under `./assets/` plus a `productImages`
-  entry in `images.ts` (registry closed union compile-checks the key).
+## Where the data comes from
 
-## Why a `ProductDraft` + map
+Product rows live in PostgreSQL and are exposed through `public-catalog.ts`. The static demo
+catalog was removed so a new tenant never renders another store's products or photos.
 
-`Product` (design.md contract) carries `image`, `alt`, `aspect` and `whatsappMessage`,
-but the registry in `images.ts` is the single source for image metadata (brand-foundation
-"Image Registry"). The map resolves the registry entry once, at module load:
+When a tenant product has no image, `public-catalog.ts` uses `/placeholder-image.svg`. The old
+per-slug image fallback is intentionally gone: it leaked the original store's assets into every
+tenant.
 
-- `image` / `alt` / `aspect` — copied from `productImages[imageKey]`. A photo swap is
-  one edit in `images.ts`; this module and all components stay untouched.
-- `whatsappMessage` — derived as `waMessages.product(name)` so the WhatsApp message
-  always names the product and can never drift from its display name.
+## Product shape notes
 
-The registry keys are a closed union (`ProductImageKey`), so a mistyped `imageKey` is a
-compile error rather than a runtime `undefined`.
+- `availability` is an order mode (`"a-confirmar" | "por-encargo"`), not an availability flag.
+  The configured count is separate so the UI can show "Agenda completa" and the SEO layer can
+  emit `OutOfStock`.
+- `image` accepts a remote URL or a `StaticImageData`. Remote URLs are rendered with `unoptimized`
+  because they already come from the storage/CDN pipeline.
+- `whatsappMessage` is built where the product is mapped, so the message always names the same
+  product shown in the UI.
 
-## Copy
+## Related files
 
-Descriptions are Rioplatense Spanish (voseo), matching the brand voice; prices are
-whole ARS pesos. Four brand categories: Amigurumis, Sonajeros, Regalos personalizados,
-Productos para bebés. Two products intentionally have no `priceFrom` to exercise the
-"Precio a consultar" edge case.
+- `src/features/catalogo/public-catalog.ts` — DB read, tenant scoping and placeholder mapping.
+- `src/backend/services/product.service.ts` — product CRUD and validation.
+- `scripts/test-security-inputs.ts` — image URL validation coverage.

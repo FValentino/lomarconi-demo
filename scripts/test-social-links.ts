@@ -8,7 +8,7 @@ const row = (overrides: Partial<BusinessSettingsDTO> = {}): BusinessSettingsDTO 
   id: "00000000-0000-0000-0000-000000000000",
   domain: "mi-tienda.com",
   is_active: true,
-  business_name: "Abrazo de Oso",
+  business_name: "Tienda de prueba",
   whatsapp_number: null,
   instagram_url: null,
   show_instagram: true,
@@ -26,6 +26,7 @@ const row = (overrides: Partial<BusinessSettingsDTO> = {}): BusinessSettingsDTO 
   show_puntuaciones: true,
   show_negocio: true,
   show_contacto: true,
+  design_config: {},
   updated_at: new Date("2026-10-07T00:00:00.000Z"),
   ...overrides,
 });

@@ -11,6 +11,7 @@ const links = [
   { href: "/admin/categorias", label: "Categorías" },
   { href: "/admin/promociones", label: "Promociones" },
   { href: "/admin/inicio", label: "Tienda web" },
+  { href: "/admin/diseno", label: "Diseño" },
   { href: "/admin/configuracion", label: "Negocio" },
 ];
 
@@ -74,7 +75,7 @@ function PanelLinks({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-export function PanelNavigation({ name }: { name: string | null }) {
+export function PanelNavigation({ name, brandName }: { name: string | null; brandName: string }) {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState<boolean | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -115,7 +116,7 @@ export function PanelNavigation({ name }: { name: string | null }) {
         >
           <DrawerIcon open={open} />
         </button>
-        <span className="font-display text-xl font-semibold text-ink">Abrazo de Oso</span>
+        <span className="font-display text-xl font-semibold text-ink">{brandName}</span>
       </div>
 
       <aside
@@ -127,7 +128,7 @@ export function PanelNavigation({ name }: { name: string | null }) {
       >
         <div className="flex items-center justify-between gap-2 border-b border-ink/10 px-4 py-4">
           <Link href="/admin" onClick={close} className="font-display text-2xl font-semibold text-ink">
-            Abrazo de Oso
+            {brandName}
           </Link>
         </div>
 

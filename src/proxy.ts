@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ADMIN_SESSION_COOKIE = "abrazo_oso_admin";
+const ADMIN_SESSION_COOKIE = "store_admin_session";
 
 function applySecurityHeaders(response: NextResponse, contentSecurityPolicy: string): NextResponse {
   response.headers.set("Content-Security-Policy", contentSecurityPolicy);

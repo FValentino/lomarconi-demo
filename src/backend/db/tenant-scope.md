@@ -5,7 +5,7 @@ database already enforces `tenant_id = public.current_tenant_id()` on `categorie
 `product_images`, `promotions`, `promotion_products` and `"User"`, and `business_settings` allows
 `SELECT` with no tenant (bootstrap reads) but restricts `UPDATE` to the row that matches the
 current tenant. This module makes the app set that tenant before it queries, so the future DSN flip
-from `postgres` (owner, bypasses RLS) to `abrazo_app` (restricted, subject to RLS) does not turn
+from `postgres` (owner, bypasses RLS) to `store_app` (restricted, subject to RLS) does not turn
 every query into zero rows.
 
 Until the DSN is flipped the layer is inert: `set_config(..., true)` inside a transaction is a no-op
@@ -57,7 +57,7 @@ for a superuser, so behavior is unchanged today.
 
 Run `npm run test:tenant-isolation` against a disposable database after applying tenant isolation,
 RLS and login-rate-limit migrations. It creates temporary tenant fixtures, checks tenant-scoped
-repository behavior and `withTenant()` transaction semantics, then checks RLS as `abrazo_app`.
+repository behavior and `withTenant()` transaction semantics, then checks RLS as `store_app`.
 Configure `DATABASE_URL_OWNER` with the owner DSN and `DATABASE_URL_APP` with the restricted
-`abrazo_app` DSN; the app DSN is used only by the RLS checks, so this test does not require flipping
+`store_app` DSN; the app DSN is used only by the RLS checks, so this test does not require flipping
 `DATABASE_URL`.

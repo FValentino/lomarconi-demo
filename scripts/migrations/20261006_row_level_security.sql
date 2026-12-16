@@ -28,7 +28,7 @@
 --   1. Aplicar este SQL con la app todavia conectando como postgres (cero cambio
 --      de comportamiento; anon pierde acceso de inmediato).
 --   2. Refactor withTenant() en la app (transaccion + set_config LOCAL).
---   3. Recien ahi cambiar DATABASE_URL a abrazo_app. Poner el rol nuevo ANTES de
+--   3. Recien ahi cambiar DATABASE_URL a store_app. Poner el rol nuevo ANTES de
 --      sus GRANTs deja la app sin permisos; cambiarlo sin el paso 2 deja TODAS
 --      las queries en cero filas.
 
@@ -66,8 +66,8 @@ END $$;
 -- ---------------------------------------------------------------------------
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'abrazo_app') THEN
-    CREATE ROLE abrazo_app LOGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'store_app') THEN
+    CREATE ROLE store_app LOGIN
       NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
   END IF;
 END $$;
@@ -90,9 +90,9 @@ AS $$
   SELECT nullif(current_setting('app.current_tenant', true), '')::uuid
 $$;
 
-GRANT USAGE ON SCHEMA public TO abrazo_app;
-GRANT EXECUTE ON FUNCTION public.current_tenant_id() TO abrazo_app;
-GRANT CONNECT ON DATABASE postgres TO abrazo_app;
+GRANT USAGE ON SCHEMA public TO store_app;
+GRANT EXECUTE ON FUNCTION public.current_tenant_id() TO store_app;
+GRANT CONNECT ON DATABASE postgres TO store_app;
 
 -- ---------------------------------------------------------------------------
 -- 3. Permisos
@@ -104,13 +104,13 @@ GRANT CONNECT ON DATABASE postgres TO abrazo_app;
 -- ---------------------------------------------------------------------------
 GRANT SELECT, INSERT, UPDATE, DELETE ON
   categories, products, product_images, promotions, promotion_products, "User"
-  TO abrazo_app;
+  TO store_app;
 
-GRANT SELECT, UPDATE ON business_settings TO abrazo_app;
+GRANT SELECT, UPDATE ON business_settings TO store_app;
 
 -- El INSERT del repo usa literales del enum; sin USAGE en el tipo falla en el
 -- flip del DSN. Barato prevenirlo ahora.
-GRANT USAGE ON TYPE public."User_role_enum" TO abrazo_app;
+GRANT USAGE ON TYPE public."User_role_enum" TO store_app;
 
 -- ---------------------------------------------------------------------------
 -- 4. Policies por tabla con tenant_id
@@ -259,7 +259,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   REVOKE USAGE, SELECT ON SEQUENCES FROM anon, authenticated, service_role;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
-  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO abrazo_app;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO store_app;
 
 COMMIT;
 
@@ -269,7 +269,7 @@ COMMIT;
 -- Generar una fuente y distinta de DATABASE_URL, y correr esto en el SQL
 -- Editor. El valor no se escribe en el repo.
 -- ---------------------------------------------------------------------------
--- ALTER ROLE abrazo_app PASSWORD '<contrasena-generada>';
+-- ALTER ROLE store_app PASSWORD '<contrasena-generada>';
 
 -- ---------------------------------------------------------------------------
 -- 9. Verificacion (correr despues del paso 8, como el rol de la aplicacion)

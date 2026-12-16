@@ -8,6 +8,13 @@ import { lookupCurrentTenant } from "@/lib/current-tenant";
 import { withTenant } from "@/backend/db/tenant-scope";
 import { resolveSocialLinks, type SocialLink } from "@/lib/social-links";
 import { resolveStoreSections, type StoreSections } from "@/lib/store-sections";
+import {
+  resolveBrand,
+  resolveStoreDesign,
+  type ResolvedBrand,
+  type StoreDesign,
+} from "@/lib/store-design";
+import { demoBusiness, isStorefrontDemoMode } from "@/storefront/demo";
 
 // The pure link-resolution rules live in social-links.ts (no server-only/react imports) so
 // scripts/test-social-links.ts can exercise them from a plain node script.
@@ -15,17 +22,25 @@ export { INSTAGRAM_HOME_URL, type SocialLink } from "@/lib/social-links";
 
 export interface PublicBusinessInfo {
   businessName: string;
-  whatsappNumber: string;
+  // Resolved display identity (name never null) derived from design_config + business_name.
+  brand: ResolvedBrand;
+  // Full design contract so server components can theme the storefront without re-querying.
+  design: StoreDesign;
+  whatsappNumber: string | null;
   socialLinks: SocialLink[];
   businessHours: string | null;
   address: string | null;
   sections: StoreSections;
 }
 
-const DEFAULT_BUSINESS_NAME = "Abrazo de Oso";
+// Neutral template fallback so a clone never inherits this store's brand when the DB is unreachable.
+const DEFAULT_BUSINESS_NAME = "Mi tienda";
+const fallbackDesign = resolveStoreDesign(null);
 
 const fallback: PublicBusinessInfo = {
   businessName: DEFAULT_BUSINESS_NAME,
+  brand: resolveBrand(fallbackDesign, DEFAULT_BUSINESS_NAME),
+  design: fallbackDesign,
   whatsappNumber: resolveWaNumber(null),
   socialLinks: resolveSocialLinks(null),
   businessHours: null,
@@ -38,7 +53,8 @@ const fallback: PublicBusinessInfo = {
 // keeps it to one settings query per request.
 export const getPublicBusinessInfo = cache(async (): Promise<PublicBusinessInfo> => {
   await connection();
-  if (!process.env.DATABASE_URL) return fallback;
+  if (isStorefrontDemoMode) return demoBusiness;
+  if (!process.env.DATABASE_URL) return isStorefrontDemoMode ? demoBusiness : fallback;
 
   try {
     const { tenant, reachable } = await lookupCurrentTenant();
@@ -47,8 +63,12 @@ export const getPublicBusinessInfo = cache(async (): Promise<PublicBusinessInfo>
     if (!reachable || !tenant) return fallback;
 
     const settings = await withTenant(tenant.id, () => BusinessSettingsService.get(tenant.id));
+    const businessName = settings.business_name.trim() || DEFAULT_BUSINESS_NAME;
+    const design = resolveStoreDesign(settings.design_config);
     return {
-      businessName: settings.business_name.trim() || DEFAULT_BUSINESS_NAME,
+      businessName,
+      brand: resolveBrand(design, businessName),
+      design,
       whatsappNumber: resolveWaNumber(settings.whatsapp_number),
       socialLinks: resolveSocialLinks(settings),
       businessHours: settings.business_hours?.trim() || null,

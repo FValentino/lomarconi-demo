@@ -1,21 +1,16 @@
-// Warm, non-ecommerce opener for /catalogo — owns the page's only h1
-// (page metadata title is "Catálogo", so heading text stays in sync).
 export function CatalogHero() {
   return (
-    <section aria-labelledby="catalogo-heading" className="texture-linen">
+    <section aria-labelledby="catalogo-heading" className="bg-secondary">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-24">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-ink/80">
-          Nuestros tejidos
-        </p>
+        <p className="text-sm font-medium text-ink">Diseños de referencia</p>
         <h1
           id="catalogo-heading"
-          className="mt-2 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl"
+          className="mt-2 font-display text-5xl font-medium leading-tight text-ink sm:text-6xl"
         >
-          Catálogo
+          Vestidos para imaginar tu próximo momento.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/80">
-          Cada pieza se teje a mano, una por una. Elegí tu favorita y consultanos por
-          WhatsApp: la hacemos realidad para vos.
+          Cada modelo es un punto de partida. El diseño final se conversa y se adapta a vos.
         </p>
       </div>
     </section>

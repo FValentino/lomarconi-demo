@@ -54,12 +54,17 @@ promociones/{tenant_id}/{promotion_id}/{archivo}               # promoción ya e
 promociones/{tenant_id}/pendiente/{id}/{archivo}               # promoción en alta
 inicio/{tenant_id}/home/{section}/{archivo}                    # contenido de inicio
 inicio/{tenant_id}/home/{section}/pendiente/{id}/{archivo}     # contenido de inicio sin owner
+marca/{tenant_id}/{archivo}                                    # logo, favicon u OG de la tienda
 ```
 
 `{section}` usa el valor existente de `HomeContentSection`: `brandStory`, `process`,
 `testimonials`, `gallery` o `finalCta`. El admin envía esa sección al pedir la URL prefirmada y el
 backend la valida; las subidas de inicio sin sección se rechazan. `finalCta` está en el tipo, pero
 hoy no tiene uploader: la vista pública no muestra imagen para esa sección.
+
+El target `brand` lo usa `/admin/diseno` para logo, favicon e imagen de compartir. Es singleton
+por tienda: el `ownerId` solo puede ser el tenant actual y cada archivo lleva un sufijo único para
+no pisar el anterior.
 
 `tenant_id` va primero a propósito: sin él dos tiendas con un producto llamado igual se
 pisarían en silencio. En alta no existe todavía ni el slug ni el id de promoción (la

@@ -10,11 +10,11 @@ import { isSafeImageUrl } from "@/backend/validation/input";
 import {
   brandStory as brandStoryCopy,
   finalCta as finalCtaCopy,
+  hero as heroCopy,
   processSteps,
 } from "@/features/landing/data/copy";
 import { normalizeTestimonials, type PublicTestimonial } from "@/features/landing/normalize-testimonials";
-import { gallery as staticGallery } from "@/features/landing/data/gallery";
-import { brandHistoryImage, howWeWorkImages } from "@/features/landing/images";
+import { demoHomeContent, isStorefrontDemoMode } from "@/storefront/demo";
 
 export type LandingImageSrc = StaticImageData | string;
 
@@ -22,6 +22,12 @@ export interface LandingImageData {
   src: LandingImageSrc;
   alt: string;
   aspect: string;
+}
+
+export interface PublicHero {
+  titulo: string;
+  contenido: string;
+  image: LandingImageData;
 }
 
 export interface PublicBrandStory {
@@ -54,6 +60,7 @@ export interface PublicFinalCta {
 }
 
 export interface PublicHomeContent {
+  hero: PublicHero;
   brandStory: PublicBrandStory;
   process: PublicProcessStep[];
   testimonials: PublicTestimonial[];
@@ -61,10 +68,22 @@ export interface PublicHomeContent {
   finalCta: PublicFinalCta;
 }
 
+const PLACEHOLDER_IMAGE = "/placeholder-image.svg";
+
+function placeholderImage(aspect: string): LandingImageData {
+  return { src: PLACEHOLDER_IMAGE, alt: "Imagen de la tienda", aspect };
+}
+
+const defaultHero: PublicHero = {
+  titulo: heroCopy.heading,
+  contenido: heroCopy.subcopy,
+  image: placeholderImage("4/5"),
+};
+
 const defaultBrandStory: PublicBrandStory = {
   titulo: brandStoryCopy.title,
   contenido: brandStoryCopy.body.join("\n\n"),
-  image: brandHistoryImage,
+  image: placeholderImage("4/3"),
 };
 
 const defaultProcess: PublicProcessStep[] = processSteps.map((step) => ({
@@ -73,15 +92,10 @@ const defaultProcess: PublicProcessStep[] = processSteps.map((step) => ({
   stepName: step.stepName,
   titulo: step.title,
   contenido: step.description,
-  image: howWeWorkImages[step.id],
+  image: placeholderImage("3/2"),
 }));
 
-const defaultGallery: PublicGalleryItem[] = staticGallery.map((item) => ({
-  id: item.id,
-  src: item.image.src,
-  alt: item.image.alt,
-  aspect: item.image.aspect,
-}));
+const defaultGallery: PublicGalleryItem[] = [];
 
 const defaultFinalCta: PublicFinalCta = {
   titulo: finalCtaCopy.heading,
@@ -123,7 +137,20 @@ function stepFallback(index: number): PublicProcessStep {
     stepName: `Paso ${index + 1}`,
     titulo: template.title,
     contenido: template.description,
-    image: howWeWorkImages[template.id],
+    image: placeholderImage("3/2"),
+  };
+}
+
+function normalizeHero(content: Record<string, unknown>): PublicHero {
+  const section = asRecord(content.hero);
+  if (!section) return defaultHero;
+  const remote = remoteSrc(section.imagen);
+  return {
+    titulo: firstNonBlank(asString(section.titulo).trim(), defaultHero.titulo),
+    contenido: firstNonBlank(asString(section.contenido), defaultHero.contenido),
+    image: remote
+      ? { src: remote, alt: defaultHero.image.alt, aspect: defaultHero.image.aspect }
+      : defaultHero.image,
   };
 }
 
@@ -187,6 +214,7 @@ function normalizeFinalCta(content: Record<string, unknown>): PublicFinalCta {
 /** Merges stored sections over the static landing copy; a missing section falls back verbatim. */
 export function normalizeHomeContent(content: Record<string, unknown>): PublicHomeContent {
   return {
+    hero: normalizeHero(content),
     brandStory: normalizeBrandStory(content),
     process: normalizeProcess(content),
     testimonials: normalizeTestimonials(content),
@@ -199,7 +227,10 @@ export function normalizeHomeContent(content: Record<string, unknown>): PublicHo
 // page fire it alongside the other readers without threading a tenant id through the signature.
 export const getPublicHomeContent = cache(async (): Promise<PublicHomeContent> => {
   await connection();
-  if (!process.env.DATABASE_URL) return normalizeHomeContent({});
+  if (isStorefrontDemoMode) return demoHomeContent;
+  if (!process.env.DATABASE_URL) {
+    return isStorefrontDemoMode ? demoHomeContent : normalizeHomeContent({});
+  }
 
   try {
     const { tenant, reachable } = await lookupCurrentTenant();

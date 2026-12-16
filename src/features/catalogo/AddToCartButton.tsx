@@ -3,43 +3,42 @@
 import { useState } from "react";
 import { useCart } from "@/features/catalogo/CartProvider";
 
-export function AddToCartButton({ productId, productName, stock }: { productId: string; productName?: string; stock?: number }) {
-  const { addItem } = useCart();
-  const [added, setAdded] = useState(false);
-  const isOutOfStock = typeof stock === "number" && stock <= 0;
+interface AddToCartButtonProps {
+  productId: string;
+  productName?: string;
+  className?: string;
+}
+
+export function AddToCartButton({ productId, productName, className = "" }: AddToCartButtonProps) {
+  const { addItem, items } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const isSaved = items.some((item) => item.productId === productId);
 
   function handleAdd() {
-    if (isOutOfStock) return;
-
     addItem(productId);
-
-    window.dispatchEvent(
-      new CustomEvent("abrazo-cart-feedback", {
-        detail: {
-          message: productName ? `${productName} agregado` : "Producto agregado",
-        },
-      }),
-    );
-
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1400);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1400);
   }
+
+  const label = isSaved ? "Guardado" : "Guardar";
 
   return (
     <button
       type="button"
       onClick={handleAdd}
-      disabled={isOutOfStock}
-      className={`inline-flex min-h-11 items-center justify-center rounded-radius-button border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-55 ${
-        isOutOfStock
-          ? "border-ink/15 bg-ink/5 text-ink/50"
-          : added
-            ? "border-primary bg-primary text-on-primary hover:bg-primary/80"
-            : "border-ink/25 bg-background text-ink hover:bg-secondary/50"
-      }`}
-      aria-label={isOutOfStock ? `Sin stock: ${productName ?? productId}` : `Agregar ${productName ?? productId} al carrito`}
+      className={`inline-flex min-h-11 items-center justify-center border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        isSaved
+          ? "border-primary bg-primary text-on-primary"
+          : "border-ink/25 bg-background text-ink hover:bg-secondary/50"
+      } ${className}`.trim()}
+      aria-label={
+        isSaved
+          ? `${productName ?? "Este diseño"} ya está guardado en tu consulta`
+          : `Guardar ${productName ?? "este diseño"} en mi consulta`
+      }
+      aria-pressed={isSaved}
     >
-      {isOutOfStock ? "Sin stock" : added ? "Agregado" : "Agregar al carrito"}
+      {justAdded && !isSaved ? "Guardando..." : label}
     </button>
   );
 }

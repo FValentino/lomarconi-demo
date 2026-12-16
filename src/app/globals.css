@@ -1,16 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f3ef; /* marfil cálido */
-  --foreground: #51413b; /* marrón profundo */
-  --primary: #dfa39a; /* rosa arcilla (acción): fondo de botón principal */
-  --secondary: #eac5be; /* rosa empolvado: superficies y secciones */
-  --ink: #51413b; /* marrón profundo: títulos, textos y bordes */
-  --accent: #d99a91; /* rosa arcilla: acentos decorativos */
-  --on-primary: #51413b; /* marrón profundo: texto sobre botones rosa */
-  --surface: #fffcfa; /* blanco cálido: tarjetas y superficies limpias */
+  /* Neutral template palette. The storefront wrapper overrides every slot from design_config;
+     the admin panel stays on these values so it never inherits a store's brand. */
+  --background: #ffffff;
+  --foreground: #111827;
+  --primary: #111827;
+  --secondary: #f3f4f6;
+  --ink: #111827;
+  --accent: #6b7280;
+  --on-primary: #ffffff;
+  --surface: #ffffff;
 }
 
+/* The --store-* slots are set by the storefront wrapper (see store-theme.ts) so a tenant theme
+   overrides fonts/radii/shadow while staying inside the `inline` model. Fallbacks keep the admin
+   (outside the wrapper) on the neutral defaults. The --radius-radius-* aliases match the class
+   names the codebase actually uses (rounded-radius-card / rounded-radius-button). */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -21,13 +27,15 @@
   --color-on-primary: var(--on-primary);
   --color-surface: var(--surface);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-cormorant);
+  --font-sans: var(--store-font-sans, var(--font-dm-sans, ui-sans-serif, system-ui));
+  --font-display: var(--store-font-display, var(--font-cormorant, Georgia, serif));
 
-  --radius-card: 1.5rem;
-  --radius-button: 1rem;
+  --radius-card: var(--store-radius-card, 1.5rem);
+  --radius-radius-card: var(--store-radius-card, 1.5rem);
+  --radius-button: var(--store-radius-button, 1rem);
+  --radius-radius-button: var(--store-radius-button, 1rem);
 
-  --shadow-soft: 0 8px 24px rgb(81 65 59 / 0.08);
+  --shadow-soft: var(--store-shadow-soft, 0 8px 24px rgb(81 65 59 / 0.08));
 }
 
 @layer base {
@@ -40,7 +48,7 @@
     @apply bg-background font-sans text-ink;
   }
 
-  /* accent is decoration-only (low contrast as text); primary surfaces use on-primary (≈9.5:1 #FFFCFA on #51413B AAA) */
+  /* accent is decoration-only; primary surfaces use the tenant's on-primary token. */
   :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
@@ -51,25 +59,14 @@
 .texture-linen {
   background-color: var(--background);
   background-image:
-    radial-gradient(120% 80% at 50% 0%, rgb(217 154 145 / 0.12), transparent 60%),
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/></svg>");
 }
 
-/* seamless crochet-tools tile (public/patterns/tejido.svg): subtle site background.
-   low opacity is baked into the SVG; main sections stay readable over marfil. */
-.texture-tejido {
-  background-color: var(--background);
-  background-image: url("/patterns/tejido.svg");
-  background-repeat: repeat;
-  background-size: 320px 320px;
-}
-
-/* hero: fondo rosa pastel + puntos de tejido (tile seamless, tono sobre tono) */
+/* Hero backdrop follows the tenant palette instead of pinning the original store's pink. */
 .hero-pastel {
-  background-color: #f0d2cd;
-  background-image: url("/patterns/punto-tejido.svg");
-  background-repeat: repeat;
-  background-size: 10px 7.5px;
+  background-color: var(--secondary);
+  background-image: none;
 }
 
 /* hero photo: organic, irregular silhouette (hand-made feel; % scales with the box) */

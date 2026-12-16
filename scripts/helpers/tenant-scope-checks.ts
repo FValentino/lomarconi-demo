@@ -86,7 +86,7 @@ export async function runTenantScopeChecks(database: DataSource, fixtures: Scope
 export async function runRlsChecks(fixtures: ScopeFixtures): Promise<void> {
   const dsn = process.env.DATABASE_URL_APP;
   if (!dsn) {
-    throw new Error("Set DATABASE_URL_APP to the abrazo_app DSN to run the RLS checks");
+    throw new Error("Set DATABASE_URL_APP to the restricted application-role DSN to run the RLS checks");
   }
 
   const client = new pg.Client({ connectionString: dsn, ssl: sslFor(dsn) });
@@ -95,15 +95,17 @@ export async function runRlsChecks(fixtures: ScopeFixtures): Promise<void> {
     const { rows: users } = await client.query<{ current_user: string }>(
       "SELECT current_user",
     );
-    assert.equal(users[0]?.current_user, "abrazo_app", "RLS checks must connect as abrazo_app");
+    const currentRole = users[0]?.current_user ?? "";
+    assert.ok(currentRole, "RLS checks must connect as a real database role");
+    assert.notEqual(currentRole, "postgres", "RLS checks must not run as the owner/superuser role");
     const { rows: privileges } = await client.query<{ can_insert: boolean }>(
       "SELECT has_table_privilege(current_user, 'public.products', 'INSERT') AS can_insert",
     );
-    assert.equal(privileges[0]?.can_insert, true, "abrazo_app must have INSERT privilege for the RLS check");
+    assert.equal(privileges[0]?.can_insert, true, `${currentRole} must have INSERT privilege for the RLS check`);
     const { rows: rateLimitPrivileges } = await client.query<{ can_insert: boolean }>(
       "SELECT has_table_privilege(current_user, 'public.admin_login_rate_limits', 'INSERT') AS can_insert",
     );
-    assert.equal(rateLimitPrivileges[0]?.can_insert, true, "abrazo_app must be able to use its login rate-limit table");
+    assert.equal(rateLimitPrivileges[0]?.can_insert, true, `${currentRole} must be able to use its login rate-limit table`);
 
     await client.query("BEGIN");
     await client.query("SELECT set_config('app.current_tenant', $1, true)", [fixtures.tenantAId]);
@@ -169,7 +171,7 @@ export async function runRlsChecks(fixtures: ScopeFixtures): Promise<void> {
     );
     await client.query("ROLLBACK");
 
-    console.info("Tenant RLS checks passed as abrazo_app.");
+    console.info(`Tenant RLS checks passed as ${currentRole}.`);
   } catch (error) {
     if (client.getTransactionStatus() !== "I") {
       await client.query("ROLLBACK");

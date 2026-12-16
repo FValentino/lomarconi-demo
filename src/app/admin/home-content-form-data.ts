@@ -74,7 +74,7 @@ export function homeContentSectionInput(formData: FormData): HomeContentSectionU
   }
   const key = section as HomeContentSection;
 
-  if (key === "brandStory" || key === "finalCta") {
+  if (key === "hero" || key === "brandStory" || key === "finalCta") {
     return { section: key, data: singletonFrom(formData) };
   }
   if (key === "gallery") {

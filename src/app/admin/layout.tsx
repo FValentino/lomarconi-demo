@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: {
-    default: "Abrazo de Oso - Panel de Administración",
+    default: "Panel de Administración",
     template: "%s — Panel de Administración",
   },
   description: "Gestión de productos, categorías y promociones.",

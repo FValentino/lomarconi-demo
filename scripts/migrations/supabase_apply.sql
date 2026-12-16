@@ -1,5 +1,5 @@
 -- ===========================================================================
--- Abrazo de Oso — migrations pendientes, aplicadas a mano en Supabase
+-- Pending migrations, applied manually in Supabase
 -- ===========================================================================
 -- Cómo usar: pegar TODO este archivo en el SQL Editor de Supabase y ejecutar.
 -- Es idempotente (IF NOT EXISTS): se puede re-ejecutar sin romper nada.
@@ -49,8 +49,8 @@ BEGIN;
 
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'abrazo_app') THEN
-    RAISE EXCEPTION 'Role abrazo_app does not exist; apply the RLS setup first';
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'store_app') THEN
+    RAISE EXCEPTION 'Role store_app does not exist; apply the RLS setup first';
   END IF;
 
   IF to_regprocedure('public.current_tenant_id()') IS NULL THEN
@@ -78,12 +78,12 @@ ALTER TABLE public.password_reset_tokens ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS password_reset_tokens_tenant_all ON public.password_reset_tokens;
 CREATE POLICY password_reset_tokens_tenant_all ON public.password_reset_tokens
-  FOR ALL TO abrazo_app
+  FOR ALL TO store_app
   USING (tenant_id = public.current_tenant_id())
   WITH CHECK (tenant_id = public.current_tenant_id());
 
 GRANT SELECT, INSERT, UPDATE
-  ON TABLE public.password_reset_tokens TO abrazo_app;
+  ON TABLE public.password_reset_tokens TO store_app;
 
 COMMIT;
 
@@ -119,6 +119,17 @@ COMMIT;
 BEGIN;
 
 ALTER TABLE "business_settings" ADD COLUMN IF NOT EXISTS "testimonios_con_fotos" boolean NOT NULL DEFAULT false;
+
+COMMIT;
+
+-- --- 7) Configuracion de diseno por tienda (business_settings.design_config) --
+-- jsonb para que cada tienda guarde su identidad visual (brand/theme/layout).
+-- Default '{}': las tiendas existentes no cambian de aspecto; el resolver de
+-- diseno completa defaults neutrales. Aplicar ANTES del deploy (synchronize off).
+
+BEGIN;
+
+ALTER TABLE "business_settings" ADD COLUMN IF NOT EXISTS "design_config" jsonb NOT NULL DEFAULT '{}'::jsonb;
 
 COMMIT;
 
@@ -161,4 +172,9 @@ COMMIT;
 --
 --   SELECT column_name FROM information_schema.columns
 --   WHERE table_name = 'business_settings' AND column_name = 'testimonios_con_fotos';
+--
+-- 7) Debe devolver 1 fila
+--
+--   SELECT column_name FROM information_schema.columns
+--   WHERE table_name = 'business_settings' AND column_name = 'design_config';
 -- ===========================================================================

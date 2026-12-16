@@ -1,5 +1,5 @@
 {
-  "name": "abrazo-de-oso",
+  "name": "lomarconi-altacostura",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -16,10 +16,16 @@
     "test:password-reset": "tsx -r tsconfig-paths/register scripts/test-password-reset.ts",
     "test:section-visibility": "tsx -r tsconfig-paths/register scripts/test-section-visibility.ts",
     "test:home-content": "tsx -r tsconfig-paths/register scripts/test-home-content.ts",
+    "test:hero-variants": "tsx -r tsconfig-paths/register scripts/test-hero-variants.ts",
     "test:image-upload": "tsx -r tsconfig-paths/register scripts/test-image-upload.ts",
+    "test:store-design": "tsx -r tsconfig-paths/register scripts/test-store-design.ts",
+    "test:store-theme": "tsx -r tsconfig-paths/register scripts/test-store-theme.ts",
+    "test:storefront": "tsx -r tsconfig-paths/register scripts/test-storefront.ts",
+    "test:store-design-admin": "tsx -r tsconfig-paths/register scripts/test-store-design-admin.ts",
     "test:pg-error": "tsx -r tsconfig-paths/register scripts/test-pg-error.ts",
     "admin:create": "tsx -r tsconfig-paths/register scripts/admin.ts create-admin",
     "admin:reset-link": "tsx -r tsconfig-paths/register scripts/admin.ts reset-link",
+    "tenant:create": "tsx -r tsconfig-paths/register scripts/tenant.ts create",
     "db:generate": "tsx scripts/db.ts generate",
     "db:migrate": "tsx scripts/db.ts migrate",
     "db:revert": "tsx scripts/db.ts revert",

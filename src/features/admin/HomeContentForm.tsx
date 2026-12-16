@@ -95,6 +95,7 @@ function sectionToggle(sections: HomeContentSections, sectionKey: SectionVisibil
 }
 
 export function HomeContentForm({ content, sections, ownerId, notice, error }: HomeContentFormProps) {
+  const heroContent = sectionOf(content, "hero");
   const brandStory = sectionOf(content, "brandStory");
   const finalCta = sectionOf(content, "finalCta");
   const processItems = listOf(content, "process");
@@ -106,10 +107,27 @@ export function HomeContentForm({ content, sections, ownerId, notice, error }: H
       <AdminPageHeader
         eyebrow="Contenido de la tienda"
         title="Tienda web"
-        description="Editá los textos y las imágenes de la portada. La imagen principal (hero) se mantiene fija en el código."
+        description="Editá los textos y las imágenes de la portada."
       />
       <AdminNotice notice={notice} error={error} />
       <div className="space-y-8">
+        <FormCard title="Portada" description="Título, texto e imagen principal de la portada. La disposición visual se define en el diseño de la tienda.">
+          <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
+            <input type="hidden" name="section" value="hero" />
+            <AdminField label="Título" name="titulo" defaultValue={heroContent.titulo} required />
+            <AdminTextArea label="Texto" name="contenido" defaultValue={heroContent.contenido} rows={3} />
+            <ImageUploader
+              target="home"
+              ownerId={ownerId}
+              section="hero"
+              multiple={false}
+              legend="Imagen principal"
+              initialUrls={heroContent.imagen ? [heroContent.imagen] : []}
+            />
+            <div className="flex justify-end"><AdminSubmit label="Guardar portada" /></div>
+          </form>
+        </FormCard>
+
         <FormCard title="Historia de marca" description="Título, texto e imagen de la sección «Nuestra historia»." action={sectionToggle(sections, "show_historia", "Mostrar en la tienda")}>
           <form action={updateHomeContentSectionAction} className="mt-4 space-y-4">
             <input type="hidden" name="section" value="brandStory" />

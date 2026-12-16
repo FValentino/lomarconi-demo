@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import type { StoreDesignConfig } from "@/lib/store-design";
 
 @Entity("business_settings")
 export class BusinessSettings {
@@ -11,7 +12,7 @@ export class BusinessSettings {
   @Column("boolean", { default: true })
   is_active: boolean;
 
-  @Column("varchar", { default: "Abrazo de Oso" })
+  @Column("varchar", { default: "Mi tienda" })
   business_name: string;
 
   @Column("varchar", { nullable: true })
@@ -64,6 +65,12 @@ export class BusinessSettings {
 
   @Column("boolean", { default: true })
   show_contacto: boolean;
+
+  // Free-form jsonb; the shape (brand/theme/layout) is validated in the application
+  // (src/lib/store-design.ts), not by fixed columns. Default '{}' keeps existing rows
+  // unchanged: the resolver fills neutral defaults.
+  @Column("jsonb", { default: () => "'{}'" })
+  design_config: StoreDesignConfig;
 
   @UpdateDateColumn({ type: "timestamptz" })
   updated_at: Date;

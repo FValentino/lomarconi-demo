@@ -1,13 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { ResolvedBrand } from "@/lib/store-design";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
+import { buildWaLink, waMessages } from "@/shared/whatsapp";
 
-// Static shell stays on the server (zero hydration risk); only NavLinks
-// (pathname) and MobileMenu (toggle) run as client islands.
-export function Navbar() {
+interface NavbarProps {
+  brand: ResolvedBrand;
+  whatsappNumber: string | null;
+}
+
+export function Navbar({ brand, whatsappNumber }: NavbarProps) {
+  const interviewHref = buildWaLink(waMessages.general, whatsappNumber);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-background/85 backdrop-blur-md">
+    <header id="site-header" className="sticky top-0 z-50 border-b border-ink/10 bg-background/92 backdrop-blur-md">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-radius-button focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-on-primary"
@@ -20,19 +27,37 @@ export function Navbar() {
       >
         <Link
           href="/"
+          aria-label={brand.displayName}
           className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-ink/80"
         >
-          <Image
-            src="/logo.jpg"
-            alt=""
-            width={80}
-            height={80}
-            priority
-            className="size-15 rounded-full object-cover"
-          />
+          {brand.logoUrl ? (
+            <Image
+              src={brand.logoUrl}
+              alt=""
+              width={80}
+              height={80}
+              priority
+              unoptimized={brand.logoUrl.startsWith("http")}
+              className="size-14 rounded-full object-cover"
+            />
+          ) : (
+            <span>{brand.displayName}</span>
+          )}
         </Link>
-        <NavLinks layout="bar" />
-        <MobileMenu />
+        <div className="hidden items-center gap-2 md:flex">
+          <NavLinks layout="bar" />
+          {interviewHref ? (
+            <a
+              href={interviewHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 inline-flex min-h-11 items-center border border-primary bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-primary/90"
+            >
+              Pedí tu entrevista
+            </a>
+          ) : null}
+        </div>
+        <MobileMenu whatsappNumber={whatsappNumber} />
       </nav>
     </header>
   );

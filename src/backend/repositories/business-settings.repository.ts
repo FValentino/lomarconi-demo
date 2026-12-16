@@ -1,6 +1,7 @@
 import { getRepo as getScopedRepo } from "@/backend/db/tenant-scope";
 import { BusinessSettings } from "@/backend/entities/BusinessSettings";
 import type { SectionVisibilityKey, UpdateBusinessSettingsDTO } from "@/backend/types/business-settings.type";
+import type { StoreDesignConfig } from "@/lib/store-design";
 
 export function normalizeDomain(domain: string): string {
   const value = domain.trim().toLowerCase().split(",")[0]?.trim();
@@ -14,9 +15,32 @@ export function normalizeDomain(domain: string): string {
   }
 }
 
+export interface CreateBusinessSettingsInput {
+  domain: string;
+  businessName: string;
+  whatsappNumber?: string | null;
+}
+
 export class BusinessSettingsRepository {
   private static async getRepo() {
     return getScopedRepo(BusinessSettings);
+  }
+
+  static async create(data: CreateBusinessSettingsInput): Promise<BusinessSettings> {
+    const repo = await this.getRepo();
+    const domain = normalizeDomain(data.domain);
+    if (!domain) throw new Error("El dominio de la tienda no es válido");
+
+    const existing = await repo.findOne({ where: { domain } });
+    if (existing) throw new Error(`Ya existe una tienda para el dominio ${domain}`);
+
+    const settings = repo.create({
+      domain,
+      business_name: data.businessName.trim() || "Mi tienda",
+      whatsapp_number: data.whatsappNumber?.trim() || null,
+      is_active: true,
+    });
+    return repo.save(settings);
   }
 
   static async get(tenantId: string): Promise<BusinessSettings> {
@@ -49,6 +73,14 @@ export class BusinessSettingsRepository {
     const repo = await this.getRepo();
     const patch = { [key]: visible } as Partial<BusinessSettings>;
     await repo.update({ id: tenantId, is_active: true }, patch);
+    return this.get(tenantId);
+  }
+
+  // Targeted single-column update for the per-store design config, mirroring
+  // setSectionVisibility so a design save can't clobber the business form (and vice versa).
+  static async setDesignConfig(tenantId: string, config: StoreDesignConfig): Promise<BusinessSettings> {
+    const repo = await this.getRepo();
+    await repo.update({ id: tenantId, is_active: true }, { design_config: config });
     return this.get(tenantId);
   }
 }

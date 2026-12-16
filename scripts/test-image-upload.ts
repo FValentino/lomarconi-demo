@@ -64,6 +64,33 @@ async function main() {
     );
   }
 
+  // Brand assets are tenant-scoped singletons: no product/promotion id, but no cross-tenant owner.
+  assert.equal(
+    imageUploadInputSchema.safeParse(baseRequest({ target: "brand", ownerId: tenantId })).success,
+    true,
+    "brand upload with the tenant as owner must pass",
+  );
+  assert.equal(
+    imageUploadInputSchema.safeParse(baseRequest({ target: "brand" })).success,
+    true,
+    "brand upload without owner must pass",
+  );
+  assert.equal(
+    await buildPrefix("brand", tenantId, tenantId, null),
+    `marca/${tenantId}`,
+    "brand prefix must be tenant-scoped",
+  );
+  assert.equal(
+    await buildPrefix("brand", null, tenantId, null),
+    `marca/${tenantId}`,
+    "brand upload without owner must still use the tenant scope",
+  );
+  await assert.rejects(
+    buildPrefix("brand", otherTenantId, tenantId, null),
+    /no pertenecen a esta tienda/,
+    "brand prefix must reject a foreign owner",
+  );
+
   // Home prefixes must include the section-specific folder.
   assert.equal(
     await buildPrefix("home", tenantId, tenantId, "brandStory"),

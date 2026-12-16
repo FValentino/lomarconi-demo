@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { ImageDropzone } from "@/features/admin/image-upload/ImageDropzone";
 import { ImageUploaderRow } from "@/features/admin/image-upload/ImageUploaderRow";
 import { useImageUploader } from "@/features/admin/image-upload/useImageUploader";
@@ -42,17 +42,19 @@ export function ImageUploader({
     initialRepresentativeUrl,
   });
   const [externalUrl, setExternalUrl] = useState("");
-  const { setUploading } = useImageUploadBusy();
+  const { setIdUploading } = useImageUploadBusy();
+  const uploaderId = useId();
 
   const hasBlockingError = items.some((item) => item.status === "uploading" || item.status === "error");
   const hasUploading = items.some((item) => item.status === "uploading");
 
   // The submit button consumes this flag, so a product can never be created while its images
-  // are still in flight (the double-submit window the owner reported).
+  // are still in flight (the double-submit window the owner reported). Each uploader owns a
+  // slot in the shared set so forms with several uploaders keep the button disabled correctly.
   useEffect(() => {
-    setUploading(hasUploading);
-    return () => setUploading(false);
-  }, [hasUploading, setUploading]);
+    setIdUploading(uploaderId, hasUploading);
+    return () => setIdUploading(uploaderId, false);
+  }, [hasUploading, setIdUploading, uploaderId]);
 
   return (
     <fieldset className="min-w-0 rounded-lg border border-ink/15 p-4">

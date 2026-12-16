@@ -27,8 +27,11 @@ export interface SiteJsonLd {
 // that 404s. Absent structured data costs nothing; a broken action costs trust.
 // No openingHours either: business_hours is free-form prose, and Google parses that property as
 // ISO 8601 ("Mo-Fr 09:00-18:00"), so passing it through would ship invalid markup.
-export function buildSiteJsonLd(info: PublicBusinessInfo): SiteJsonLd {
-  const siteUrl = getSiteUrl().origin;
+export function buildSiteJsonLd(
+  info: PublicBusinessInfo,
+  baseUrl: URL = getSiteUrl()
+): SiteJsonLd {
+  const siteUrl = baseUrl.origin;
   const organizationId = `${siteUrl}/#organization`;
   // The Instagram homepage is a UI fallback, not the store's profile — claiming it as sameAs
   // would assert a link that does not exist.
@@ -42,7 +45,7 @@ export function buildSiteJsonLd(info: PublicBusinessInfo): SiteJsonLd {
       {
         "@type": "Organization",
         "@id": organizationId,
-        name: info.businessName,
+        name: info.brand.displayName,
         url: siteUrl,
         ...(info.address ? { address: info.address } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
@@ -50,7 +53,7 @@ export function buildSiteJsonLd(info: PublicBusinessInfo): SiteJsonLd {
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
-        name: info.businessName,
+        name: info.brand.displayName,
         url: siteUrl,
         publisher: { "@id": organizationId },
       },

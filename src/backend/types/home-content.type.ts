@@ -1,4 +1,5 @@
 export const homeContentSections = [
+  "hero",
   "brandStory",
   "process",
   "testimonials",

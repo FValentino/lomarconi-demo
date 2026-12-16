@@ -1,3 +1,5 @@
+import type { StoreDesignConfig } from "@/lib/store-design";
+
 export interface BusinessSettingsDTO {
   id: string;
   domain: string;
@@ -20,10 +22,13 @@ export interface BusinessSettingsDTO {
   show_puntuaciones: boolean;
   show_negocio: boolean;
   show_contacto: boolean;
+  design_config: StoreDesignConfig;
   updated_at: Date;
 }
 
-export type UpdateBusinessSettingsDTO = Omit<BusinessSettingsDTO, "id" | "updated_at">;
+// design_config has its own targeted update path (setDesignConfig) so the generic
+// settings form can never overwrite the design by omission.
+export type UpdateBusinessSettingsDTO = Omit<BusinessSettingsDTO, "id" | "updated_at" | "design_config">;
 
 // Single source of truth for the storefront section toggles. The admin server action
 // validates incoming keys against this list before persisting.

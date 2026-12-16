@@ -1,28 +1,42 @@
 import type { MetadataRoute } from "next";
 import { getPublicProducts } from "@/features/catalogo/public-catalog";
-import { getSiteUrl } from "@/lib/site-url";
+import { WORK_CATEGORIES } from "@/features/catalogo/categories";
+import { getRequestSiteUrl } from "@/lib/request-site-url";
+
+const STATIC_ROUTES = [
+  "",
+  "/trabajos",
+  "/como-trabajamos",
+  "/lorena",
+  "/preguntas-frecuentes",
+  "/mi-consulta",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getPublicProducts();
-  const siteUrl = getSiteUrl();
+  const siteUrl = await getRequestSiteUrl();
+  const now = new Date();
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    "",
-    "/catalogo",
-    "/carrito",
-  ].map((route) => ({
+  const staticRoutes: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: new URL(route, siteUrl).toString(),
-    lastModified: new Date(),
+    lastModified: now,
     changefreq: "weekly",
     priority: route === "" ? 1 : 0.8,
   }));
 
-  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
-    url: new URL(`/catalogo/${product.id}`, siteUrl).toString(),
-    lastModified: new Date(),
+  const categoryRoutes: MetadataRoute.Sitemap = WORK_CATEGORIES.map((category) => ({
+    url: new URL(`/trabajos/${category.slug}`, siteUrl).toString(),
+    lastModified: now,
     changefreq: "weekly",
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const workRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+    url: new URL(`/trabajo/${product.id}`, siteUrl).toString(),
+    lastModified: now,
+    changefreq: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...workRoutes];
 }

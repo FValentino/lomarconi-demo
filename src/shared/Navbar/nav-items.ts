@@ -5,15 +5,17 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { label: "Inicio", href: "/" },
-  { label: "Catálogo", href: "/catalogo" },
+  {
+    label: "Trabajos",
+    href: "/trabajos",
+  },
+  { label: "Novias", href: "/trabajos/novias" },
+  { label: "Quinceañeras", href: "/trabajos/quinceaneras" },
+  { label: "Egresadas", href: "/trabajos/egresadas" },
+  { label: "Cómo trabajamos", href: "/como-trabajamos" },
+  { label: "Lorena", href: "/lorena" },
+  { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
+  { label: "Mi consulta", href: "/mi-consulta" },
 ];
 
-// Same-page section anchors (stable h2 ids owned by landing sections):
-// reachable from /catalogo too because the href is absolute (# stays on /).
-const sectionItems: NavItem[] = [
-  { label: "Historia", href: "/#brand-story-heading" },
-  { label: "Proceso", href: "/#process-heading" },
-];
-
-// Rendering order; aria-current="page" only ever applies to navItems (route links).
-export const allNavItems: NavItem[] = [...navItems, ...sectionItems];
+export const allNavItems: NavItem[] = navItems;

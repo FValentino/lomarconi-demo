@@ -11,4 +11,4 @@ export const formatPrice = (price: number): string => `$${esArFormatter.format(p
 export const formatPriceFrom = (price?: number): string =>
   price && price > 0
     ? `desde ${formatPrice(price)}`
-    : "Precio a consultar";
+    : "A cotizar";

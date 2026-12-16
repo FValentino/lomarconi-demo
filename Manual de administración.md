@@ -1,4 +1,4 @@
-# Manual del panel de administración — Abrazo de Oso
+# Manual del panel de administración
 
 Este manual explica cómo usar el panel de administración de la tienda: cargar productos, organizar categorías, publicar promociones y configurar los datos del negocio. Todo lo que hacés acá se refleja en la tienda pública de inmediato.
 
@@ -74,7 +74,7 @@ Desde cada fila desplegada podés:
 
 **Cómo se comporta la tienda según los datos:**
 
-- **Stock en 0:** el producto se muestra como *Sin stock* y el botón "Agregar" se desactiva.
+- **Cupos en 0:** el diseño se muestra como *Agenda completa*. Se puede guardar en la consulta y preguntar por próximas fechas.
 - **Renombrar un producto:** cambia su URL pública (`/catalogo/…`). Los links viejos que compartiste van a dar error 404.
 - **Descuentos:** no se cargan por producto; salen de las promociones (sección 6).
 - Los precios con descuento se marcan solos: precio actual en verde, precio anterior tachado y etiqueta `-X%`.
@@ -292,8 +292,8 @@ Puntos a tener en cuenta:
 ## Checklist antes de publicar
 
 - [ ] Fotos: al menos una, en vertical 4:5 (1200 × 1500 px), con la **representativa** marcada y en el orden deseado.
-- [ ] Precio y stock correctos (stock 0 = "Sin stock").
-- [ ] Categoría asignada y producto marcado como `Visible en el catálogo` (o `Oculto` si todavía no querés venderlo).
+- [ ] Precio de referencia y cupos correctos (0 = "Agenda completa").
+- [ ] Categoría asignada y diseño marcado como `Visible en el catálogo` (o `Oculto` si todavía no querés ofrecerlo).
 - [ ] En promociones: productos incluidos marcados, orden correcto y `Activa en la página de inicio`.
 - [ ] En Tienda web: los textos e imágenes de la portada están actualizados (o dejados por defecto a propósito).
 - [ ] En Negocio: WhatsApp cargado.

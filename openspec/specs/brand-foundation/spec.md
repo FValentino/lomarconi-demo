@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Visual identity system for Abrazo de Oso: Tailwind v4 design tokens, typography, shared UI primitives, and the centralized image registry that makes placeholder→real-photo swaps a single edit. Landing, catalogo, and whatsapp-cta build on this foundation.
+Visual identity system for the store template: Tailwind v4 design tokens, typography, shared UI primitives, and the per-store font/texture registries. Landing, catalogo and whatsapp-cta build on this foundation.
 
 ## Requirements
 
 ### Requirement: Design Tokens
 
-The system MUST define brand tokens via Tailwind v4 `@theme` in the global stylesheet: primary `#C8A58A`, secondary `#E9D7CF`, background `#FAF7F4`, text `#4A3A33`, accent `#D98E8E`, organic radii in the 16–24px range, and soft shadow tokens. Body text `#4A3A33` on background `#FAF7F4` MUST meet ≥4.5:1 contrast. Accent `#D98E8E` MUST NOT be used as a text foreground (2.4:1 fails AA). White text on primary `#C8A58A` (2.27:1) MUST NOT be used at normal text sizes; primary-background surfaces MUST use a darker foreground such as `#4A3A33` or large-text sizing (≥3:1).
+The system MUST define neutral template tokens via Tailwind v4 `@theme` in the global stylesheet: primary `#111827`, secondary `#f3f4f6`, background `#ffffff`, text `#111827`, accent `#6b7280`, surface `#ffffff`, a `1rem` card radius, a `0.75rem` button radius and a soft shadow token. Body text `#111827` on background `#ffffff` MUST meet ≥4.5:1 contrast. Per-store overrides are validated by `storeDesignConfigSchema`; any store-defined palette MUST keep foreground/background contrast at ≥4.5:1 (≥3:1 for large text).
 
 #### Scenario: Token resolution
 
@@ -26,11 +26,11 @@ The system MUST define brand tokens via Tailwind v4 `@theme` in the global style
 
 - GIVEN the accent or primary color used as a background
 - WHEN text is placed on it
-- THEN foreground contrast is ≥4.5:1 (≥3:1 for large text) OR a darker foreground (e.g. `#4A3A33`) is used
+- THEN foreground contrast is ≥4.5:1 (≥3:1 for large text) OR a darker foreground is used
 
 ### Requirement: Typography & Document Language
 
-The root layout MUST load Cormorant Garamond for headings and Inter for body text via `next/font/google`, MUST set `<html lang="es">`, and MUST expose both families as theme utilities. Font loading MUST use Next font self-hosting behavior (no layout shift, no external runtime requests).
+The root layout MUST load Inter and Cormorant Garamond via `next/font/google`, MUST set `<html lang="es">`, and MUST expose both families as theme utilities. The body defaults to Inter; the display font is resolved per store from the font registry (Inter by default). Font loading MUST use Next font self-hosting behavior (no layout shift, no external runtime requests).
 
 #### Scenario: Root layout
 
@@ -42,7 +42,7 @@ The root layout MUST load Cormorant Garamond for headings and Inter for body tex
 
 - GIVEN a heading and body text pair
 - WHEN rendered
-- THEN the heading uses Cormorant Garamond and the body uses Inter
+- THEN the body uses Inter and the heading uses the store display font (Inter when unset)
 
 ### Requirement: Shared UI Primitives
 

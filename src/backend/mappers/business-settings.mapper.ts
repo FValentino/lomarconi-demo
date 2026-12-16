@@ -24,6 +24,7 @@ export function mapBusinessSettingsToDTO(settings: BusinessSettings): BusinessSe
     show_puntuaciones: settings.show_puntuaciones,
     show_negocio: settings.show_negocio,
     show_contacto: settings.show_contacto,
+    design_config: settings.design_config,
     updated_at: settings.updated_at,
   };
 }

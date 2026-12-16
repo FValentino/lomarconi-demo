@@ -1,27 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useCart } from "@/features/catalogo/CartProvider";
 
-export function CartFloatingButton({ onOpen }: { onOpen: () => void }) {
+export function CartFloatingButton() {
   const { count } = useCart();
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`Ver carrito, ${count} ${count === 1 ? "producto" : "productos"}`}
-      className="fixed bottom-28 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-ink text-background shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:bottom-32 sm:right-7"
+    <Link
+      href="/mi-consulta"
+      aria-label={`Mi consulta, ${count} ${count === 1 ? "diseño guardado" : "diseños guardados"}`}
+      className="fixed bottom-24 right-4 z-40 inline-flex min-h-11 items-center gap-2 border border-primary bg-primary px-4 text-sm font-medium text-on-primary shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:hidden"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-6">
-        <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6" />
-        <circle cx="10" cy="20" r="1" />
-        <circle cx="18" cy="20" r="1" />
-      </svg>
+      Mi consulta
       {count > 0 ? (
-        <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-accent text-xs font-semibold text-ink">
+        <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-white">
           {count > 99 ? "99+" : count}
         </span>
       ) : null}
-    </button>
+    </Link>
   );
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Imagen no disponible">
+  <rect width="800" height="1000" fill="#f4f1ec"/>
+  <rect x="120" y="190" width="560" height="620" rx="28" fill="#e8e2d9"/>
+  <circle cx="330" cy="390" r="58" fill="#cfc6ba"/>
+  <path d="M180 740l170-190 110 120 80-90 120 160z" fill="#cfc6ba"/>
+  <rect x="250" y="860" width="300" height="22" rx="11" fill="#d8d0c5"/>
+</svg>

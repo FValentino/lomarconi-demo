@@ -81,10 +81,11 @@ async function main() {
     normalizeTestimonials({ testimonials: stored }).map((item) => item.rating),
     [1, 2, 3, 4, 5, null, null],
   );
-  assert.equal(
-    normalizeTestimonials({}).every((item) => item.rating === null),
-    true,
-    "static fallback testimonials must not invent ratings",
+  assert.deepEqual(normalizeTestimonials({}), [], "missing testimonials must not use another store's copy");
+  assert.deepEqual(
+    normalizeTestimonials({ testimonials: [{ titulo: "", contenido: "" }] }),
+    [],
+    "invalid testimonials must not fall back to unrelated static copy",
   );
 
   const PHOTO_URL = "https://cdn.example.com/ana.jpg";
@@ -125,12 +126,6 @@ async function main() {
     },
     { id: "t-1", name: "Ana", quote: "Excelente trabajo", initials: "A", rating: null, image: null },
   );
-  assert.equal(
-    normalizeTestimonials({}).every((item) => item.image === null),
-    true,
-    "static fallback testimonials must not invent photos",
-  );
-
   // The multi-uploader submits newline-joined URLs; the parser splits them into an array
   // while the dedicated profile field is stored independently.
   const parsedPhotos = testimonialRows(photoUrlsFormData([FIRST_SAFE_PHOTO, "", SECOND_SAFE_PHOTO]))[0];
@@ -264,10 +259,29 @@ async function main() {
     12,
     "stored content cannot render more than 12 photos",
   );
+  assert.deepEqual(normalizeTestimonials({}), []);
+
+  const heroForm = new FormData();
+  heroForm.set("section", "hero");
+  heroForm.set("titulo", "Título de portada");
+  heroForm.set("contenido", "Texto de portada");
+  heroForm.set("image_url", "https://cdn.example.com/hero.jpg");
+  const heroInput = homeContentSectionInput(heroForm);
+  assert.equal(heroInput.section, "hero");
+  assert.equal(homeContentSectionSchema.safeParse(heroInput).success, true);
   assert.equal(
-    normalizeTestimonials({}).every((item) => item.images.length === 0),
-    true,
-    "static fallback testimonials must not invent photo strips",
+    (heroInput.data as HomeContentSectionData).imagen,
+    "https://cdn.example.com/hero.jpg",
+    "the admin must persist the hero image",
+  );
+
+  const missingHeroTitle = new FormData();
+  missingHeroTitle.set("section", "hero");
+  missingHeroTitle.set("titulo", "");
+  assert.equal(
+    homeContentSectionSchema.safeParse(homeContentSectionInput(missingHeroTitle)).success,
+    false,
+    "the hero title is required",
   );
 
   console.info("Home content rating and testimonial image checks passed.");

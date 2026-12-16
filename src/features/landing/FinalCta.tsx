@@ -24,7 +24,7 @@ const SOCIAL_ICONS: Record<string, ReactNode> = {
 };
 
 interface FinalCtaProps {
-  waHref: string;
+  waHref: string | null;
   socialLinks: SocialLink[];
   content: PublicFinalCta;
 }
@@ -38,10 +38,7 @@ export function FinalCta({ waHref, socialLinks, content }: FinalCtaProps) {
     <section id="contacto" aria-labelledby="final-cta-heading" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="rounded-radius-card bg-secondary/50 px-6 py-16 text-center sm:px-12 sm:py-20">
-          <h2
-            id="final-cta-heading"
-            className="font-display text-3xl font-semibold text-ink sm:text-4xl"
-          >
+          <h2 id="final-cta-heading" className="font-display text-3xl font-semibold text-ink sm:text-4xl">
             {content.titulo}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-ink/80">{content.contenido}</p>
@@ -49,12 +46,14 @@ export function FinalCta({ waHref, socialLinks, content }: FinalCtaProps) {
             <p className="mt-6 text-ink/80">Comunicate por cualquiera de nuestras redes.</p>
           ) : null}
           <Reveal className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <PrimaryButton href={whatsappCta.href} aria-label={whatsappCta.label}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5 shrink-0">
-                <path d={WHATSAPP_ICON_PATH} />
-              </svg>
-              WhatsApp
-            </PrimaryButton>
+            {whatsappCta ? (
+              <PrimaryButton href={whatsappCta.href} aria-label={whatsappCta.label}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5 shrink-0">
+                  <path d={WHATSAPP_ICON_PATH} />
+                </svg>
+                {whatsappCta.label}
+              </PrimaryButton>
+            ) : null}
             {socialLinks.map((link) => (
               <SecondaryButton key={link.label} href={link.href} aria-label={`Visitar ${link.label}`}>
                 {SOCIAL_ICONS[link.label]}

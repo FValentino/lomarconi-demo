@@ -1,5 +1,4 @@
 import { isSafeImageUrl } from "@/backend/validation/input";
-import { testimonials as staticTestimonials } from "@/features/landing/data/testimonials";
 
 export interface PublicTestimonial {
   id: string;
@@ -10,19 +9,6 @@ export interface PublicTestimonial {
   image: string | null;
   images: string[];
 }
-
-const defaultTestimonials: PublicTestimonial[] = staticTestimonials.map((item) => {
-  const image = safeImage(item.image);
-  return {
-    id: item.id,
-    name: item.name,
-    quote: item.quote,
-    initials: item.initials,
-    rating: item.rating ?? null,
-    image,
-    images: image ? [image] : [],
-  };
-});
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -68,7 +54,7 @@ function initialsFrom(name: string): string {
 
 export function normalizeTestimonials(content: Record<string, unknown>): PublicTestimonial[] {
   const section = asList(content.testimonials);
-  if (!section || section.length === 0) return defaultTestimonials;
+  if (!section || section.length === 0) return [];
 
   const items = section.slice(0, 12).flatMap((raw, index) => {
     const record = asRecord(raw);
@@ -87,5 +73,5 @@ export function normalizeTestimonials(content: Record<string, unknown>): PublicT
       images,
     }];
   });
-  return items.length > 0 ? items : defaultTestimonials;
+  return items;
 }

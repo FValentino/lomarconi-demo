@@ -9,7 +9,7 @@ import { withTenant } from "@/backend/db/tenant-scope";
 import { getCurrentTenant } from "@/lib/current-tenant";
 import type { UserDTO } from "@/backend/types/user.type";
 
-const COOKIE_NAME = "abrazo_oso_admin";
+const COOKIE_NAME = "store_admin_session";
 const SESSION_SECONDS = 60 * 60 * 8;
 
 interface SessionPayload {

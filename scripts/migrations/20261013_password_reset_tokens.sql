@@ -9,7 +9,7 @@
 --       flujo de reset, que se activa solo cuando el dev genera un link.
 --
 -- No depende de otras migraciones: pide unicamente que existan el rol
--- abrazo_app y la funcion current_tenant_id() (20261006_row_level_security.sql),
+-- store_app y la funcion current_tenant_id() (20261006_row_level_security.sql),
 -- igual que las otras migraciones de tablas con RLS.
 --
 -- Seguridad: la tabla guarda SOLO el sha256 del token crudo (token_hash), que
@@ -23,8 +23,8 @@ BEGIN;
 
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'abrazo_app') THEN
-    RAISE EXCEPTION 'Role abrazo_app does not exist; apply the RLS setup first';
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'store_app') THEN
+    RAISE EXCEPTION 'Role store_app does not exist; apply the RLS setup first';
   END IF;
 
   IF to_regprocedure('public.current_tenant_id()') IS NULL THEN
@@ -52,12 +52,12 @@ ALTER TABLE public.password_reset_tokens ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS password_reset_tokens_tenant_all ON public.password_reset_tokens;
 CREATE POLICY password_reset_tokens_tenant_all ON public.password_reset_tokens
-  FOR ALL TO abrazo_app
+  FOR ALL TO store_app
   USING (tenant_id = public.current_tenant_id())
   WITH CHECK (tenant_id = public.current_tenant_id());
 
 GRANT SELECT, INSERT, UPDATE
-  ON TABLE public.password_reset_tokens TO abrazo_app;
+  ON TABLE public.password_reset_tokens TO store_app;
 
 -- Invalidacion de sesiones al cambiar la contrasena:
 -- session_version arranca en 1 y sube en cada reset de contrasena. La cookie de

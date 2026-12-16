@@ -69,9 +69,10 @@ export function Button(props: ButtonProps) {
   );
 }
 
-export const PrimaryButton = (props: ButtonProps) => (
-  <Button {...props} variant="primary" />
-);
-export const SecondaryButton = (props: ButtonProps) => (
-  <Button {...props} variant="secondary" />
-);
+export function PrimaryButton(props: ButtonProps) {
+  return <Button {...props} variant="primary" />;
+}
+
+export function SecondaryButton(props: ButtonProps) {
+  return <Button {...props} variant="secondary" />;
+}

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/site-url";
+import { getRequestSiteUrl } from "@/lib/request-site-url";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: new URL("/sitemap.xml", getSiteUrl()).toString(),
+    sitemap: new URL("/sitemap.xml", await getRequestSiteUrl()).toString(),
   };
 }

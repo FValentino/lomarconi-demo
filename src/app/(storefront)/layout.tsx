@@ -1,67 +1,75 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Navbar } from "@/shared/Navbar";
 import { Footer } from "@/shared/Footer";
 import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
-import { CartDrawerController } from "@/features/catalogo/CartDrawerController";
-import { getPublicProducts } from "@/features/catalogo/public-catalog";
-import { getPublicBusinessInfo } from "@/lib/business-info";
+import { getStorefrontBusiness, getStorefrontProducts } from "@/storefront/data";
+import { getRequestSiteUrl } from "@/lib/request-site-url";
+import { textureClassName, themeToCssVars } from "@/lib/store-theme";
+import { waMessages } from "@/shared/whatsapp";
+import { isStorefrontDemoMode } from "@/storefront/demo";
 
-export const metadata: Metadata = {
-  applicationName: "Abrazo de Oso",
-  title: {
-    default: "Abrazo de Oso — Amigurumis tejidos a mano",
-    template: "%s — Abrazo de Oso",
-  },
-  description:
-    "Amigurumis tejidos a mano que cuentan historias. Regalos únicos hechos con amor, listos para abrazar.",
-  keywords: [
-    "amigurumis",
-    "tejidos a mano",
-    "regalos personalizados",
-    "manta para bebés",
-    "productos tejidos",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Abrazo de Oso",
-    description:
-      "Amigurumis y regalos tejidos a mano con un estilo cálido, personal y único.",
-    url: "/",
-    siteName: "Abrazo de Oso",
-    locale: "es_AR",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Abrazo de Oso — amigurumis tejidos a mano",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Abrazo de Oso",
-    description:
-      "Amigurumis tejidos a mano, regalos personalizados y piezas hechas con cariño.",
-    images: ["/og-image.svg"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const info = await getStorefrontBusiness();
+  const { displayName, tagline, locale, ogImageUrl, faviconUrl } = info.brand;
+  const description = tagline?.trim() || `${displayName}: vestidos a medida y contacto directo por WhatsApp.`;
+  const ogImage = ogImageUrl?.trim() || null;
+  const favicon = faviconUrl?.trim() || null;
+
+  return {
+    metadataBase: await getRequestSiteUrl(),
+    applicationName: displayName,
+    title: {
+      default: displayName,
+      template: `%s — ${displayName}`,
+    },
+    description,
+    alternates: {
+      canonical: "/",
+    },
+    ...(favicon
+      ? { icons: { icon: favicon, shortcut: favicon, apple: favicon } }
+      : {}),
+    openGraph: {
+      title: displayName,
+      description,
+      url: "/",
+      siteName: displayName,
+      locale: locale.replace("-", "_"),
+      type: "website",
+      ...(ogImage ? { images: [{ url: ogImage, alt: displayName }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: displayName,
+      description,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
+}
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
-  const [products, info] = await Promise.all([getPublicProducts(), getPublicBusinessInfo()]);
+  const [products, info] = await Promise.all([getStorefrontProducts(), getStorefrontBusiness()]);
+  const themeStyle = themeToCssVars(info.design.theme) as CSSProperties;
+  const textureClass = textureClassName(info.design.theme.texture);
+  const generalMessage = info.brand.whatsappDefaultMessage?.trim() || waMessages.general;
+  const wrapperClassName = ["flex flex-1 flex-col bg-background font-sans text-ink", textureClass]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <CartProvider products={products} whatsappNumber={info.whatsappNumber}>
-      <div className="texture-tejido flex flex-1 flex-col">
-        <Navbar />
+      <div style={themeStyle} className={wrapperClassName}>
+        {isStorefrontDemoMode ? (
+          <p id="demo-banner" className="bg-primary px-4 py-2 text-center text-xs leading-relaxed text-on-primary">
+            Demo local · Las imágenes y los diseños son de referencia. El contenido marcado como placeholder se reemplaza antes de publicar.
+          </p>
+        ) : null}
+        <Navbar brand={info.brand} whatsappNumber={info.whatsappNumber} />
         {children}
         <Footer info={info} />
-        <CartDrawerController />
-        <FloatingWhatsApp number={info.whatsappNumber} />
+        <FloatingWhatsApp number={info.whatsappNumber} message={generalMessage} />
       </div>
     </CartProvider>
   );

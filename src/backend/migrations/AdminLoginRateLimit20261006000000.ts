@@ -7,8 +7,8 @@ export class AdminLoginRateLimit20261006000000 implements MigrationInterface {
     await queryRunner.query(`
       DO $$
       BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'abrazo_app') THEN
-          RAISE EXCEPTION 'Role abrazo_app does not exist; apply the RLS setup first';
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'store_app') THEN
+          RAISE EXCEPTION 'Role store_app does not exist; apply the RLS setup first';
         END IF;
         IF to_regprocedure('public.current_tenant_id()') IS NULL THEN
           RAISE EXCEPTION 'public.current_tenant_id() does not exist; apply the RLS setup first';
@@ -29,12 +29,12 @@ export class AdminLoginRateLimit20261006000000 implements MigrationInterface {
     await queryRunner.query(`DROP POLICY IF EXISTS "admin_login_rate_limits_tenant_all" ON "admin_login_rate_limits"`);
     await queryRunner.query(`
       CREATE POLICY "admin_login_rate_limits_tenant_all" ON "admin_login_rate_limits"
-      FOR ALL TO abrazo_app
+      FOR ALL TO store_app
       USING ("tenant_id" = public.current_tenant_id())
       WITH CHECK ("tenant_id" = public.current_tenant_id())
     `);
     await queryRunner.query(`
-      GRANT SELECT, INSERT, UPDATE, DELETE ON "admin_login_rate_limits" TO abrazo_app
+      GRANT SELECT, INSERT, UPDATE, DELETE ON "admin_login_rate_limits" TO store_app
     `);
   }
 

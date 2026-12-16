@@ -15,20 +15,25 @@ scroll content, with a WhatsApp CTA reachable from every viewport.
 
 | File | Role | Renders on |
 | --- | --- | --- |
-| `Navbar.tsx` | Server shell: header, skip link, nav landmark, logo + wordmark link, desktop link bar + CTA | server |
+| `Navbar.tsx` | Server shell: header, skip link, nav landmark, config-driven logo/wordmark link, desktop link bar + CTA | server |
 | `NavLinks.tsx` | `"use client"` island: pathname-aware link list with `aria-current="page"` | desktop bar + mobile panel |
 | `MobileMenu.tsx` | `"use client"` island: hamburger toggle + collapsible panel (links + short CTA) | mobile only (`nav-toggle` / `nav-panel`) |
 | `wa-cta.tsx` | Composes the shared `Button` (`size="sm"`, primary) around `buildWaLink(waMessages.general)`, keeps the WhatsApp glyph | desktop + mobile panel |
 | `nav-items.ts` | Link config: route links vs. same-page section anchors | shared |
 
 The brand is a styled link to `/`, never a heading — each page keeps its single
-`h1` in content. It renders the brand logo (`public/logo.jpeg`, decorative `alt=""`
-since the adjacent wordmark carries the name) followed by the "Abrazo de Oso"
-wordmark; the image is `priority` so it paints with the above-the-fold header. The skip link ("Saltar al contenido") targets
+`h1` in content. It receives a resolved `brand` (from `design_config.brand`, see
+`store-design.ts`) and renders the configured logo when `logoUrl` is set, or the
+`displayName` wordmark otherwise; the link always carries `aria-label={displayName}`
+so a logo-only header never loses its accessible name. The image is `priority` so
+it paints with the above-the-fold header, and remote (R2) URLs pass `unoptimized`
+to match `next.config.ts`. The skip link ("Saltar al contenido") targets
 `#contenido`, the `id` now carried by both pages' `<main>`.
 
 ## Props / state
 
+- `Navbar`: `{ brand: ResolvedBrand }` — `displayName` is already resolved to a
+  non-empty string; `logoUrl` is optional (null falls back to the wordmark).
 - `NavLinks`: `{ layout: "bar" | "panel"; onNavigate?: () => void }` — `bar` is
   the horizontal desktop list (hidden below `md`), `panel` stacks in the mobile
   menu and calls `onNavigate` on link click so the menu can close itself.

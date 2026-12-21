@@ -36,7 +36,7 @@
     --store-font-editorial,
     var(--font-bodoni-moda, var(--font-cormorant, Georgia, "Times New Roman", serif))
   );
-  --font-accent: var(--store-font-accent, var(--font-alex-brush, "Alex Brush", cursive));
+  --font-accent: var(--store-font-display, var(--font-cormorant, Georgia, "Times New Roman", serif));
 
   --radius-card: var(--store-radius-card, 0.25rem);
   --radius-radius-card: var(--store-radius-card, 0.25rem);
@@ -175,4 +175,9 @@ button{
   .nav-panel.is-open {
     display: none;
   }
+}
+
+/* el acento usa la serif en itálica (reemplaza a la cursiva caligráfica) */
+.font-accent {
+  font-style: italic;
 }

@@ -44,24 +44,26 @@ export default async function TrabajoRoute({ params }: WorkRouteProps) {
     <main id="contenido" tabIndex={-1}>
       <JsonLd data={buildWorkJsonLd(product, info.brand.displayName, siteUrl)} />
       <section aria-labelledby="work-heading" className="pb-16 pt-10 sm:pb-24 sm:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-start lg:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-            <Image
-              src={product.image}
-              alt={product.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              unoptimized={typeof product.image === "string"}
-              className="object-cover"
-            />
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12">
+          <div className="mx-auto w-full max-w-md lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden bg-secondary sm:aspect-[3/4] lg:aspect-[4/5]">
+              <Image
+                src={product.image}
+                alt={product.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 70vw, 92vw"
+                unoptimized={typeof product.image === "string"}
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div>
             <Link href="/trabajos" className="text-sm font-medium text-ink/70 underline underline-offset-4">
               Ver todos los trabajos
             </Link>
-            <p className="mt-6 text-sm font-medium text-accent">{product.category}</p>
+            <p className="mt-6 text-sm font-medium text-ink/65">{product.category}</p>
             <h1 id="work-heading" className="mt-2 font-display text-5xl font-medium leading-[1.02] text-ink sm:text-6xl">
               {product.name}
             </h1>
@@ -87,7 +89,7 @@ export default async function TrabajoRoute({ params }: WorkRouteProps) {
 
             <Link
               href={categoryHref}
-              className="mt-7 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-accent"
+              className="mt-7 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-ink"
             >
               Ver más de {product.category.toLowerCase()}
             </Link>

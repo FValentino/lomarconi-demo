@@ -62,8 +62,13 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
     <CartProvider products={products} whatsappNumber={info.whatsappNumber}>
       <div style={themeStyle} className={wrapperClassName}>
         {isStorefrontDemoMode ? (
-          <p id="demo-banner" className="bg-primary px-4 py-2 text-center text-xs leading-relaxed text-on-primary">
-            Demo local · Las imágenes y los diseños son de referencia. El contenido marcado como placeholder se reemplaza antes de publicar.
+          <p
+            id="demo-banner"
+            className="flex h-14 items-center justify-center border-b border-ink/10 bg-secondary/70 px-4 text-center text-[0.7rem] leading-snug tracking-[0.06em] text-ink/80 sm:h-9 sm:text-xs"
+          >
+            <span className="line-clamp-2 sm:line-clamp-1">
+              Demo local · Las imágenes y los diseños son de referencia. El contenido marcado como placeholder se reemplaza antes de publicar.
+            </span>
           </p>
         ) : null}
         <Navbar brand={info.brand} whatsappNumber={info.whatsappNumber} />

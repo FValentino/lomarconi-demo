@@ -128,7 +128,7 @@ export function ProductGrid({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center border-b border-accent text-sm font-medium text-accent"
+                className="inline-flex min-h-11 items-center border-b border-ink/35 text-sm font-medium text-ink"
               >
                 Contanos tu idea por WhatsApp
               </a>
@@ -136,19 +136,19 @@ export function ProductGrid({
           </div>
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
           {filteredProducts.map((product, index) => {
             const isLead = index % 5 === 0;
             return (
               <Reveal
                 as="li"
                 key={product.id}
-                className={isLead ? "col-span-2 md:col-span-2" : undefined}
+                className={isLead ? "col-span-2 md:col-span-2 xl:col-span-2" : "mx-auto w-full max-w-[20rem] md:max-w-none"}
               >
                 <ProductCard
                   product={product}
                   priority={index < 2}
-                  aspectClassName={isLead ? "aspect-[16/10]" : "aspect-[4/5]"}
+                  aspectClassName={isLead ? "aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/3]" : "aspect-[4/5]"}
                 />
               </Reveal>
             );

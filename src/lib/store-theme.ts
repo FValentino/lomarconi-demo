@@ -14,6 +14,7 @@ export interface StoreCssVars {
   "--surface": string;
   "--store-font-sans": string;
   "--store-font-display": string;
+  "--store-font-accent": string;
   "--store-radius-card": string;
   "--store-radius-button": string;
   "--store-shadow-soft": string;
@@ -22,12 +23,25 @@ export interface StoreCssVars {
 // next/font loads fonts at build time, so tenants pick from a curated registry instead of
 // arbitrary font-family strings that would silently fail to load. The admin select and the
 // backend validation schema both consume these keys, so the registry stays the single source.
-export const STORE_FONT_KEYS = ["inter", "dm-sans", "cormorant", "cormorant-garamond"] as const;
+export const STORE_FONT_KEYS = [
+  "inter",
+  "dm-sans",
+  "cormorant",
+  "cormorant-garamond",
+  "agrandir",
+  "the-seasons",
+  "safira-march",
+  "alex-brush",
+] as const;
 export type StoreFontKey = (typeof STORE_FONT_KEYS)[number];
 
 export const STORE_FONT_OPTIONS: { value: StoreFontKey; label: string }[] = [
-  { value: "dm-sans", label: "DM Sans" },
-  { value: "inter", label: "DM Sans (legacy key)" },
+  { value: "agrandir", label: "Bricolage Grotesque (Agrandir alt.)" },
+  { value: "the-seasons", label: "Cormorant Garamond (The Seasons alt.)" },
+  { value: "safira-march", label: "Bodoni Moda (Safira March alt.)" },
+  { value: "alex-brush", label: "Alex Brush" },
+  { value: "dm-sans", label: "Bricolage Grotesque (legacy key)" },
+  { value: "inter", label: "Bricolage Grotesque (legacy key)" },
   { value: "cormorant", label: "Cormorant Garamond" },
 ];
 
@@ -39,11 +53,23 @@ export const STORE_TEXTURE_OPTIONS: { value: StoreTextureKey; label: string }[] 
   { value: "linen", label: "Lino" },
 ];
 
+const BRICOLAGE_STACK =
+  'var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
+const CORMORANT_STACK =
+  'var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif';
+const BODONI_MODA_STACK =
+  'var(--font-bodoni-moda), "Bodoni Moda", "Cormorant Garamond", Georgia, "Times New Roman", serif';
+const ALEX_BRUSH_STACK = 'var(--font-alex-brush), "Alex Brush", cursive';
+
 const FONT_REGISTRY = {
-  inter: "var(--font-dm-sans)",
-  "dm-sans": "var(--font-dm-sans)",
-  cormorant: "var(--font-cormorant)",
-  "cormorant-garamond": "var(--font-cormorant)",
+  inter: BRICOLAGE_STACK,
+  "dm-sans": BRICOLAGE_STACK,
+  agrandir: BRICOLAGE_STACK,
+  cormorant: CORMORANT_STACK,
+  "cormorant-garamond": CORMORANT_STACK,
+  "the-seasons": CORMORANT_STACK,
+  "safira-march": BODONI_MODA_STACK,
+  "alex-brush": ALEX_BRUSH_STACK,
 } as const;
 
 const TEXTURE_REGISTRY = {
@@ -91,13 +117,14 @@ function safeShadow(value: string, fallback: string): string {
 function resolveFont(value: string, fallbackKey: string): string {
   const key = value?.trim().toLowerCase() ?? "";
   const fonts = FONT_REGISTRY as Record<string, string>;
-  const fallback = fonts[fallbackKey] ?? "var(--font-dm-sans)";
+  const fallback = fonts[fallbackKey] ?? BRICOLAGE_STACK;
   return fonts[key] ?? fallback;
 }
 
 export function themeToCssVars(theme: StoreTheme): StoreCssVars {
   const palette = theme.palette;
   const defaults = DEFAULT_THEME.palette;
+  const accentFont = theme.fonts.accent ?? "alex-brush";
 
   return {
     "--background": safeColor(palette.background, defaults.background),
@@ -110,6 +137,7 @@ export function themeToCssVars(theme: StoreTheme): StoreCssVars {
     "--surface": safeColor(palette.surface, defaults.surface),
     "--store-font-sans": resolveFont(theme.fonts.sans, DEFAULT_THEME.fonts.sans),
     "--store-font-display": resolveFont(theme.fonts.display, DEFAULT_THEME.fonts.display),
+    "--store-font-accent": resolveFont(accentFont, "alex-brush"),
     "--store-radius-card": safeLength(theme.radiusCard, DEFAULT_THEME.radiusCard),
     "--store-radius-button": safeLength(theme.radiusButton, DEFAULT_THEME.radiusButton),
     "--store-shadow-soft": safeShadow(theme.shadowSoft, DEFAULT_THEME.shadowSoft),

@@ -19,6 +19,7 @@ export function BusinessInfo({ businessHours, address }: BusinessInfoProps) {
       eyebrow={businessInfoSection.eyebrow}
       title={businessInfoSection.title}
       align="center"
+      tone="cream"
     >
       <dl className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
         {businessHours ? (
@@ -38,7 +39,8 @@ export function BusinessInfo({ businessHours, address }: BusinessInfoProps) {
 
 function InfoCard({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div className="h-full rounded-radius-card bg-secondary/30 p-6 text-left">
+    <div className="h-full border border-ink/10 bg-surface/75 p-6 text-left">
+      <div aria-hidden="true" className="mb-4 h-px w-10 bg-accent" />
       <dt className="text-sm font-medium uppercase tracking-[0.2em] text-ink/80">{term}</dt>
       {/* business_hours is free text and owners write one day per line */}
       <dd className="mt-3 whitespace-pre-line leading-relaxed text-ink">{children}</dd>

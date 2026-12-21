@@ -35,9 +35,11 @@ export interface StoreThemePalette {
 }
 
 export interface StoreThemeFonts {
-  // Curated font keys resolved by a font registry in a later phase, not raw font-family strings.
+  // Curated font keys resolved by a font registry in store-theme.ts, not raw font-family strings.
   sans: string;
   display: string;
+  // Optional editorial accent font (used sparingly for signatures/details).
+  accent?: string;
 }
 
 export interface StoreTheme {

@@ -13,48 +13,61 @@ export function DressCategories({ products }: { products: Product[] }) {
       title="Tres momentos, infinitas formas de ser vos."
       lead="Elegí por dónde empezar. Cada diseño es una referencia que conversamos y adaptamos en la entrevista."
     >
-      <ul className="grid gap-5 sm:grid-cols-3 sm:gap-4 lg:gap-6">
-        {WORK_CATEGORIES.map((category, index) => {
-          const product = products.find((entry) => entry.category === category.name);
-          const image = product?.image ?? (isStorefrontDemoMode ? "/demo/atelier-detail.jpg" : null);
-          const imageAlt = product?.alt ?? `Imagen de referencia de vestidos para ${category.name.toLowerCase()}.`;
+      <div className="bg-secondary/40 px-4 py-4 sm:px-6 sm:py-5">
+        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+          {WORK_CATEGORIES.map((category, index) => {
+            const product = products.find((entry) => entry.category === category.name);
+            const image = product?.image ?? (isStorefrontDemoMode ? "/demo/atelier-detail.jpg" : null);
+            const imageAlt = product?.alt ?? `Imagen de referencia de vestidos para ${category.name.toLowerCase()}.`;
 
-          return (
-            <li key={category.slug}>
+            return (
+              <li key={category.slug} className="mx-auto w-full max-w-sm lg:max-w-none">
+                <div className="group mx-auto block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                  <div className=" relative mx-auto aspect-[4/5] w-[68%] overflow-hidden sm:w-[72%]">
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={imageAlt}
+                        fill
+                        sizes="(min-width: 1024px) 16vw, (min-width: 640px) 24vw, 58vw"
+                        unoptimized={typeof image === "string"}
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        priority={index === 0}
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-end bg-secondary/60 p-6">
+                        <span className="font-display text-4xl text-ink/40">{category.name}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <ul className="mt-4 hidden sm:grid sm:grid-cols-2  lg:grid-cols-3">
+        {WORK_CATEGORIES.map((category, index) => (
+          <li key={`${category.slug}-detail`} className="mx-auto w-full max-w-sm lg:max-w-none">
+            <div className="mx-auto w-[90%] border-t border-ink/15 pt-2">
+              <div className="flex items-center gap-3">
+                <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-ink/60">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <span aria-hidden="true" className="h-px w-10 bg-accent" />
+              </div>
+              <h3 className="mt-1.5 font-display text-2xl font-normal leading-none tracking-[-0.02em] text-ink lg:text-3xl">
+                {category.name}
+              </h3>
               <Link
                 href={`/trabajos/${category.slug}`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="mt-2 inline-flex min-h-11 w-fit items-center text-sm font-medium text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-                  {image ? (
-                    <Image
-                      src={image}
-                      alt={imageAlt}
-                      fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 33vw, 100vw"
-                      unoptimized={typeof image === "string"}
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                      priority={index === 0}
-                    />
-                  ) : (
-                    <div className="flex h-full items-end bg-secondary p-6">
-                      <span className="font-display text-4xl text-ink/40">{category.name}</span>
-                    </div>
-                  )}
-                  <span className="absolute inset-x-0 bottom-0 bg-primary/90 px-5 pb-5 pt-10 text-on-primary">
-                    <span className="block font-display text-3xl font-medium">{category.name}</span>
-                    <span className="mt-1 block max-w-xs text-sm text-on-primary/85">
-                      {category.description}
-                    </span>
-                  </span>
-                </div>
-                <span className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-accent/70 underline-offset-4">
-                  Ver trabajos
-                </span>
+                Ver trabajos
               </Link>
-            </li>
-          );
-        })}
+            </div>
+          </li>
+        ))}
       </ul>
     </Section>
   );

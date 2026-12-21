@@ -14,7 +14,7 @@ export function CartFloatingButton() {
     >
       Mi consulta
       {count > 0 ? (
-        <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-white">
+        <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-on-primary">
           {count > 99 ? "99+" : count}
         </span>
       ) : null}

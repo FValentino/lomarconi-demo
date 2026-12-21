@@ -32,7 +32,7 @@ export function CartPage() {
     <main id="contenido" tabIndex={-1}>
       <section aria-labelledby="cart-heading" className="py-12 sm:py-16">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
-          <p className="text-sm font-medium text-accent">Diseños guardados</p>
+          <p className="text-sm font-medium text-ink/65">Diseños guardados</p>
           <h1 id="cart-heading" className="mt-2 font-display text-5xl font-medium text-ink sm:text-6xl">
             Mi consulta
           </h1>
@@ -154,7 +154,7 @@ export function CartPage() {
               </div>
 
               {submitted ? (
-                <p className="mt-6 border-l-2 border-accent bg-secondary/40 px-4 py-3 text-sm leading-relaxed text-ink/80" role="status">
+                <p className="mt-6 border-l-2 border-ink/25 bg-secondary/40 px-4 py-3 text-sm leading-relaxed text-ink/80" role="status">
                   Se abrió WhatsApp con tu mensaje. Cuando lo envíes, Lorena te va a responder para coordinar la entrevista.
                 </p>
               ) : null}

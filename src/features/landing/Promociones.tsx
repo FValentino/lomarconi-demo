@@ -10,20 +10,21 @@ interface PromocionesProps {
   promociones: PublicPromotion[];
   cupoNotice: { title: string; description: string } | null;
   waHref: string | null;
+  tone?: "default" | "nude" | "cream";
 }
 
 function CupoNotice({ notice, waHref }: { notice: NonNullable<PromocionesProps["cupoNotice"]>; waHref: string | null }) {
   return (
-    <div className="bg-primary px-6 py-12 text-on-primary sm:px-12 sm:py-16">
-      <p className="text-sm font-medium text-on-primary/80">Disponibilidad</p>
-      <h3 className="mt-3 font-display text-3xl font-medium sm:text-4xl">{notice.title}</h3>
-      <p className="mt-4 max-w-2xl leading-relaxed text-on-primary/85">{notice.description}</p>
+    <div className="border border-ink/10 bg-secondary/50 px-6 py-12 text-ink sm:px-12 sm:py-16">
+      <p className="text-xs font-medium uppercase tracking-[0.22em] text-ink/65">Disponibilidad</p>
+      <h3 className="mt-4 max-w-3xl font-display text-4xl font-normal leading-[0.95] tracking-[-0.02em] sm:text-5xl">{notice.title}</h3>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink/80">{notice.description}</p>
       {waHref ? (
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-7 inline-flex min-h-12 items-center justify-center bg-background px-6 py-3 font-medium text-ink hover:bg-background/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-primary"
+          className="mt-8 inline-flex min-h-12 items-center justify-center border border-primary bg-primary px-6 py-3 font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           Pedí tu entrevista
         </a>
@@ -32,7 +33,7 @@ function CupoNotice({ notice, waHref }: { notice: NonNullable<PromocionesProps["
   );
 }
 
-export function Promociones({ promociones, cupoNotice, waHref }: PromocionesProps) {
+export function Promociones({ promociones, cupoNotice, waHref, tone = "nude" }: PromocionesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -76,6 +77,7 @@ export function Promociones({ promociones, cupoNotice, waHref }: PromocionesProp
         eyebrow="Disponibilidad"
         title="Cupos del atelier"
         align="center"
+        tone={tone}
       >
         <CupoNotice notice={cupoNotice} waHref={waHref} />
       </Section>
@@ -91,30 +93,30 @@ export function Promociones({ promociones, cupoNotice, waHref }: PromocionesProp
       title="Novedades del atelier"
       lead="Avisos y fechas a tener en cuenta."
       align="center"
-      className="bg-secondary/40"
+      tone={tone}
     >
-      <div className="relative mx-auto w-full max-w-5xl">
+      <div className="relative mx-auto w-full max-w-4xl">
         <article
           aria-label={`Aviso ${activeIndex + 1} de ${promociones.length}`}
           aria-roledescription="diapositiva"
           className={`grid overflow-hidden border border-ink/10 bg-background ${
-            current.imageUrl ? "grid-cols-1 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid-cols-1"
+            current.imageUrl ? "grid-cols-1 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]" : "grid-cols-1"
           }`}
         >
           {current.imageUrl ? (
-            <div className="relative min-h-64">
+            <div className="relative aspect-[4/5] min-h-56 sm:min-h-0">
               <Image
                 src={current.imageUrl}
                 alt={current.imageAlt}
                 fill
-                sizes="(min-width: 640px) 32vw, 100vw"
+                sizes="(min-width: 640px) 28vw, 92vw"
                 className="object-cover"
                 unoptimized
               />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center p-5 sm:p-10">
-            <p className="text-sm font-medium text-accent">Aviso</p>
+            <p className="text-sm font-medium text-ink/65">Aviso</p>
             <h3 className="mt-2 font-display text-2xl font-medium text-ink sm:text-3xl">
               {current.title}
             </h3>
@@ -163,7 +165,7 @@ export function Promociones({ promociones, cupoNotice, waHref }: PromocionesProp
               >
                 <span
                   aria-hidden="true"
-                  className={`size-2.5 ${index === activeIndex ? "bg-accent" : "bg-ink/30"}`}
+                  className={`size-2.5 ${index === activeIndex ? "bg-primary" : "bg-ink/30"}`}
                 />
               </button>
             ))}

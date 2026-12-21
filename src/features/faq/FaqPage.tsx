@@ -77,7 +77,7 @@ export function FaqPage() {
       <section aria-labelledby="faq-heading" className="py-12 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-sm font-medium text-accent">Antes de empezar</p>
+            <p className="text-sm font-medium text-ink/65">Antes de empezar</p>
             <h1 id="faq-heading" className="mt-3 font-display text-5xl font-medium leading-[1.02] text-ink sm:text-6xl">
               Preguntas frecuentes
             </h1>
@@ -86,7 +86,7 @@ export function FaqPage() {
             </p>
             <Link
               href="/trabajos"
-              className="mt-7 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-accent"
+              className="mt-7 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-ink"
             >
               Ver trabajos de referencia
             </Link>
@@ -102,7 +102,7 @@ export function FaqPage() {
                     <details key={item.question} className="group py-4">
                       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:content-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
                         {item.question}
-                        <span aria-hidden="true" className="font-display text-2xl text-accent transition-transform group-open:rotate-45">
+                        <span aria-hidden="true" className="font-display text-2xl text-ink/65 transition-transform group-open:rotate-45">
                           +
                         </span>
                       </summary>
@@ -112,7 +112,7 @@ export function FaqPage() {
                 </div>
               </section>
             ))}
-            <p className="border-l-2 border-accent bg-secondary/60 px-5 py-4 text-sm leading-relaxed text-ink">
+            <p className="border-l-2 border-ink/25 bg-secondary/60 px-5 py-4 text-sm leading-relaxed text-ink">
               El sitio usa información de demostración. La disponibilidad, la cotización y las fechas se confirman con Lorena.
             </p>
           </div>

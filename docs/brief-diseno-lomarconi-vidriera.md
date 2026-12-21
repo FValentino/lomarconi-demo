@@ -1,392 +1,306 @@
-# Brief de diseño web: Lomarconi Alta Costura (versión vidriera)
+# Actualización de dirección visual — Lomarconi Alta Costura
 
-> Documento para guiar a una IA (o a cualquier diseñador/a) en el diseño del sitio público de Lomarconi Alta Costura.
-> **[A CONFIRMAR]** marca una propuesta que todavía no validó la clienta. **[PLACEHOLDER]** marca contenido que la clienta aún no entregó: diseñá con contenido de ejemplo creíble, nunca con "Lorem ipsum".
+## Instrucción principal
 
----
+Quiero que tomes como base el brief original de diseño de Lomarconi Alta Costura y desarrolles el diseño del sitio respetando su estructura, funcionalidades, contenido, objetivos comerciales y experiencia de usuario.
 
-## 0. Instrucciones para la IA
+**La modificación principal es la identidad visual.**
 
-**Rol:** actuá como diseñador/a web senior especializado en moda y sitios editoriales de diseñadoras.
+No quiero que mantengas la paleta de colores ni las decisiones tipográficas del brief original. Quiero que utilices exclusivamente el nuevo sistema visual especificado en este documento.
 
-**Objetivo:** diseñar el sitio público de una **diseñadora de vestidos a medida**. Es una **vidriera de marca**: una web de autor donde se conoce a Lorena, su forma de trabajar y sus vestidos. **No es una tienda.** No hay precios, no hay compra, no hay pagos.
+El brief original sigue siendo la fuente de verdad para todo lo relacionado con el negocio, sus funcionalidades, las secciones, el contenido y los comportamientos del sitio.
 
-**Idea central:** *"Tu mejor versión no se compra. Se crea puntada a puntada."* (frase de la propia marca en su Instagram). Todo el sitio tiene que sentirse como un taller de costura abierto al público, no como un catálogo comercial.
-
-**Cómo trabajar:**
-1. Leé todo el documento antes de proponer nada.
-2. Respetá el alcance (sección 3) y las exclusiones (sección 12). No agregues funcionalidades que no estén.
-3. Diseñá **mobile first**: la mayoría del tráfico llega desde Instagram y WhatsApp, o sea desde el celular.
-4. Cuando falte contenido real, usá placeholders verosímiles y marcalos para reemplazarlos fácil.
-5. Donde haya **[A CONFIRMAR]**, elegí la opción recomendada y dejá el supuesto documentado.
-6. Entregá: sistema de diseño (colores, tipografía, espaciados, componentes), diseño de cada página y estados (hover, foco, vacío, error, carga).
-
-**Evitá el lenguaje visual de tienda:** nada de precios, "agregar al carrito", "comprar", etiquetas de oferta, stock ni cantidades.
+Este documento únicamente reemplaza y amplía la dirección visual.
 
 ---
 
-## 1. El negocio
+# 1. Nueva identidad visual
 
-**Nombre:** Lomarconi Alta Costura
-**Diseñadora:** Lorena Marconi
-**Instagram:** [@lomarconi.altacostura](https://instagram.com/lomarconi.altacostura) (verificada, unas 12,7 mil seguidoras)
-**Qué hace:** vestidos a medida, confeccionados de forma artesanal y personalizada. Bio de Instagram: *"Alta costura a medida. Creamos vestidos únicos. Proceso personalizado. Turnos con anticipación."*
-**Para quién:** novias, quinceañeras y egresadas. También viste invitadas y eventos especiales, pero el foco del sitio son esas tres categorías. No hace otros tipos de vestidos por una cuestión de tiempo: comunicarlo con orgullo.
-**Modelo de trabajo:** **cupos limitados**. Trabaja con pocas clientas a la vez para dedicarle tiempo real a cada una.
-**Trayectoria:** desde 2013, casi 14 años.
+## Concepto
 
-### Historia (para la sección "Presentación")
+La identidad visual debe transmitir:
 
-Lorena estudió diseño de indumentaria. Su primera clienta fue una amiga que se casaba: el marido le dio la idea de regalarle el vestido. Hacerlo de forma manual (sin Pinterest ni referencias a un clic) le encantó, y de ese primer vestido salieron las siguientes clientas.
+- Elegancia.
+- Delicadeza.
+- Sofisticación.
+- Exclusividad.
+- Artesanía.
+- Cercanía.
+- Atemporalidad.
 
-En esa época también hacía calzas en cantidad, pero decidió cambiar de rumbo: lo que más la llenaba era que la clienta quedara contenta, el vínculo, el feedback y la confianza que depositan en ella. Su segunda experiencia fue **restaurar el vestido de novia de la mamá de una clienta**, y ahí se animó a una nueva forma de trabajo.
+Buscamos una estética editorial de alta costura, con una presentación visual refinada, limpia y contemporánea.
 
-**Lo que la mueve:** vio muchas veces a mujeres usar vestidos y sentirse feas. Quiere evitar eso: que **cada momento de uso del vestido sea especial**.
+El sitio debe sentirse como la vidriera digital de un atelier de diseño de autor, no como una tienda online ni como una plantilla comercial de indumentaria.
 
-> Nota de redacción: usar estos hechos en un texto cálido, corto y en primera persona (voz de Lorena). No inventar datos (premios, cantidades de vestidos, ubicación, etc.).
+La fotografía de los vestidos y el trabajo artesanal deben tener protagonismo. La tipografía y los espacios en blanco deben acompañar esa experiencia sin competir con las imágenes.
 
----
+## 2. Paleta cromática
 
-## 2. Concepto: una vidriera, no una tienda
+Utilizar los siguientes colores como sistema de diseño:
 
-| Una tienda | Esta vidriera |
-|---|---|
-| Vende productos | Muestra trabajos y una forma de trabajar |
-| El protagonista es el producto | La protagonista es la diseñadora y el proceso |
-| Precio, stock, variantes | Historia, fotos, detalles de confección |
-| "Comprar" | "Pedí tu entrevista" |
-| La decisión es por precio y modelo | La decisión es por confianza en Lorena |
-
-**Lo que tiene que sentir la clienta:** cercanía, oficio, calma y confianza. Que alguien la va a acompañar de principio a fin.
-
-**Por qué funciona:** la clienta no compra un vestido de un estante. Lo encarga a una persona, tras una entrevista presencial, con cinco pruebas. La web tiene que mostrar a esa persona y ese proceso, y llevar a la entrevista.
-
----
-
-## 3. Marca, tono y dirección visual
-
-### Esencia de marca
-Artesanal, cercana, de confianza, hecha a medida, emotiva sin ser cursi.
-
-**Promesa:** "Un vestido pensado para vos, para que cada momento con él sea especial."
-
-### Público objetivo
-| Perfil | Qué busca | Quién entra al sitio |
+| Nombre | HEX | Aplicación |
 |---|---|---|
-| **Novias** | Sentirse ellas mismas el día más importante | Ellas, a veces con mamá o pareja |
-| **Quinceañeras** | Un vestido soñado y único | Frecuentemente la **mamá** (el sitio también le habla a ella) |
-| **Egresadas** | Un vestido distinto al de las demás | Ellas, desde el celular |
+| Gris claro | #E9E8E8 | Fondo principal y superficies amplias |
+| Blanco | #FFFFFF | Tarjetas, superficies y contraste |
+| Beige | #FEE6C4 | Detalles, acentos y elementos destacados |
+| Nude rosado | #DFC2B4 | Bloques secundarios y superficies decorativas |
+| Negro | #000000 | Texto, elementos de contraste y botones |
 
-### Tono de voz
-- Cálido y cercano, en **español rioplatense con voseo** ("contanos", "pedí tu entrevista").
-- Elegante pero **no distante**. Evitar el lujo inaccesible y el lenguaje de catálogo.
-- Primera persona de Lorena cuando habla la marca ("trabajo con pocas clientas a la vez").
-- Frases cortas. Emoción sí, cursilería no.
-- CTA de ejemplo: *"Pedí tu entrevista"*, *"Guardar en mi consulta"*, *"Contanos tu idea"*.
+### Distribución recomendada
 
-### Paleta de colores (tomada del Instagram de la marca)
+- **Fondo principal:** #E9E8E8.
+- **Superficies y tarjetas:** #FFFFFF.
+- **Acentos cálidos:** #FEE6C4.
+- **Bloques destacados:** #DFC2B4.
+- **Texto principal:** #000000.
 
-Los tres primeros colores salen de los destacados y la foto de perfil de @lomarconi.altacostura. Los otros tres son derivados. Usalos como tokens/variables para poder ajustarlos si la clienta tiene una paleta oficial.
+El uso de los colores debe ser equilibrado. No todos los elementos necesitan un color de fondo diferente.
 
-| Rol | Nombre | Hex | Origen |
-|---|---|---|---|
-| Color de marca | Cacao rosado | `#785F5A` | Fondo de los destacados Invitadas, Egresada e Info |
-| Color de marca claro | Nude rosado | `#E1C1B4` | Destacados Eventos y MF Moda |
-| Superficie | Rosa pared | `#DBC7C6` | Pared de la foto de perfil |
-| Fondo de página | Marfil rosado | `#F7F0EC` | Derivado: tinte muy claro del nude |
-| Texto | Cacao oscuro | `#3B2C29` | Derivado: el cacao llevado a oscuro (no usar negro puro) |
-| Acento opcional | Palo de rosa | `#8F4A58` | Derivado de los rojos y rosas fuertes de sus vestidos |
+Priorizar los fondos claros, las superficies limpias y los detalles de color puntuales.
 
-**Uso:**
-- Fondo de página: marfil rosado. Bloques y tarjetas: nude rosado y rosa pared.
-- Footer y secciones destacadas: cacao rosado con texto marfil.
-- Texto y títulos: cacao oscuro.
-- Botón principal: cacao rosado. Palo de rosa solo para detalles (contador de "Mi consulta", aviso de cupos).
-- Verde de WhatsApp únicamente en el botón de envío.
+No incorporar colores de la paleta anterior del brief, especialmente:
+- #785F5A
+- #E1C1B4
+- #DBC7C6
+- #F7F0EC
+- #3B2C29
+- #8F4A58
 
-**Contraste verificado (WCAG AA, mínimo 4,5 a 1 para texto):**
-- Cacao oscuro sobre marfil: 11,8. Cacao rosado sobre marfil: 5,2. Palo de rosa sobre marfil: 5,7.
-- Texto marfil sobre cacao rosado: 5,2. Texto cacao oscuro sobre nude: 7,9.
-- **Nude sobre marfil: 1,5. No usar para texto ni íconos**, solo como fondo.
+No agregar dorados, degradados metálicos ni colores adicionales que alteren la identidad propuesta.
 
-### Tipografía y estilo [A CONFIRMAR]
-- El logo de la marca usa una **serif itálica clásica** ("Lorena Marconi"). Los destacados de Instagram usan serifs finas de estilo editorial. Mantener esa línea: **titulares en serif elegante** y texto en sans-serif legible. Elegir pares con carácter propio y no usar las fuentes de siempre.
-- **Evitar:** dorados brillantes, glitter, tipografías cursivas recargadas, estética de tienda de fiestas o fast fashion.
-- **Movimiento:** sutil, solo donde ayude. Respetar `prefers-reduced-motion`.
+## 3. Sistema tipográfico
 
-### Fotografía y recursos visuales
-- **Las fotos son el diseño.** El Instagram ya tiene material valioso que marca la dirección: la clienta en uso, los **croquis hechos a mano**, Lorena cosiendo, las pruebas, los detalles de tul y bordado.
-- Combinar: vestidos terminados (en contexto real o fondo limpio), **proceso de trabajo** (croquis, telas, moldería, pruebas) y retratos de Lorena.
-- Los croquis y bocetos pueden usarse como recurso gráfico en la web (separadores, fondos, detalles).
-- Mostrar clientas solo con autorización.
+Utilizar las siguientes cuatro tipografías:
 
----
+### The Seasons
+Uso:
+- Títulos principales.
+- Encabezados de secciones.
+- Títulos editoriales.
+- Frases destacadas.
+- Textos grandes de presentación.
 
-## 4. Alcance contratado (resumen)
+Es la tipografía protagonista de la identidad. Debe transmitir elegancia, delicadeza y sofisticación.
 
-Sitio vidriera con galería de trabajos y consulta por WhatsApp. **No hay pagos online ni precios.** Lorena administra todo desde un panel propio (el panel no se diseña en este brief, pero el sitio debe alimentarse de él).
+### Safira March
+Uso:
+- Títulos secundarios seleccionados.
+- Frases editoriales.
+- Mensajes destacados.
+- Composiciones tipográficas especiales.
 
-### Las 10 secciones del sitio público
-1. Página principal
-2. Presentación del negocio
-3. Cómo trabajamos (proceso)
-4. Preguntas frecuentes
-5. Categorías y trabajos destacados
-6. Avisos y novedades (carrusel)
-7. Galería de trabajos
-8. Búsqueda y filtro por categoría
-9. Páginas individuales de trabajos
-10. Mi consulta y envío por WhatsApp
+Utilizarla para aportar variedad y personalidad sin abusar de ella.
 
----
+### Agrandir
+Uso:
+- Navegación.
+- Párrafos.
+- Descripciones de vestidos.
+- Botones.
+- Formularios.
+- Filtros.
+- Etiquetas.
+- Textos de interfaz.
 
-## 5. Cómo se traducen los módulos del sistema
+Debe garantizar legibilidad y una experiencia cómoda, especialmente en dispositivos móviles.
 
-El sistema técnico es un catálogo con carrito de consulta. En este sitio cada módulo se usa con otro sentido:
+### Alex Brush
+Uso:
+- Firmas decorativas.
+- Pequeños detalles manuscritos.
+- Acentos visuales.
+- Palabras o frases cortas que necesiten un carácter personal.
 
-| Módulo del sistema | Cómo se usa en Lomarconi |
-|---|---|
-| Producto | Un **trabajo realizado**: un vestido de una novia, de una quinceañera o de una egresada. Sirve como inspiración y punto de partida para la entrevista. |
-| Categoría | Tipo de evento: **Novias**, **Quinceañeras**, **Egresadas**. [A CONFIRMAR] ¿Se suma Restauraciones? |
-| Precio y variantes | **Ocultos.** Campos opcionales que por defecto no se muestran. |
-| Stock | Se reemplaza por **cupos**: un aviso informativo ("Cupos para marzo y abril: quedan 2") o un mensaje ("Cupos completos, sumate a la lista de espera"). |
-| Carrusel de ofertas | **Avisos y novedades**: cupos, fechas límite, novedades de la marca. Si no hay avisos, no se muestra. |
-| Carrito de consulta | **Mi consulta**: la clienta guarda los diseños que le inspiran y los manda por WhatsApp. |
+No utilizarla para párrafos, botones ni textos extensos.
 
----
+### Jerarquía tipográfica
 
-## 6. El proceso con la clienta (contenido central)
+Establecer una jerarquía clara:
 
-Este proceso **es el diferencial** y es lo que más tranquiliza a quien está por confiar un vestido tan importante. Va en la home (versión corta), en su propia sección **Cómo trabajamos** y en las preguntas frecuentes. Diseñarlo como una **línea de tiempo** visual; es una secuencia real, así que la numeración sí tiene sentido.
+1. The Seasons: títulos principales y grandes encabezados.
+2. Safira March: títulos secundarios y frases especiales.
+3. Agrandir: comunicación funcional y contenido general.
+4. Alex Brush: detalles decorativos.
 
-1. **Entrevista presencial.** Es obligatoria y es lo más importante: Lorena quiere conocer a la clienta, qué imagen quiere transmitir con el vestido y ver su **morfología corporal**. Por eso es presencial. Se hacen preguntas y se define el rumbo del diseño.
-2. **Diseño y ajustes.** Se revisan las referencias de la clienta, se hacen las modificaciones pertinentes y se define el diseño final.
-3. **Cotización.** Una vez definido el diseño, se cotiza. La forma de pago se pacta con cada clienta.
-4. **Toma de medidas y confección.** Lorena compra los materiales y se confecciona el vestido, con **comunicación constante** y avances compartidos.
-5. **Pruebas.** Son **5 pruebas** (calce, ajustes, etc.), con unos **10 días entre una y otra** (puede demorar más si hay cambios de diseño). Los cambios de diseño se plantean **entre la primera y la segunda prueba**.
-6. **Entrega.** El vestido se entrega **entre la 4ª y la 5ª prueba**. El objetivo es entregarlo **15 días antes del evento**.
+Las cuatro tipografías deben convivir de manera coherente. No es necesario utilizar todas en cada sección.
 
-> Mensaje implícito: *planificación, acompañamiento y calma*. Aviso destacado sugerido: **"Reservá con tiempo: trabajo con cupos limitados."**
+Priorizar siempre la legibilidad y evitar composiciones sobrecargadas.
 
 ---
 
-## 7. Arquitectura del sitio
+# 4. Dirección de arte y composición
 
-```
-/                       Inicio
-/lorena                 Presentación del negocio
-/como-trabajamos        Proceso
-/trabajos               Galería (con búsqueda y filtro por categoría)
-/trabajos/[categoria]   Novias / quinceañeras / egresadas
-/trabajo/[slug]         Página de un trabajo
-/preguntas-frecuentes   FAQ
-/mi-consulta            Mi consulta
-```
+## Estética general
 
-**Navegación principal:** Inicio, Trabajos (Novias, Quinceañeras, Egresadas), Cómo trabajamos, Lorena, Preguntas frecuentes, **Mi consulta** (ícono con contador).
-**CTA siempre visible:** "Pedí tu entrevista" (en mobile, botón fijo discreto).
-**Footer:** logo, contacto, horarios, Instagram destacado, WhatsApp, enlaces y aviso de cupos.
+La dirección visual debe combinar:
 
----
+- Diseño editorial de moda.
+- Minimalismo sofisticado.
+- Composiciones asimétricas.
+- Espacios negativos generosos.
+- Fotografías de gran formato.
+- Jerarquías tipográficas marcadas.
+- Detalles gráficos sutiles.
 
-## 8. Especificación por sección
+Evitar que todas las secciones tengan exactamente la misma estructura.
 
-### 8.1 Página principal
-Objetivo: en 5 segundos entender **quién es, qué hace y cómo avanzar**.
-- **Hero:** una imagen potente (un vestido o Lorena trabajando) con la promesa de la marca y dos acciones: *"Ver trabajos"* y *"Pedí tu entrevista"*. Aviso de cupos si existe.
-- **Tres categorías** como accesos grandes con foto: Novias, Quinceañeras, Egresadas.
-- **Trabajos destacados:** selección curada de 4 a 8, con diseño editorial (no grilla uniforme de tienda).
-- **Lorena:** mini presentación con foto, un párrafo en primera persona y enlace a la sección completa.
-- **El proceso en 6 pasos** (versión resumida de la sección 6).
-- **Avisos y novedades**, solo si hay activos.
-- **Instagram:** enlace destacado y fotos estáticas (sin feed en vivo).
-- **Cierre:** "Pedí tu entrevista" y aviso de cupos limitados.
+El sitio debe tener ritmo visual: alternar fotografías grandes, composiciones de texto, galerías, bloques editoriales y espacios de descanso.
 
-### 8.2 Presentación del negocio
-- Historia de Lorena (sección 1) con retrato y fotos del taller.
-- Cómo trabaja: lo manual, el vínculo, el acompañamiento.
-- Aclaración honesta: *"Hago solo vestidos de novia, de quince y de egresada, para dedicarles el tiempo que merecen."*
-- Contacto, horarios, redes y WhatsApp. **[PLACEHOLDER]** dirección, horarios, teléfono.
-- CTA a entrevista.
+## Fotografías
 
-### 8.3 Cómo trabajamos
-La línea de tiempo completa de la sección 6, con ilustraciones o fotos del proceso en cada paso. Cierra con el aviso de cupos y el CTA a la entrevista.
+Las fotografías son uno de los principales elementos de diseño.
 
-### 8.4 Preguntas frecuentes
-Acordeón accesible, agrupado por tema. **[A CONFIRMAR con Lorena]**:
-- ¿Cómo es el proceso de principio a fin?
-- ¿Por qué la entrevista es presencial?
-- ¿Con cuánto tiempo tengo que empezar? (objetivo de entrega: 15 días antes del evento)
-- ¿Cuántas pruebas hay y cada cuánto?
-- ¿Puedo cambiar el diseño una vez empezado? (sí, entre la 1ª y la 2ª prueba)
-- ¿Cómo se paga? (se pacta y se adapta a cada clienta)
-- ¿Qué pasa si no hay cupos?
-- ¿Hacen otros tipos de vestidos? (solo novias, quinceañeras y egresadas)
-- ¿Restauran vestidos? **[A CONFIRMAR]**
-- ¿Puedo llevar imágenes de referencia? (sí, y se recomienda)
+Priorizar:
+- Vestidos terminados en situaciones reales.
+- Fotografías de novias, quinceañeras y egresadas.
+- Detalles de telas, bordados, encajes y terminaciones.
+- Fotografías de Lorena trabajando.
+- Croquis y bocetos hechos a mano.
+- Momentos del proceso de confección y las pruebas.
 
-### 8.5 Categorías y trabajos destacados
-Accesos rápidos a las tres categorías y un bloque de destacados que elige Lorena desde el panel.
+Utilizar recortes y proporciones variadas para generar una experiencia editorial.
 
-### 8.6 Avisos y novedades
-- Banners rotativos administrados desde el panel: cupos, fechas límite, novedades.
-- Autoplay lento y pausable, controles visibles, navegable con teclado, texto legible sobre la imagen, un mensaje y una acción por banner.
-- **Sin avisos activos, la sección no se muestra** (sin huecos).
+No convertir todas las fotografías en tarjetas idénticas.
 
-### 8.7 Galería de trabajos
-- Es un **portfolio**: foto grande, nombre del trabajo y categoría. Sin precio.
-- Layout editorial con proporciones verticales y ritmo variado (por ejemplo destacar un trabajo cada tanto). Debe verse bien aunque las fotos tengan calidad dispar.
-- Mobile 2 columnas, tablet 3, desktop 3 o 4.
-- Acción discreta en cada tarjeta: **"Guardar"** (suma el diseño a Mi consulta).
-- "Ver más" o paginación. Estados de carga, sin resultados y vacío.
+Evitar:
+- Marcos excesivamente decorativos.
+- Sombras pronunciadas.
+- Bordes innecesarios.
+- Efectos que distraigan de los vestidos.
+- Apariencia de catálogo de e-commerce.
 
-### 8.8 Búsqueda y filtro por categoría
-- Búsqueda por nombre y **filtro por categoría** (Novias, Quinceañeras, Egresadas).
-- Simple y liviano. Sin filtros de escote, largo, color ni similares, salvo que Lorena lo pida **[A CONFIRMAR]**.
-- Sin resultados: mensaje amable y sugerencia de **contar la idea por WhatsApp**.
+## Espaciado y componentes
 
-### 8.9 Página de un trabajo
-- **Galería de fotos** grande (deslizable en mobile, con zoom).
-- Nombre, categoría y una **descripción breve** (estilo, telas, detalle destacado, y si se puede, una frase de la clienta con su autorización).
-- **Sin precio, variantes ni cantidad.** (Los campos existen en el panel pero no se muestran.)
-- CTA principal: **"Guardar en mi consulta"**. Secundario: **"Quiero algo así"**, que abre WhatsApp con ese diseño.
-- Bloque corto "Cómo trabajamos" y enlace al proceso completo.
-- "Más trabajos de esta categoría": 3 o 4 diseños.
+- Utilizar espacios amplios entre secciones.
+- Mantener márgenes generosos.
+- Priorizar composiciones limpias.
+- Utilizar bordes discretos cuando sean necesarios.
+- Evitar radios excesivamente redondeados.
+- Mantener botones y controles simples.
+- Utilizar animaciones sutiles y elegantes.
 
-### 8.10 Mi consulta y envío por WhatsApp
-- **Nombre en la interfaz:** "Mi consulta". Nunca "carrito" ni "compra".
-- Lista de los diseños guardados, con foto y nombre, y opción de quitarlos.
-- Campos opcionales **[A CONFIRMAR]**: nombre, tipo de evento, **fecha del evento** (dato clave para los cupos) y comentario libre.
-- Botón principal: **"Enviar mi consulta por WhatsApp"** (abre `wa.me` con el mensaje armado).
-- Texto visible: *"Esto no es una compra. Lorena te responde por WhatsApp para coordinar tu entrevista."*
-- Estado vacío con enlace a la galería. Confirmación posterior cálida con lo que pasa a continuación.
-
-**Plantilla del mensaje de WhatsApp (sugerida):**
-```
-¡Hola Lorena! Soy [Nombre].
-Quiero consultarte por un vestido para [tipo de evento].
-Fecha del evento: [fecha]
-
-Estos son los diseños que me inspiraron:
-- [Nombre del trabajo]
-- [Nombre del trabajo]
-
-Comentarios: [texto libre]
-
-Me gustaría coordinar una entrevista. ¡Gracias!
-```
+La interfaz debe sentirse diseñada específicamente para una marca de alta costura.
 
 ---
 
-## 9. Componentes (mínimo a diseñar)
+# 5. Aplicación a las páginas del sitio
 
-- Header (desktop y mobile) con contador de "Mi consulta"
-- Footer
-- Botones: primario, secundario, enlace, WhatsApp, deshabilitado
-- Tarjeta de trabajo y tarjeta de categoría
-- Banner del carrusel de avisos
-- Línea de tiempo del proceso
-- Acordeón de preguntas frecuentes
-- Chips de filtro y buscador
-- Galería de un trabajo con zoom
-- Fila de ítem de Mi consulta y resumen
-- Aviso de cupos (disponibles, pocos, completos)
-- Campos de formulario con estados de error
-- Estados vacíos y de carga
-- Confirmación breve ("Guardado en tu consulta")
+Mantener todas las páginas, secciones y funcionalidades definidas en el brief original.
 
----
+La nueva identidad debe aplicarse de forma consistente en:
 
-## 10. Responsive
+1. Página principal.
+2. Presentación de Lorena.
+3. Cómo trabajamos.
+4. Preguntas frecuentes.
+5. Categorías y trabajos destacados.
+6. Avisos y novedades.
+7. Galería de trabajos.
+8. Búsqueda y filtros.
+9. Páginas individuales de trabajos.
+10. Mi consulta y envío por WhatsApp.
 
-| Breakpoint | Referencia |
-|---|---|
-| Mobile | 360 a 767 px (**diseñar primero**) |
-| Tablet | 768 a 1023 px |
-| Desktop | 1024 px en adelante (contenedor máx. unos 1200 a 1280 px) |
+### Consideraciones particulares
 
-- Zonas táctiles de al menos 44 por 44 px.
-- Imágenes con proporciones fijas para evitar saltos de layout.
-- El CTA "Pedí tu entrevista" y Mi consulta siempre alcanzables con el pulgar en mobile.
+**Inicio:**
+El hero debe ser visualmente impactante, con una fotografía protagonista, títulos editoriales y una composición elegante.
 
----
+**Presentación:**
+Dar protagonismo al retrato de Lorena y combinarlo con textos en The Seasons y Agrandir. La sección debe transmitir cercanía y personalidad.
 
-## 11. Accesibilidad y SEO (base requerida)
+**Cómo trabajamos:**
+Diseñar una línea de tiempo editorial, clara y elegante. Puede incorporar fotografías del proceso, números destacados y pequeños detalles tipográficos.
 
-**Accesibilidad**
-- Contraste AA (4,5 a 1 para texto normal, 3 a 1 para texto grande). Respetar la tabla de contraste de la sección 3.
-- Texto alternativo en todas las imágenes (descriptivo en trabajos, vacío en las decorativas).
-- Navegación completa con teclado, foco visible y orden lógico (carrusel, acordeón, filtro y galería).
-- No transmitir información solo con color. Respetar `prefers-reduced-motion`.
-- Un solo H1 por página y jerarquía de encabezados correcta.
+**Galería:**
+Construir una composición visual dinámica, con fotografías de distintos tamaños y proporciones. Evitar la apariencia de grilla comercial uniforme.
 
-**SEO básico**
-- Un título y una meta descripción por página, URLs limpias, mapa del sitio y metadatos Open Graph.
-- Diseñar una **imagen de vista previa** por defecto y una por trabajo, para cuando se comparta por WhatsApp o Instagram.
-- Textos con palabras clave naturales ("vestidos de novia a medida", "vestidos de quince", "vestidos de egresada") **[A CONFIRMAR zona geográfica]**.
+**Página individual de trabajo:**
+La fotografía debe ser protagonista. Incorporar títulos elegantes, descripciones legibles y acciones discretas.
 
-> Es una base de buenas prácticas: no garantiza posicionamiento ni es una certificación de accesibilidad.
+**Mi consulta:**
+Mantener la estética general, pero priorizar la claridad funcional. No sacrificar usabilidad por decoración.
+
+**Footer:**
+Utilizar una composición limpia, con contraste suficiente y una presencia elegante de la marca.
 
 ---
 
-## 12. Fuera de alcance (NO diseñar)
+# 6. Responsive
 
-- Venta, checkout y pagos online (Mercado Pago, Ualá u otras)
-- Precios visibles, carrito de compra, cupones y promociones avanzadas
-- Gestión avanzada de pedidos, clientas o stock
-- Reportes avanzados
-- Apps móviles
-- Integraciones externas no especificadas (feed de Instagram en vivo, chat, calendario)
-- Turnero o agenda online: la entrevista se coordina por WhatsApp
-- Cuentas de usuario para clientas
-- Carga masiva de trabajos
+Diseñar mobile first.
 
-Cualquier cosa fuera de este listado se presupuesta por separado.
+La identidad tipográfica y visual debe adaptarse correctamente a celulares, tablets y escritorio.
 
----
+En dispositivos móviles:
+- Evitar títulos demasiado grandes que ocupen varias pantallas.
+- Mantener la legibilidad de las cuatro tipografías.
+- No reducir excesivamente los espacios entre elementos.
+- Mantener las fotografías como protagonistas.
+- Simplificar las composiciones editoriales cuando sea necesario.
+- Garantizar botones y controles cómodos para utilizar con el pulgar.
 
-## 13. Contenido que depende de la clienta [PLACEHOLDER]
-
-Pendiente de entrega: logo, fotografías, descripciones de trabajos, categorías, avisos, datos de contacto y horarios, redes, información del negocio.
-
-**Contexto sobre la clienta:** Lorena es muy apasionada y comprometida con su trabajo, pero está siempre ocupada y tiende a la desorganización. Es probable que **el contenido llegue tarde, incompleto o desordenado**. Por eso el diseño debe:
-
-- **Funcionar bien con pocos trabajos** (12 a 20 para el lanzamiento) sin verse vacío.
-- **Tolerar fotos de calidad dispar:** marcos, proporciones fijas y recortes consistentes.
-- **Degradar con elegancia:** si falta una descripción o una foto secundaria, el componente se acomoda sin huecos.
-- **Mantener la carga simple en el panel:** pocos campos obligatorios (nombre, categoría y al menos 1 foto).
-- Mostrar solo las secciones que tengan contenido.
-- Usar contenido de demostración creíble para que ella pueda **ver el resultado y reaccionar**.
-
-**Material del Instagram:** la cuenta ya tiene fotos, croquis y videos del proceso que sirven de base. Pedirle las **fotos originales** (no capturas de pantalla) y su autorización para usarlas, y la de sus clientas.
+No limitarse a reducir el diseño de escritorio: adaptar las composiciones para cada dispositivo.
 
 ---
 
-## 14. Preguntas abiertas para la clienta
+# 7. Accesibilidad y consistencia
 
-1. ¿Tiene **logo** en alta calidad? ¿Valida la paleta tomada del Instagram?
-2. ¿Se muestra algún precio ("desde" o "a cotizar") o ninguno? Por defecto, ninguno.
-3. ¿Cómo comunicar los **cupos**? ¿Por mes, por temporada, por categoría? ¿Quién los actualiza y cada cuánto?
-4. ¿Dónde se hacen las entrevistas? ¿Ciudad o zona, dirección y horarios?
-5. ¿Tiene **fotos originales** de buena calidad de los vestidos y del proceso? ¿Hay autorización de las clientas?
-6. ¿Tiene **testimonios** reales de clientas para sumar?
-7. ¿Ofrece **restauración** de vestidos? ¿Se muestra como categoría?
-8. ¿Quiere sumar categorías como Invitadas o Eventos, que aparecen en sus destacados?
-9. ¿Qué **referentes visuales** le gustan (marcas, cuentas, sitios)?
-10. ¿Cuál es el **número de WhatsApp** del sitio? ¿Es el mismo del enlace de su Instagram?
+Aunque la estética sea minimalista, la funcionalidad y la accesibilidad siguen siendo prioritarias.
 
----
+- Verificar contraste WCAG AA.
+- No utilizar beige o nude como texto sobre fondos claros sin comprobar el contraste.
+- Mantener tamaños de texto adecuados.
+- Definir estados hover, focus, disabled, loading y error.
+- Respetar prefers-reduced-motion.
+- Mantener navegación accesible mediante teclado.
 
-## 15. Entregables esperados de la IA
-
-1. **Dirección visual** aplicando la paleta y la idea de vidriera (2 alternativas cortas si hace falta).
-2. **Sistema de diseño:** tokens de color, tipografías, escala tipográfica, espaciados, radios.
-3. **Diseños de las páginas** (mobile y desktop): Inicio, Presentación, Cómo trabajamos, Galería, Página de un trabajo, Preguntas frecuentes y Mi consulta.
-4. **Biblioteca de componentes** con todos sus estados.
-5. **Flujo de "Mi consulta"** de punta a punta, hasta la apertura de WhatsApp.
-6. **Notas de implementación** (comportamientos, breakpoints, accesibilidad).
-7. Lista de **supuestos** tomados donde había **[A CONFIRMAR]**.
+El negro debe ser el color principal del texto cuando se necesite contraste sobre las superficies claras.
 
 ---
 
-*Documento preparado a partir del alcance del proyecto (Valentino Farías), la reunión con la clienta Lorena Marconi y su perfil de Instagram. Diciembre 2026.*
+# 8. Restricciones importantes
+
+No modificar:
+- El concepto comercial del sitio.
+- La arquitectura de páginas.
+- Las funcionalidades contratadas.
+- El proceso de trabajo de Lorena.
+- Las categorías de vestidos.
+- El flujo de consulta por WhatsApp.
+- Los textos y contenidos respaldados por el brief.
+- Las exclusiones del alcance.
+
+No agregar:
+- Carrito de compras.
+- Checkout.
+- Pagos online.
+- Precios.
+- Stock comercial.
+- Funcionalidades que no estén contempladas en el brief.
+
+Recordar que se trata de una vidriera de marca y portfolio de alta costura.
+
+---
+
+# 9. Resultado esperado
+
+Quiero que desarrolles el diseño completo del sitio tomando el brief original como documento principal y esta actualización como sistema visual definitivo.
+
+El resultado debe incluir:
+
+1. Sistema de diseño con los cinco colores y sus aplicaciones.
+2. Sistema tipográfico con las cuatro fuentes.
+3. Escala de tamaños y jerarquías tipográficas.
+4. Sistema de espaciados, márgenes, bordes y radios.
+5. Diseño completo de todas las páginas.
+6. Versiones responsive.
+7. Biblioteca de componentes.
+8. Estados interactivos de los componentes.
+9. Tratamiento visual de las fotografías.
+10. Comportamientos y transiciones.
+
+**Criterio fundamental:** no quiero que simplemente cambies los colores y las fuentes de una plantilla existente. Quiero que interpretes la nueva identidad visual y la apliques a cada composición del sitio, manteniendo intactos los objetivos y requisitos funcionales del brief original.
+
+La referencia visual es una combinación de The Seasons, Safira March, Agrandir y Alex Brush, sobre una paleta de gris claro, blanco, beige, nude rosado y negro.
+
+El resultado debe sentirse como una marca de alta costura: elegante, editorial, artesanal y contemporánea.

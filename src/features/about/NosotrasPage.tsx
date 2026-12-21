@@ -15,12 +15,12 @@ export function NosotrasPage() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <p className="absolute bottom-0 inset-x-0 bg-black/55 px-4 py-3 text-xs text-white">
+            <p className="absolute bottom-0 inset-x-0 bg-black/55 px-4 py-3 text-xs text-on-primary">
               Imagen de referencia para esta demo
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium text-accent">Un oficio hecho de encuentros</p>
+            <p className="text-sm font-medium text-ink/65">Un oficio hecho de encuentros</p>
             <h1 id="about-heading" className="mt-3 max-w-xl font-display text-5xl font-medium leading-[1.02] text-ink sm:text-6xl">
               Soy Lorena. Me gusta que cada vestido se sienta tuyo.
             </h1>
@@ -35,12 +35,12 @@ export function NosotrasPage() {
                 Desde 2013 acompaño a novias, quinceañeras y egresadas. Me dedico a esos tres momentos para poder estar presente en cada proceso, desde la primera charla hasta la entrega.
               </p>
             </div>
-            <p className="mt-7 border-l-2 border-accent pl-4 font-display text-2xl italic leading-snug text-ink">
+            <p className="mt-7 border-l-2 border-ink/25 pl-4 font-display text-2xl italic leading-snug text-ink">
               “Quiero que cada momento con tu vestido sea especial.”
             </p>
             <Link
               href="/preguntas-frecuentes"
-              className="mt-8 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="mt-8 inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               Conocé cómo trabajamos
             </Link>

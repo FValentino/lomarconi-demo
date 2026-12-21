@@ -13,8 +13,8 @@ interface NavLinksProps {
 }
 
 const baseLinkClasses =
-  "inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 text-sm font-medium text-ink/80 transition-colors hover:text-ink";
-const currentLinkClasses = "text-ink underline decoration-accent decoration-2 underline-offset-8";
+  "inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 text-[0.8125rem] font-medium tracking-[0.02em] text-ink/72 transition-colors hover:text-ink";
+const currentLinkClasses = "text-ink underline decoration-ink/35 decoration-1 underline-offset-8";
 
 function isCurrentLink(href: string, pathname: string): boolean {
   if (href === "/") return pathname === "/";
@@ -47,7 +47,7 @@ export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
             >
               {item.label}
               {item.href === "/mi-consulta" && count > 0 ? (
-                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[0.7rem] font-semibold text-white">
+                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-[0.7rem] font-semibold text-on-primary">
                   {count > 99 ? "99+" : count}
                 </span>
               ) : null}

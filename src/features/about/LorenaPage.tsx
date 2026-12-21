@@ -26,7 +26,7 @@ export function LorenaPage({ waHref }: LorenaPageProps) {
           </div>
 
           <div>
-            <p className="text-sm font-medium text-accent">Soy Lorena</p>
+            <p className="text-sm font-medium text-ink/65">Soy Lorena</p>
             <h1
               id="lorena-heading"
               className="mt-3 max-w-xl font-display text-5xl font-medium leading-[1.02] text-ink sm:text-6xl"
@@ -45,14 +45,14 @@ export function LorenaPage({ waHref }: LorenaPageProps) {
               </p>
             </div>
 
-            <p className="mt-7 border-l-2 border-accent pl-4 font-display text-2xl italic leading-snug text-ink">
+            <p className="mt-7 border-l-2 border-ink/25 pl-4 font-display text-2xl italic leading-snug text-ink">
               “Quiero que cada momento con tu vestido sea especial.”
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
                 href="/como-trabajamos"
-                className="inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
                 Conocé el proceso
               </Link>
@@ -63,7 +63,7 @@ export function LorenaPage({ waHref }: LorenaPageProps) {
               ) : null}
             </div>
 
-            <p className="mt-8 border-l-2 border-accent bg-secondary/60 px-4 py-3 text-sm leading-relaxed text-ink/75">
+            <p className="mt-8 border-l-2 border-ink/25 bg-secondary/60 px-4 py-3 text-sm leading-relaxed text-ink/75">
               Trabajo con cupos limitados para dedicarle tiempo real a cada vestido. Si tu evento está cerca, escribime y revisamos la fecha.
             </p>
           </div>

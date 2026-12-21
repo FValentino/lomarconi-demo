@@ -17,6 +17,7 @@ import { requirePublicTenant } from "@/lib/current-tenant";
 import { JsonLd } from "@/shared/seo/JsonLd";
 import { buildWaLink, waMessages } from "@/shared/whatsapp";
 import type { StoreSectionKey } from "@/lib/store-design";
+import { isStorefrontDemoMode } from "@/storefront/demo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getRequestSiteUrl();
@@ -35,14 +36,11 @@ export default async function Home() {
   const generalMessage = info.brand.whatsappDefaultMessage?.trim() || waMessages.general;
   const waHref = buildWaLink(generalMessage, info.whatsappNumber);
   const { sections } = info;
+  const showDemoBanner = isStorefrontDemoMode;
 
   const sectionNodes: Record<StoreSectionKey, ReactNode> = {
     promociones: sections.promociones ? (
-      <Promociones
-        promociones={promotions}
-        cupoNotice={null}
-        waHref={waHref}
-      />
+      <Promociones promociones={promotions} cupoNotice={null} waHref={waHref} tone="nude" />
     ) : null,
     historia: sections.historia ? <BrandStory story={homeContent.brandStory} /> : null,
     destacados:
@@ -54,10 +52,7 @@ export default async function Home() {
       <Gallery items={homeContent.gallery} />
     ) : null,
     testimonios: sections.testimonios && homeContent.testimonials.length > 0 ? (
-      <Testimonials
-        testimonials={homeContent.testimonials}
-        showRatings={sections.puntuaciones}
-      />
+      <Testimonials testimonials={homeContent.testimonials} showRatings={sections.puntuaciones} />
     ) : null,
     negocio: sections.negocio ? <BusinessInfo businessHours={info.businessHours} address={info.address} /> : null,
     contacto: sections.contacto ? (
@@ -68,7 +63,12 @@ export default async function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
       <JsonLd data={buildSiteJsonLd(info, siteUrl)} />
-      <Hero content={homeContent.hero} variant={info.design.layout.heroVariant} waHref={waHref} />
+      <Hero
+        content={homeContent.hero}
+        variant={info.design.layout.heroVariant}
+        waHref={waHref}
+        showDemoBanner={showDemoBanner}
+      />
       <DressCategories products={products} />
       {info.design.layout.sectionOrder.map((key) => (
         <Fragment key={key}>{sectionNodes[key]}</Fragment>

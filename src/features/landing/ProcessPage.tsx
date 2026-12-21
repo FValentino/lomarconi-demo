@@ -13,7 +13,7 @@ export function ProcessPage({ steps, waHref }: ProcessPageProps) {
     <main id="contenido" tabIndex={-1}>
       <section aria-labelledby="process-page-heading" className="pb-12 pt-10 sm:pb-16 sm:pt-16">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <p className="text-sm font-medium text-accent">Cómo trabajo</p>
+          <p className="text-sm font-medium text-ink/65">Cómo trabajo</p>
           <h1
             id="process-page-heading"
             className="mt-3 max-w-3xl font-display text-5xl font-medium leading-[1.02] text-ink sm:text-6xl"
@@ -29,10 +29,10 @@ export function ProcessPage({ steps, waHref }: ProcessPageProps) {
       <section aria-labelledby="process-steps-heading" className="pb-16 sm:pb-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h2 id="process-steps-heading" className="sr-only">Etapas del proceso</h2>
-          <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
             {steps.map((step) => (
-              <li key={step.id} className="border-t border-ink/20 pt-4">
-                <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+              <li key={step.id} className="mx-auto w-full max-w-sm border-t border-ink/20 pt-4 lg:max-w-none">
+                <div className="relative aspect-[4/5] overflow-hidden bg-secondary sm:aspect-[3/4] lg:aspect-[4/5]">
                   <LandingImage
                     src={step.image.src}
                     alt={step.image.alt}
@@ -41,7 +41,7 @@ export function ProcessPage({ steps, waHref }: ProcessPageProps) {
                   />
                 </div>
                 <div className="pt-5">
-                  <p className="text-sm font-medium text-accent">
+                  <p className="text-sm font-medium text-ink/65">
                     Etapa {step.step} <span className="text-ink/50">/ {step.stepName}</span>
                   </p>
                   <h3 className="mt-2 font-display text-2xl font-medium text-ink">{step.titulo}</h3>
@@ -70,7 +70,7 @@ export function ProcessPage({ steps, waHref }: ProcessPageProps) {
               ) : null}
               <Link
                 href="/preguntas-frecuentes"
-                className="inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-accent"
+                className="inline-flex min-h-11 items-center border-b border-ink pb-1 text-sm font-medium text-ink hover:border-ink"
               >
                 Ver preguntas frecuentes
               </Link>

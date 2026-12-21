@@ -35,7 +35,7 @@ export function MobileMenu({ whatsappNumber }: MobileMenuProps) {
             href={interviewHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center border border-primary bg-primary px-3 text-sm font-medium text-on-primary"
+            className="inline-flex min-h-11 items-center border border-primary bg-primary px-3 text-sm font-medium tracking-[0.01em] text-on-primary"
           >
             Pedí tu entrevista
           </a>
@@ -81,7 +81,7 @@ export function MobileMenu({ whatsappNumber }: MobileMenuProps) {
       </div>
       <div
         id={PANEL_ID}
-        className={`nav-panel mt-1 w-full border border-ink/10 bg-background px-2 py-2 shadow-soft ${
+        className={`nav-panel mt-1 w-full border border-ink/10 bg-surface px-2 py-3 ${
           open ? "is-open" : ""
         }`}
       >

@@ -35,32 +35,44 @@ interface FinalCtaProps {
 export function FinalCta({ waHref, socialLinks, content }: FinalCtaProps) {
   const whatsappCta = finalCta.cta(waHref);
   return (
-    <section id="contacto" aria-labelledby="final-cta-heading" className="py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="rounded-radius-card bg-secondary/50 px-6 py-16 text-center sm:px-12 sm:py-20">
-          <h2 id="final-cta-heading" className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-            {content.titulo}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-ink/80">{content.contenido}</p>
-          {socialLinks.length > 0 ? (
-            <p className="mt-6 text-ink/80">Comunicate por cualquiera de nuestras redes.</p>
-          ) : null}
-          <Reveal className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            {whatsappCta ? (
-              <PrimaryButton href={whatsappCta.href} aria-label={whatsappCta.label}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5 shrink-0">
-                  <path d={WHATSAPP_ICON_PATH} />
-                </svg>
-                {whatsappCta.label}
-              </PrimaryButton>
-            ) : null}
-            {socialLinks.map((link) => (
-              <SecondaryButton key={link.label} href={link.href} aria-label={`Visitar ${link.label}`}>
-                {SOCIAL_ICONS[link.label]}
-                {link.label}
-              </SecondaryButton>
-            ))}
-          </Reveal>
+    <section id="contacto" aria-labelledby="final-cta-heading" className="py-14 sm:py-20 lg:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="relative overflow-hidden border border-ink/10 bg-secondary/55 px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 accent-thread" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-40 bg-accent/60" />
+          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.24em] text-ink/65">Contacto</p>
+              <h2
+                id="final-cta-heading"
+                className="mt-4 max-w-3xl font-display text-4xl font-normal leading-[0.95] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl"
+              >
+                {content.titulo}
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/80 sm:text-lg">{content.contenido}</p>
+              <p className="mt-6 text-sm text-ink/70">Atención con cupos limitados y respuesta personalizada.</p>
+            </div>
+            <Reveal className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
+              {whatsappCta ? (
+                <PrimaryButton href={whatsappCta.href} aria-label={whatsappCta.label}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5 shrink-0">
+                    <path d={WHATSAPP_ICON_PATH} />
+                  </svg>
+                  {whatsappCta.label}
+                </PrimaryButton>
+              ) : null}
+              {socialLinks.length > 0 ? (
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  {socialLinks.map((link) => (
+                    <SecondaryButton key={link.label} href={link.href} aria-label={`Visitar ${link.label}`}>
+                      {SOCIAL_ICONS[link.label]}
+                      {link.label}
+                    </SecondaryButton>
+                  ))}
+                </div>
+              ) : null}
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -18,22 +18,19 @@ export type ButtonElementProps = ButtonBaseProps &
 
 export type ButtonProps = ButtonAnchorProps | ButtonElementProps;
 
-// md = 44px touch target (min-h-11), sm = 40px compact (navbar CTA); font
-// size rides the size variant so text-sm/text-base never coexist — Tailwind
-// resolves conflicting utilities by stylesheet order, not string order.
-// Radius: --radius-button (16px, within the AA 16-24px range).
+// md = 44px touch target (min-h-11), sm = 40px compact (navbar CTA).
 const sizeClasses: Record<NonNullable<ButtonBaseProps["size"]>, string> = {
-  md: "min-h-11 px-7 text-base",
+  md: "min-h-11 px-7 text-sm sm:text-base",
   sm: "min-h-10 px-4 text-sm",
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-radius-button font-medium transition-colors duration-200";
+  "inline-flex items-center justify-center gap-2 rounded-radius-button font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-out";
 
-// primary: #51413B on #DFA39A ≈ 4.5:1 AA; secondary: thin border, transparent bg
+// Primary uses the tenant contrast pair (ink/on-primary). Secondary stays quiet and editorial.
 const variantClasses: Record<NonNullable<ButtonBaseProps["variant"]>, string> = {
-  primary: "bg-primary text-on-primary hover:bg-primary/80",
-  secondary: "border border-ink/25 bg-transparent text-ink hover:border-ink/50",
+  primary: "border border-primary bg-primary text-on-primary hover:bg-primary/90",
+  secondary: "border border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-surface/60",
 };
 
 export function Button(props: ButtonProps) {

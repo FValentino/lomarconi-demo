@@ -27,15 +27,23 @@
   --color-on-primary: var(--on-primary);
   --color-surface: var(--surface);
 
-  --font-sans: var(--store-font-sans, var(--font-dm-sans, ui-sans-serif, system-ui));
-  --font-display: var(--store-font-display, var(--font-cormorant, Georgia, serif));
+  --font-sans: var(
+    --store-font-sans,
+    var(--font-bricolage-grotesque, ui-sans-serif, system-ui, sans-serif)
+  );
+  --font-display: var(--store-font-display, var(--font-cormorant, Georgia, "Times New Roman", serif));
+  --font-editorial: var(
+    --store-font-editorial,
+    var(--font-bodoni-moda, var(--font-cormorant, Georgia, "Times New Roman", serif))
+  );
+  --font-accent: var(--store-font-accent, var(--font-alex-brush, "Alex Brush", cursive));
 
-  --radius-card: var(--store-radius-card, 1.5rem);
-  --radius-radius-card: var(--store-radius-card, 1.5rem);
-  --radius-button: var(--store-radius-button, 1rem);
-  --radius-radius-button: var(--store-radius-button, 1rem);
+  --radius-card: var(--store-radius-card, 0.25rem);
+  --radius-radius-card: var(--store-radius-card, 0.25rem);
+  --radius-button: var(--store-radius-button, 0.125rem);
+  --radius-radius-button: var(--store-radius-button, 0.125rem);
 
-  --shadow-soft: var(--store-shadow-soft, 0 8px 24px rgb(81 65 59 / 0.08));
+  --shadow-soft: var(--store-shadow-soft, 0 10px 28px rgb(0 0 0 / 0.06));
 }
 
 @layer base {
@@ -45,7 +53,20 @@
   }
 
   body {
-    @apply bg-background font-sans text-ink;
+    @apply bg-background font-sans text-ink antialiased;
+    letter-spacing: 0.003em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 75%, var(--surface));
+    color: var(--ink);
   }
 
   /* accent is decoration-only; primary surfaces use the tenant's on-primary token. */
@@ -63,10 +84,24 @@
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/></svg>");
 }
 
-/* Hero backdrop follows the tenant palette instead of pinning the original store's pink. */
+/* Editorial surfaces follow the tenant palette. */
 .hero-pastel {
-  background-color: var(--secondary);
-  background-image: none;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--secondary) 45%, transparent), transparent 65%);
+}
+
+.editorial-rule {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.accent-thread {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 85%, var(--surface)),
+    transparent
+  );
 }
 
 /* hero photo: organic, irregular silhouette (hand-made feel; % scales with the box) */

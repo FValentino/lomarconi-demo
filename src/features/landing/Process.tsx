@@ -16,27 +16,38 @@ export function Process({ steps }: ProcessProps) {
       title={processSection.title}
       lead={processSection.lead}
       align="center"
+      tone="nude"
     >
-      <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {steps.map((step) => (
-          <Reveal as="li" key={step.id}>
-            <article className="h-full border-t border-ink/20 pt-4">
-              <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
-                <LandingImage
-                  src={step.image.src}
-                  alt={step.image.alt}
-                  aspect={step.image.aspect}
-                  className="size-full object-cover"
-                />
+      <ol className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        {steps.map((step, index) => (
+          <Reveal
+            as="li"
+            key={step.id}
+            className={`mx-auto w-full max-w-sm lg:max-w-none ${index % 2 === 1 ? "lg:pt-8" : ""}`.trim()}
+          >
+            <article className="h-full border-t border-ink/20 pt-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="font-display text-4xl leading-none text-ink/30 sm:text-5xl">{step.step}</p>
+                <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ink/60">
+                  {step.stepName}
+                </p>
+              </div>
+              <div className="mt-5 overflow-hidden bg-surface/60">
+                <div className="h-1 w-16 bg-accent" aria-hidden="true" />
+                <div className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5]">
+                  <LandingImage
+                    src={step.image.src}
+                    alt={step.image.alt}
+                    aspect={step.image.aspect}
+                    className="size-full object-cover"
+                  />
+                </div>
               </div>
               <div className="pt-5">
-                <p className="text-sm font-medium text-accent">
-                  Etapa {step.step} <span className="text-ink/50">/ {step.stepName}</span>
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-medium text-ink">
+                <h3 className="font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ink">
                   {step.titulo}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/75">
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/75 sm:text-base">
                   {step.contenido}
                 </p>
               </div>

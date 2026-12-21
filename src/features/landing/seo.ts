@@ -1,4 +1,4 @@
-import { INSTAGRAM_HOME_URL, type PublicBusinessInfo } from "@/lib/business-info";
+import type { PublicBusinessInfo } from "@/lib/business-info";
 import { getSiteUrl } from "@/lib/site-url";
 
 interface OrganizationNode {
@@ -7,7 +7,6 @@ interface OrganizationNode {
   name: string;
   url: string;
   sameAs?: string[];
-  address?: string;
 }
 
 interface WebSiteNode {
@@ -33,11 +32,7 @@ export function buildSiteJsonLd(
 ): SiteJsonLd {
   const siteUrl = baseUrl.origin;
   const organizationId = `${siteUrl}/#organization`;
-  // The Instagram homepage is a UI fallback, not the store's profile — claiming it as sameAs
-  // would assert a link that does not exist.
-  const sameAs = info.socialLinks
-    .map((link) => link.href)
-    .filter((href) => href !== INSTAGRAM_HOME_URL);
+  const sameAs = info.socialLinks.map((link) => link.href);
 
   return {
     "@context": "https://schema.org",
@@ -47,7 +42,6 @@ export function buildSiteJsonLd(
         "@id": organizationId,
         name: info.brand.displayName,
         url: siteUrl,
-        ...(info.address ? { address: info.address } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
       },
       {

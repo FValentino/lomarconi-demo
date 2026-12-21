@@ -34,7 +34,7 @@ export const processSteps: ProcessStepData[] = [
     stepName: "Entrevista presencial",
     title: "Nos conocemos en persona",
     description:
-      "Quiero escucharte, ver referencias y entender cómo querés sentirte. La entrevista es presencial para conocer tu idea y tu morfología.",
+      "Charlamos sobre tu evento, tus ideas y cómo querés sentirte. Es presencial para conocer tu imagen y morfología.",
   },
   {
     id: "diseno",
@@ -121,12 +121,10 @@ export const testimonialsSection: SectionCopyData = {
 export const businessInfoSection: SectionCopyData = {
   eyebrow: "Encuentro",
   title: "Coordinemos tu entrevista.",
+  lead: "Trabajo con cupos limitados para acompañar cada vestido de principio a fin.",
 };
 
 export const finalCta = {
   heading: "Tu momento merece tiempo y dedicación.",
-  subcopy:
-    "Trabajo con cupos limitados para acompañar cada vestido de principio a fin. Contame qué estás imaginando y coordinamos tu entrevista.",
-  cta: (waHref: string | null): CtaData | null =>
-    waHref ? { label: "Pedí tu entrevista", href: waHref, variant: "primary" } : null,
-} satisfies { heading: string; subcopy: string; cta: (waHref: string | null) => CtaData | null };
+  subcopy: "Contame qué estás imaginando y coordinamos tu entrevista.",
+} satisfies { heading: string; subcopy: string };

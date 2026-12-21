@@ -7,12 +7,12 @@ export const WORK_CATEGORIES = [
   {
     name: "Quinceañeras",
     slug: "quinceaneras",
-    description: "Un diseño soñado, con espacio para conversar en familia.",
+    description: "Un diseño soñado para tu gran fiesta.",
   },
   {
     name: "Egresadas",
     slug: "egresadas",
-    description: "Una noche especial, un diseño propio.",
+    description: "Una noche especial, con un diseño propio.",
   },
 ] as const;
 

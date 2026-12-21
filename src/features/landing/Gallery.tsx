@@ -10,6 +10,7 @@ interface GalleryProps {
 export function Gallery({ items }: GalleryProps) {
   return (
     <Section
+      id="galeria"
       headingId="gallery-heading"
       eyebrow={gallerySection.eyebrow}
       title={gallerySection.title}

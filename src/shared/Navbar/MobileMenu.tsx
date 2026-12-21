@@ -2,18 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NavLinks } from "./NavLinks";
-import { buildWaLink, waMessages } from "@/shared/whatsapp";
 
 const PANEL_ID = "nav-menu-panel";
 
-interface MobileMenuProps {
-  whatsappNumber: string | null;
-}
-
-export function MobileMenu({ whatsappNumber }: MobileMenuProps) {
+export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const interviewHref = buildWaLink(waMessages.general, whatsappNumber);
 
   useEffect(() => {
     if (!open) return;
@@ -30,16 +24,6 @@ export function MobileMenu({ whatsappNumber }: MobileMenuProps) {
   return (
     <>
       <div className="flex items-center gap-2 md:hidden">
-        {interviewHref ? (
-          <a
-            href={interviewHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center border border-primary bg-primary px-3 text-sm font-medium tracking-[0.01em] text-on-primary"
-          >
-            Pedí tu entrevista
-          </a>
-        ) : null}
         <button
           ref={toggleRef}
           type="button"

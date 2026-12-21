@@ -6,9 +6,8 @@ export interface SocialLink {
   href: string;
 }
 
-// Instagram keeps the homepage link it always shipped; Facebook has no historical default, so a
-// store with no configured page produces no link at all rather than an anchor that goes nowhere.
-export const INSTAGRAM_HOME_URL = "https://www.instagram.com/";
+// The profile is confirmed in the Lomarconi design brief; Facebook has no default URL.
+export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/lomarconi.altacostura/";
 
 const firstNonBlank = (
   ...candidates: (string | null | undefined)[]
@@ -24,7 +23,7 @@ export function resolveSocialLinks(settings: BusinessSettingsDTO | null): Social
   const links = [
     // Undefined/old row defaults to visible (true), so stores keep their current behavior
     // until the owner toggles the network off in the admin panel.
-    ...(settings?.show_instagram ?? true ? [{ label: "Instagram", href: firstNonBlank(settings?.instagram_url, INSTAGRAM_HOME_URL) }] : []),
+    ...(settings?.show_instagram ?? true ? [{ label: "Instagram", href: firstNonBlank(settings?.instagram_url, INSTAGRAM_PROFILE_URL) }] : []),
     ...(settings?.show_facebook ?? true ? [{ label: "Facebook", href: firstNonBlank(settings?.facebook_url) }] : []),
   ];
   return links.filter((link): link is SocialLink => Boolean(link.href && safeHttpsUrl(link.href)));

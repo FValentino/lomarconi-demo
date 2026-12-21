@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { resolveSocialLinks, INSTAGRAM_HOME_URL, type SocialLink } from "@/lib/social-links";
+import { resolveSocialLinks, INSTAGRAM_PROFILE_URL, type SocialLink } from "@/lib/social-links";
 import type { BusinessSettingsDTO } from "@/backend/types/business-settings.type";
 
 // Simula una fila completa; los overrides permiten dejar show_* sin definir para reproducir
@@ -35,7 +35,7 @@ const links = (overrides: Partial<BusinessSettingsDTO>): SocialLink[] =>
   resolveSocialLinks(row(overrides));
 
 async function main() {
-  // Instagram oculta con URL cargada: se omite por completo (no aparece el fallback al home).
+  // Instagram oculto con URL cargada: no aparece el fallback al perfil.
   assert.deepEqual(
     links({ show_instagram: false, instagram_url: "https://www.instagram.com/tienda" }),
     []
@@ -48,14 +48,15 @@ async function main() {
   );
   assert.deepEqual(
     links({ show_facebook: false, facebook_url: "https://www.facebook.com/tienda" }),
-    [{ label: "Instagram", href: INSTAGRAM_HOME_URL }]
+    [{ label: "Instagram", href: INSTAGRAM_PROFILE_URL }]
   );
 
-  // Instagram visible con URL vacia: cae al home historico que siempre tuvo la tienda.
+  // Instagram visible con URL vacía: usa el perfil confirmado en el brief.
   assert.deepEqual(
     links({ show_facebook: false, instagram_url: null }),
-    [{ label: "Instagram", href: INSTAGRAM_HOME_URL }]
+    [{ label: "Instagram", href: INSTAGRAM_PROFILE_URL }]
   );
+  assert.equal(INSTAGRAM_PROFILE_URL, "https://www.instagram.com/lomarconi.altacostura/");
 
   // Facebook visible sin URL: no tiene default, asi que no genera ancla que no lleva a ninguna parte.
   assert.deepEqual(links({ show_instagram: false, facebook_url: null }), []);
@@ -103,9 +104,9 @@ async function main() {
   assert.deepEqual(links({ show_facebook: false, instagram_url: "javascript:alert(1)" }), []);
   assert.deepEqual(links({ show_instagram: false, facebook_url: "facebook.com/perfil" }), []);
 
-  // settings = null (camino del fallback sin base de datos): Instagram home y nada de Facebook,
+  // settings = null (camino del fallback sin base de datos): perfil de Instagram y nada de Facebook,
   // igual que el fallback de getPublicBusinessInfo.
-  assert.deepEqual(resolveSocialLinks(null), [{ label: "Instagram", href: INSTAGRAM_HOME_URL }]);
+  assert.deepEqual(resolveSocialLinks(null), [{ label: "Instagram", href: INSTAGRAM_PROFILE_URL }]);
 
   console.info("Social links checks passed.");
 }

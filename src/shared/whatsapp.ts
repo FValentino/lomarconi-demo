@@ -14,6 +14,7 @@ export function buildWaLink(message: string, number: string | null | undefined):
 
 export const waMessages = {
   general: "¡Hola Lorena! Me gustaría coordinar una entrevista para un vestido a medida.",
+  interview: "Hola Lorena, quería coordinar una entrevista",
   customOrder: "¡Hola Lorena! Tengo una idea para un vestido a medida y me gustaría coordinar una entrevista.",
   product: (name: string) => `¡Hola Lorena! Me gustaría consultar por el diseño ${name}.`,
 } as const;

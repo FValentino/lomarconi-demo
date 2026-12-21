@@ -8,9 +8,7 @@ export const isStorefrontDemoMode =
   process.env.NEXT_PUBLIC_STOREFRONT_DEMO === "true" ||
   (process.env.NODE_ENV === "development" && !process.env.DATABASE_URL);
 
-// Demo WhatsApp number (placeholder) so interview CTAs are visible in demo mode.
-// Replace with Lorena's real number before publishing.
-const DEMO_WHATSAPP_NUMBER = "5491100000000";
+export const DEMO_WHATSAPP_NUMBER = "5491100000000";
 
 const demoGalleryImages: Record<string, ProductGalleryImage> = {
   bruma: {
@@ -79,14 +77,12 @@ export const demoBusiness: PublicBusinessInfo = {
   businessName: "Lomarconi Alta Costura",
   brand: resolveBrand(demoDesign, "Lomarconi Alta Costura"),
   design: demoDesign,
-  whatsappNumber: DEMO_WHATSAPP_NUMBER,
+  whatsappNumber: null,
   socialLinks: [
     { label: "Instagram", href: "https://www.instagram.com/lomarconi.altacostura/" },
   ],
-  // Placeholder until Lorena confirms.
-  businessHours: "Atención con turno previo. Horario a confirmar.",
-  // Placeholder until Lorena confirms.
-  address: "Ubicación a confirmar.",
+  businessHours: null,
+  address: null,
   sections: { ...ALL_SECTIONS_VISIBLE, puntuaciones: false },
 };
 
@@ -199,7 +195,7 @@ export const demoHomeContent: PublicHomeContent = {
       stepName: "Entrevista presencial",
       titulo: "Nos conocemos en persona",
       contenido:
-        "Conversamos sobre tu evento, tus ideas y cómo querés sentirte. La entrevista es presencial para conocer tu imagen y tu morfología.",
+        "Charlamos sobre tu evento, tus ideas y cómo querés sentirte. Es presencial para conocer tu imagen y morfología.",
       image: { src: demoGalleryImages.bruma.src, alt: demoGalleryImages.bruma.alt, aspect: "3 / 2" },
     },
     {
@@ -259,8 +255,7 @@ export const demoHomeContent: PublicHomeContent = {
   ],
   finalCta: {
     titulo: "Tu momento merece tiempo y dedicación.",
-    contenido:
-      "Trabajo con cupos limitados para acompañar cada vestido de principio a fin. Contame qué estás imaginando y coordinamos tu entrevista.",
+    contenido: "Contame qué estás imaginando y coordinamos tu entrevista.",
   },
 };
 

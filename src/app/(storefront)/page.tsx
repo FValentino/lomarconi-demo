@@ -8,8 +8,7 @@ import { FeaturedProducts } from "@/features/landing/FeaturedProducts";
 import { Process } from "@/features/landing/Process";
 import { Gallery } from "@/features/landing/Gallery";
 import { Testimonials } from "@/features/landing/Testimonials";
-import { BusinessInfo } from "@/features/landing/BusinessInfo";
-import { FinalCta } from "@/features/landing/FinalCta";
+import { ContactSection } from "@/features/landing/ContactSection";
 import { getStorefrontSnapshot } from "@/storefront/data";
 import { buildSiteJsonLd } from "@/features/landing/seo";
 import { getRequestSiteUrl } from "@/lib/request-site-url";
@@ -17,7 +16,7 @@ import { requirePublicTenant } from "@/lib/current-tenant";
 import { JsonLd } from "@/shared/seo/JsonLd";
 import { buildWaLink, waMessages } from "@/shared/whatsapp";
 import type { StoreSectionKey } from "@/lib/store-design";
-import { isStorefrontDemoMode } from "@/storefront/demo";
+import { DEMO_WHATSAPP_NUMBER, isStorefrontDemoMode } from "@/storefront/demo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getRequestSiteUrl();
@@ -36,6 +35,11 @@ export default async function Home() {
   const generalMessage = info.brand.whatsappDefaultMessage?.trim() || waMessages.general;
   const waHref = buildWaLink(generalMessage, info.whatsappNumber);
   const { sections } = info;
+  const contactAnchor = info.design.layout.sectionOrder.find(
+    (key) => (key === "negocio" && sections.negocio) || (key === "contacto" && sections.contacto),
+  );
+  const interviewNumber = info.whatsappNumber ?? (isStorefrontDemoMode ? DEMO_WHATSAPP_NUMBER : null);
+  const interviewWaHref = buildWaLink(waMessages.interview, interviewNumber);
   const showDemoBanner = isStorefrontDemoMode;
 
   const sectionNodes: Record<StoreSectionKey, ReactNode> = {
@@ -47,16 +51,28 @@ export default async function Home() {
       sections.destacados && featuredProducts.length > 0 ? (
         <FeaturedProducts products={featuredProducts} />
       ) : null,
-    proceso: sections.proceso ? <Process steps={homeContent.process} /> : null,
+    proceso: sections.proceso ? <Process steps={homeContent.process} waHref={waHref} /> : null,
     galeria: sections.galeria && homeContent.gallery.length > 0 ? (
       <Gallery items={homeContent.gallery} />
     ) : null,
     testimonios: sections.testimonios && homeContent.testimonials.length > 0 ? (
       <Testimonials testimonials={homeContent.testimonials} showRatings={sections.puntuaciones} />
     ) : null,
-    negocio: sections.negocio ? <BusinessInfo businessHours={info.businessHours} address={info.address} /> : null,
-    contacto: sections.contacto ? (
-      <FinalCta waHref={waHref} socialLinks={info.socialLinks} content={homeContent.finalCta} />
+    negocio: contactAnchor === "negocio" ? (
+      <ContactSection
+        businessHours={info.businessHours}
+        waHref={interviewWaHref}
+        socialLinks={info.socialLinks}
+        content={homeContent.finalCta}
+      />
+    ) : null,
+    contacto: contactAnchor === "contacto" ? (
+      <ContactSection
+        businessHours={info.businessHours}
+        waHref={interviewWaHref}
+        socialLinks={info.socialLinks}
+        content={homeContent.finalCta}
+      />
     ) : null,
   };
 

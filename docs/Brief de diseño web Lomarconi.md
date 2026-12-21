@@ -168,8 +168,18 @@ Objetivo: en 5 segundos, entender **qué hace, para quién y cómo avanzar**.
 - Historia de Lorena (sección 1), con foto suya y del taller.
 - Valores / forma de trabajar: lo manual, el vínculo, el acompañamiento.
 - Aclaración honesta: *"Trabajamos solo vestidos de novia, quinceañera y egresada, para poder dedicarles el tiempo que merecen."*
-- Datos de contacto, horarios, redes sociales, WhatsApp. **[PLACEHOLDER]**: dirección, horarios, teléfono.
+- Datos de contacto, horarios, redes sociales, WhatsApp.
 - CTA a entrevista.
+
+#### Datos de la clienta por confirmar antes de publicar
+
+1. Horarios reales de atención.
+2. Dirección y barrio, referencias para llegar y disponibilidad de estacionamiento. Confirmar si es un domicilio privado; en ese caso, mostrar solo el barrio o indicar que la dirección exacta se comparte al confirmar el turno. No publicar un pin preciso.
+3. Tiempo habitual de respuesta. No prometer un plazo hasta que Lorena lo confirme.
+4. Número de WhatsApp y usuario/URL de Instagram.
+5. Foto vertical 4:5 de Lorena trabajando o de un detalle de encaje/tela para la tarjeta de cierre.
+
+No mostrar textos como “a confirmar” en la tienda. Si faltan horarios o ubicación pública, omitir ese dato o usar “Te paso la dirección exacta al confirmar tu turno”; no incluir un mapa hasta confirmar que la ubicación puede publicarse.
 
 ### 7.3 Preguntas frecuentes
 Acordeón accesible. Agrupar por tema. Debe **resolver dudas antes de la reunión**. Preguntas sugeridas **[A CONFIRMAR con Lorena]**:

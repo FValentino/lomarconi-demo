@@ -71,7 +71,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
             </span>
           </p>
         ) : null}
-        <Navbar brand={info.brand} whatsappNumber={info.whatsappNumber} />
+        <Navbar brand={info.brand} />
         {children}
         <Footer info={info} />
         <FloatingWhatsApp number={info.whatsappNumber} message={generalMessage} />

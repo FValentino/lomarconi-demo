@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCart } from "@/features/catalogo/CartProvider";
-import { allNavItems, navItems } from "./nav-items";
+import { navItems } from "./nav-items";
 
 interface NavLinksProps {
   /** "bar": horizontal inline list (desktop); "panel": stacked (mobile menu) */
@@ -17,13 +16,13 @@ const baseLinkClasses =
 const currentLinkClasses = "text-ink underline decoration-ink/35 decoration-1 underline-offset-8";
 
 function isCurrentLink(href: string, pathname: string): boolean {
+  if (href.includes("#")) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
   const pathname = usePathname() ?? "/";
-  const { count } = useCart();
   const ulClasses =
     layout === "bar"
       ? "ml-auto hidden items-center gap-0.5 lg:gap-1 md:flex"
@@ -34,7 +33,7 @@ export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
 
   return (
     <ul className={ulClasses}>
-      {allNavItems.map((item) => {
+      {navItems.map((item) => {
         const current = currentHrefs.has(item.href);
         return (
           <li key={`${item.label}-${item.href}`}>
@@ -42,15 +41,9 @@ export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
               href={item.href}
               onClick={onNavigate}
               aria-current={current ? "page" : undefined}
-              aria-label={item.href === "/mi-consulta" ? `${item.label}, ${count} diseños` : undefined}
               className={`${baseLinkClasses} ${layout === "panel" ? "min-h-11 w-full px-4" : "px-2 text-xs lg:px-3 lg:text-sm"} ${current ? currentLinkClasses : ""}`}
             >
               {item.label}
-              {item.href === "/mi-consulta" && count > 0 ? (
-                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-[0.7rem] font-semibold text-on-primary">
-                  {count > 99 ? "99+" : count}
-                </span>
-              ) : null}
             </Link>
           </li>
         );

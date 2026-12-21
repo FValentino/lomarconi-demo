@@ -3,6 +3,7 @@ import MadeByFValentino from "@/shared/MadeByFValentino";
 import { allNavItems } from "@/shared/Navbar/nav-items";
 import { buildWaLink, waMessages } from "@/shared/whatsapp";
 import type { PublicBusinessInfo } from "@/lib/business-info";
+import { getConfirmedBusinessHours } from "@/lib/public-business-details";
 
 const footerLinkClasses =
   "inline-flex min-h-11 min-w-11 items-center text-sm text-ink/75 transition-colors hover:text-ink";
@@ -12,6 +13,7 @@ export function Footer({ info }: { info: PublicBusinessInfo }) {
   const waHref = buildWaLink(generalMessage, info.whatsappNumber);
   const year = new Date().getFullYear();
   const tagline = info.brand.tagline?.trim() || null;
+  const businessHours = getConfirmedBusinessHours(info.businessHours);
 
   return (
     <footer className="mt-auto border-t border-ink/10 bg-background">
@@ -73,8 +75,7 @@ export function Footer({ info }: { info: PublicBusinessInfo }) {
                   </a>
                 </li>
               ))}
-              {info.businessHours ? <li className="pt-2 text-sm text-ink/75">{info.businessHours}</li> : null}
-              {info.address ? <li className="text-sm text-ink/75">{info.address}</li> : null}
+              {businessHours ? <li className="pt-2 text-sm text-ink/75">{businessHours}</li> : null}
             </ul>
           </div>
         </div>

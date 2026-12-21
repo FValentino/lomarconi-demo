@@ -26,7 +26,7 @@ export function BrandStory({ story }: BrandStoryProps) {
   const { body, highlight } = splitStory(story.contenido);
 
   return (
-    <section aria-labelledby="brand-story-heading" className="overflow-hidden bg-[#F7F3EE] py-10 sm:py-14 lg:py-16">
+    <section id="historia" aria-labelledby="brand-story-heading" className="overflow-hidden bg-[#F7F3EE] py-10 sm:py-14 lg:py-16">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.82fr)] lg:gap-10">
           <div className="order-2 lg:order-1">

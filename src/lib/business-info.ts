@@ -18,7 +18,7 @@ import { demoBusiness, isStorefrontDemoMode } from "@/storefront/demo";
 
 // The pure link-resolution rules live in social-links.ts (no server-only/react imports) so
 // scripts/test-social-links.ts can exercise them from a plain node script.
-export { INSTAGRAM_HOME_URL, type SocialLink } from "@/lib/social-links";
+export { INSTAGRAM_PROFILE_URL, type SocialLink } from "@/lib/social-links";
 
 export interface PublicBusinessInfo {
   businessName: string;

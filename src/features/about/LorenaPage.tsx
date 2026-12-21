@@ -10,14 +10,14 @@ export function LorenaPage({ waHref }: LorenaPageProps) {
   return (
     <main id="contenido" tabIndex={-1}>
       <section aria-labelledby="lorena-heading" className="pb-16 pt-10 sm:pb-24 sm:pt-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-16">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] overflow-hidden bg-secondary sm:max-w-[22rem] lg:max-w-sm">
             <Image
               src="/demo/atelier-detail.jpg"
               alt="Detalle de una prenda en proceso. Imagen de referencia de la demo."
               fill
               priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
+              sizes="(min-width: 1024px) 24vw, (min-width: 640px) 40vw, 72vw"
               className="object-cover"
             />
             <p className="absolute inset-x-0 bottom-0 bg-primary/90 px-4 py-3 text-xs text-on-primary">

@@ -23,7 +23,7 @@ export function Process({ steps }: ProcessProps) {
           <Reveal
             as="li"
             key={step.id}
-            className={`mx-auto w-full max-w-sm lg:max-w-none ${index % 2 === 1 ? "lg:pt-8" : ""}`.trim()}
+            className={`mx-auto w-full max-w-[18rem] sm:max-w-[20rem] lg:max-w-none ${index % 2 === 1 ? "lg:pt-8" : ""}`.trim()}
           >
             <article className="h-full border-t border-ink/20 pt-5">
               <div className="flex items-baseline justify-between gap-4">
@@ -34,7 +34,7 @@ export function Process({ steps }: ProcessProps) {
               </div>
               <div className="mt-5 overflow-hidden bg-surface/60">
                 <div className="h-1 w-16 bg-accent" aria-hidden="true" />
-                <div className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5]">
+                <div className="mx-auto aspect-[4/5] w-[82%] sm:aspect-[3/4] sm:w-[78%] lg:aspect-[4/5] lg:w-[76%]">
                   <LandingImage
                     src={step.image.src}
                     alt={step.image.alt}

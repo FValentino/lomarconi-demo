@@ -187,9 +187,9 @@ export const demoHomeContent: PublicHomeContent = {
     contenido:
       "Estudié diseño de indumentaria y mi primera clienta fue una amiga que se casaba: su marido tuvo la idea de regalarle el vestido. Hacerlo de forma manual me encantó, y de ese primer vestido llegaron nuevas clientas. Desde 2013 acompaño a novias, quinceañeras y egresadas, y trabajo con pocas clientas a la vez para dedicarle a cada vestido el tiempo que merece.",
     image: {
-      src: demoGalleryImages.bruma.src,
-      alt: demoGalleryImages.bruma.alt,
-      aspect: "4 / 3",
+      src: "/profile.jpeg",
+      alt: "Lorena Marconi en su atelier",
+      aspect: "4 / 5",
     },
   },
   process: [

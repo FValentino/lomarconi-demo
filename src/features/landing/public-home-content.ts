@@ -83,7 +83,7 @@ const defaultHero: PublicHero = {
 const defaultBrandStory: PublicBrandStory = {
   titulo: brandStoryCopy.title,
   contenido: brandStoryCopy.body.join("\n\n"),
-  image: placeholderImage("4/3"),
+  image: { src: "/profile.jpeg", alt: "Lorena Marconi en su atelier", aspect: "4/5" },
 };
 
 const defaultProcess: PublicProcessStep[] = processSteps.map((step) => ({

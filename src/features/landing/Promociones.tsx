@@ -95,21 +95,21 @@ export function Promociones({ promociones, cupoNotice, waHref, tone = "nude" }: 
       align="center"
       tone={tone}
     >
-      <div className="relative mx-auto w-full max-w-4xl">
+      <div className="relative mx-auto w-full max-w-3xl">
         <article
           aria-label={`Aviso ${activeIndex + 1} de ${promociones.length}`}
           aria-roledescription="diapositiva"
           className={`grid overflow-hidden border border-ink/10 bg-background ${
-            current.imageUrl ? "grid-cols-1 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]" : "grid-cols-1"
+            current.imageUrl ? "grid-cols-1 sm:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)]" : "grid-cols-1"
           }`}
         >
           {current.imageUrl ? (
-            <div className="relative aspect-[4/5] min-h-56 sm:min-h-0">
+            <div className="relative mx-auto aspect-[4/5] min-h-48 w-full max-w-[16rem] sm:min-h-0 sm:max-w-none">
               <Image
                 src={current.imageUrl}
                 alt={current.imageAlt}
                 fill
-                sizes="(min-width: 640px) 28vw, 92vw"
+                sizes="(min-width: 640px) 20vw, 64vw"
                 className="object-cover"
                 unoptimized
               />

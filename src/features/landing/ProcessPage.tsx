@@ -31,8 +31,8 @@ export function ProcessPage({ steps, waHref }: ProcessPageProps) {
           <h2 id="process-steps-heading" className="sr-only">Etapas del proceso</h2>
           <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
             {steps.map((step) => (
-              <li key={step.id} className="mx-auto w-full max-w-sm border-t border-ink/20 pt-4 lg:max-w-none">
-                <div className="relative aspect-[4/5] overflow-hidden bg-secondary sm:aspect-[3/4] lg:aspect-[4/5]">
+              <li key={step.id} className="mx-auto w-full max-w-[18rem] border-t border-ink/20 pt-4 sm:max-w-[20rem] lg:max-w-none">
+                <div className="relative mx-auto aspect-[4/5] w-[82%] overflow-hidden bg-secondary sm:aspect-[3/4] sm:w-[78%] lg:aspect-[4/5] lg:w-[76%]">
                   <LandingImage
                     src={step.image.src}
                     alt={step.image.alt}

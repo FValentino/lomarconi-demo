@@ -17,18 +17,18 @@ export function ProductCard({
   aspectClassName = "aspect-[4/5]",
 }: WorkCardProps) {
   return (
-    <article className={`group flex h-full flex-col ${className}`.trim()}>
+    <article className={`group mx-auto flex h-full w-full max-w-[18rem] flex-col sm:max-w-[20rem] lg:max-w-[22rem] ${className}`.trim()}>
       <Link
         href={`/trabajo/${product.id}`}
         aria-label={`Ver trabajo: ${product.name}`}
-        className={`relative block w-full overflow-hidden bg-secondary/40 ${aspectClassName}`}
+        className={`relative mx-auto block w-full overflow-hidden bg-secondary/40 ${aspectClassName}`}
       >
         <Image
           src={product.image}
           alt={product.alt}
           fill
           priority={priority}
-          sizes="(min-width: 1280px) 24vw, (min-width: 1024px) 28vw, (min-width: 768px) 45vw, 92vw"
+          sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 72vw"
           unoptimized={typeof product.image === "string"}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
         />

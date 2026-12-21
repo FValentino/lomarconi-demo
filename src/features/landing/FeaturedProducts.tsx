@@ -14,7 +14,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
       align="center"
     >
       <div className="mx-auto mb-10 h-px w-24 accent-thread sm:mb-14" aria-hidden="true" />
-      <ul className="mx-auto grid w-full max-w-md grid-cols-1 gap-x-6 gap-y-10 sm:max-w-none sm:grid-cols-2 lg:max-w-5xl lg:gap-x-10 lg:gap-y-12">
+      <ul className="mx-auto grid w-full max-w-md grid-cols-1 gap-x-6 gap-y-10 sm:max-w-3xl sm:grid-cols-2 lg:max-w-5xl lg:gap-x-10 lg:gap-y-12">
         {products.map((product, index) => {
           const isLead = index === 0;
           return (

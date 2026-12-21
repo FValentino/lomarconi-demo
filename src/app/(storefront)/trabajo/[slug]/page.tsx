@@ -44,15 +44,15 @@ export default async function TrabajoRoute({ params }: WorkRouteProps) {
     <main id="contenido" tabIndex={-1}>
       <JsonLd data={buildWorkJsonLd(product, info.brand.displayName, siteUrl)} />
       <section aria-labelledby="work-heading" className="pb-16 pt-10 sm:pb-24 sm:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12">
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
+          <div className="mx-auto w-full max-w-[18rem] sm:max-w-[22rem] lg:max-w-sm">
             <div className="relative aspect-[4/5] overflow-hidden bg-secondary sm:aspect-[3/4] lg:aspect-[4/5]">
               <Image
                 src={product.image}
                 alt={product.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 70vw, 92vw"
+                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 40vw, 72vw"
                 unoptimized={typeof product.image === "string"}
                 className="object-cover"
               />

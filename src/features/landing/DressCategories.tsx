@@ -21,9 +21,9 @@ export function DressCategories({ products }: { products: Product[] }) {
             const imageAlt = product?.alt ?? `Imagen de referencia de vestidos para ${category.name.toLowerCase()}.`;
 
             return (
-              <li key={category.slug} className="mx-auto w-full max-w-sm lg:max-w-none">
+              <li key={category.slug} className="mx-auto w-full max-w-[18rem] lg:max-w-none">
                 <div className="group mx-auto block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-                  <div className=" relative mx-auto aspect-[4/5] w-[68%] overflow-hidden sm:w-[72%]">
+                  <div className="relative mx-auto aspect-[4/5] w-[62%] overflow-hidden sm:w-[66%]">
                     {image ? (
                       <Image
                         src={image}
@@ -48,8 +48,8 @@ export function DressCategories({ products }: { products: Product[] }) {
       </div>
       <ul className="mt-4 hidden sm:grid sm:grid-cols-2  lg:grid-cols-3">
         {WORK_CATEGORIES.map((category, index) => (
-          <li key={`${category.slug}-detail`} className="mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="mx-auto w-[90%] border-t border-ink/15 pt-2">
+          <li key={`${category.slug}-detail`} className="mx-auto w-full max-w-[18rem] lg:max-w-none">
+            <div className="mx-auto w-[80%] border-t border-ink/15 pt-2">
               <div className="flex items-center gap-3">
                 <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-ink/60">
                   {String(index + 1).padStart(2, "0")}

@@ -11,12 +11,14 @@ interface HeroProps {
   variant: string;
   waHref: string | null;
   showDemoBanner?: boolean;
+  brandName?: string;
 }
 
 interface HeroVariantProps {
   content: PublicHero;
   waHref: string | null;
   showDemoBanner: boolean;
+  brandName?: string;
 }
 
 function heroHeightClass(showDemoBanner: boolean): string {
@@ -54,53 +56,48 @@ function HeroHeading({ title }: { title: string }) {
   );
 }
 
-function SplitPhotoHero({ content, waHref, showDemoBanner }: HeroVariantProps) {
+function SplitPhotoHero({ content, waHref, brandName = "" }: HeroVariantProps) {
+  const [name, ...rest] = brandName.split(" ");
+  const subtitle = rest.join(" ");
+
   return (
     <section
       aria-labelledby="hero-heading"
-      className={`relative isolate flex ${heroHeightClass(showDemoBanner)} items-end overflow-hidden bg-background`}
+      className="relative isolate flex flex-col overflow-hidden border-b border-secondary bg-background lg:min-h-[28rem] lg:justify-center"
     >
-      <LandingImage
-        src={content.image.src}
-        alt={content.image.alt}
-        aspect={content.image.aspect}
-        className="absolute inset-0 size-full object-cover object-[62%_24%] sm:object-[56%_28%]"
-        priority
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/92 via-background/62 to-background/10"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-background/10"
-      />
+      <div className="relative h-[24dvh] min-h-40 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[68%]">
+        <LandingImage
+          src={content.image.src}
+          alt={content.image.alt}
+          aspect={content.image.aspect}
+          className="absolute inset-0 size-full object-cover object-[72%_30%]"
+          priority
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent lg:bg-gradient-to-r lg:via-background/35"
+        />
+      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-2 sm:px-6 lg:px-10">
-        <div className="max-w-xl">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-10 bg-accent" />
-            <p className="text-xs font-medium uppercase tracking-[0.26em] text-ink/75 sm:text-sm">
-              Vestidos a medida
-            </p>
-          </div>
-          <p className="mt-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ink/65 sm:text-xs">
-            Novias, quinceañeras y egresadas
-          </p>
-          <p className="mt-3 font-accent text-3xl leading-none text-ink/80 sm:text-4xl">Hecho a mano</p>
-          <div className="mt-4 sm:mt-5">
-            <HeroHeading title={content.titulo} />
-          </div>
-          <p className="mt-4 max-w-lg border-l border-secondary/80 pl-4 text-sm leading-relaxed text-ink/85 sm:mt-5 sm:text-lg">
-            {content.contenido}
-          </p>
+      <div className="relative z-10 px-4 pb-6 sm:px-6 sm:pt-2 lg:w-[52%] lg:px-12 lg:py-8">
+        <h1 id="hero-heading" className="font-display font-normal leading-[0.92] tracking-[-0.02em] text-primary">
+          <span className="block text-5xl sm:text-6xl xl:text-7xl">{name || content.titulo}</span>
+          {subtitle ? (
+            <span className="mt-4 block font-sans text-sm uppercase tracking-[0.42em] text-ink/70 sm:text-lg">{subtitle}</span>
+          ) : null}
+        </h1>
+        <span aria-hidden="true" className="mt-4 block h-px w-12 bg-primary sm:mt-6" />
+        {name ? (
+          <p className="mt-4 max-w-md font-display sm:mt-6 text-2xl leading-tight text-ink sm:text-3xl">{content.titulo}</p>
+        ) : null}
+        {name ? null : <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/80">{content.contenido}</p>}
+        <div className="max-sm:[&>div>:nth-child(n+2)]:hidden">
           <HeroCtas waHref={waHref} />
         </div>
       </div>
     </section>
   );
 }
-
 
 function CenteredHero({ content, waHref, showDemoBanner }: HeroVariantProps) {
   return (
@@ -141,7 +138,7 @@ function MinimalHero({ content, waHref, showDemoBanner }: HeroVariantProps) {
   );
 }
 
-export function Hero({ content, variant, waHref, showDemoBanner = false }: HeroProps) {
+export function Hero({ content, variant, waHref, showDemoBanner = false, brandName }: HeroProps) {
   const resolved = resolveHeroVariant(variant);
   if (resolved === "centered") {
     return <CenteredHero content={content} waHref={waHref} showDemoBanner={showDemoBanner} />;
@@ -149,5 +146,5 @@ export function Hero({ content, variant, waHref, showDemoBanner = false }: HeroP
   if (resolved === "minimal") {
     return <MinimalHero content={content} waHref={waHref} showDemoBanner={showDemoBanner} />;
   }
-  return <SplitPhotoHero content={content} waHref={waHref} showDemoBanner={showDemoBanner} />;
+  return <SplitPhotoHero content={content} waHref={waHref} showDemoBanner={showDemoBanner} brandName={brandName} />;
 }

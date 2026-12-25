@@ -6,6 +6,7 @@ import { getRequestSiteUrl } from "@/lib/request-site-url";
 const STATIC_ROUTES = [
   "",
   "/trabajos",
+  "/la-noche",
   "/como-trabajamos",
   "/lorena",
   "/preguntas-frecuentes",

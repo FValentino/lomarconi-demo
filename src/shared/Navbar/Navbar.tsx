@@ -6,15 +6,16 @@ import { MobileMenu } from "./MobileMenu";
 
 interface NavbarProps {
   brand: ResolvedBrand;
+  hiddenHrefs?: string[];
 }
 
-export function Navbar({ brand }: NavbarProps) {
+export function Navbar({ brand, hiddenHrefs }: NavbarProps) {
   const logoSrc = brand.logoUrl ?? "/logo.jpeg";
 
   return (
     <header
       id="site-header"
-      className="sticky top-0 z-50 border-b border-ink/10 bg-background/94 backdrop-blur-sm"
+      className="sticky top-0 z-50 border-b border-ink/10 bg-surface/95 backdrop-blur-sm lg:hidden"
     >
       <div aria-hidden="true" className="h-px w-full accent-thread" />
       <a
@@ -43,9 +44,9 @@ export function Navbar({ brand }: NavbarProps) {
           />
         </Link>
         <div className="hidden items-center gap-3 md:flex">
-          <NavLinks layout="bar" />
+          <NavLinks layout="bar" hiddenHrefs={hiddenHrefs} />
         </div>
-        <MobileMenu />
+        <MobileMenu hiddenHrefs={hiddenHrefs} />
       </nav>
     </header>
   );

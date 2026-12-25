@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { Navbar } from "@/shared/Navbar";
+import { Navbar, SideRail } from "@/shared/Navbar";
 import { Footer } from "@/shared/Footer";
 import { FloatingWhatsApp } from "@/shared/FloatingWhatsApp";
 import { CartProvider } from "@/features/catalogo/CartProvider";
@@ -8,7 +8,7 @@ import { getStorefrontBusiness, getStorefrontProducts } from "@/storefront/data"
 import { getRequestSiteUrl } from "@/lib/request-site-url";
 import { textureClassName, themeToCssVars } from "@/lib/store-theme";
 import { waMessages } from "@/shared/whatsapp";
-import { isStorefrontDemoMode } from "@/storefront/demo";
+import { DEMO_WHATSAPP_NUMBER, isStorefrontDemoMode } from "@/storefront/demo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const info = await getStorefrontBusiness();
@@ -54,7 +54,8 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   const themeStyle = themeToCssVars(info.design.theme) as CSSProperties;
   const textureClass = textureClassName(info.design.theme.texture);
   const generalMessage = info.brand.whatsappDefaultMessage?.trim() || waMessages.general;
-  const wrapperClassName = ["flex flex-1 flex-col bg-background font-sans text-ink", textureClass]
+  const hiddenHrefs = info.sections.galeria ? [] : ["/la-noche"];
+  const wrapperClassName = ["flex flex-1 flex-col bg-background font-sans text-ink lg:pl-32", textureClass]
     .filter(Boolean)
     .join(" ");
 
@@ -71,10 +72,11 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
             </span>
           </p>
         ) : null}
-        <Navbar brand={info.brand} />
+        <SideRail displayName={info.brand.displayName} hiddenHrefs={hiddenHrefs} />
+        <Navbar brand={info.brand} hiddenHrefs={hiddenHrefs} />
         {children}
-        <Footer info={info} />
-        <FloatingWhatsApp number={info.whatsappNumber} message={generalMessage} />
+        <Footer info={info} hiddenHrefs={hiddenHrefs} />
+        <FloatingWhatsApp number={info.whatsappNumber ?? (isStorefrontDemoMode ? DEMO_WHATSAPP_NUMBER : null)} message={generalMessage} />
       </div>
     </CartProvider>
   );

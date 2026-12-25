@@ -1,12 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { Hero } from "@/features/landing/Hero";
-import { DressCategories } from "@/features/landing/DressCategories";
 import { Promociones } from "@/features/landing/Promociones";
 import { BrandStory } from "@/features/landing/BrandStory";
 import { FeaturedProducts } from "@/features/landing/FeaturedProducts";
 import { Process } from "@/features/landing/Process";
-import { Gallery } from "@/features/landing/Gallery";
 import { Testimonials } from "@/features/landing/Testimonials";
 import { ContactSection } from "@/features/landing/ContactSection";
 import { getStorefrontSnapshot } from "@/storefront/data";
@@ -49,12 +47,11 @@ export default async function Home() {
     historia: sections.historia ? <BrandStory story={homeContent.brandStory} /> : null,
     destacados:
       sections.destacados && featuredProducts.length > 0 ? (
-        <FeaturedProducts products={featuredProducts} />
+        <FeaturedProducts products={featuredProducts} showNight={sections.galeria && homeContent.gallery.length > 0} />
       ) : null,
-    proceso: sections.proceso ? <Process steps={homeContent.process} waHref={waHref} /> : null,
-    galeria: sections.galeria && homeContent.gallery.length > 0 ? (
-      <Gallery items={homeContent.gallery} />
-    ) : null,
+    proceso: sections.proceso ? <Process steps={homeContent.process} /> : null,
+    // La galería tiene página propia (/la-noche); se accede desde Trabajos seleccionados.
+    galeria: null,
     testimonios: sections.testimonios && homeContent.testimonials.length > 0 ? (
       <Testimonials testimonials={homeContent.testimonials} showRatings={sections.puntuaciones} />
     ) : null,
@@ -84,8 +81,8 @@ export default async function Home() {
         variant={info.design.layout.heroVariant}
         waHref={waHref}
         showDemoBanner={showDemoBanner}
+        brandName={info.brand.displayName}
       />
-      <DressCategories products={products} />
       {info.design.layout.sectionOrder.map((key) => (
         <Fragment key={key}>{sectionNodes[key]}</Fragment>
       ))}

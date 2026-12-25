@@ -5,11 +5,10 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { label: "Inicio", href: "/" },
-  { label: "Categorías", href: "/#categorias" },
+  { label: "Proceso", href: "/#proceso" },
   { label: "Lorena", href: "/#historia" },
   { label: "Trabajos", href: "/#trabajos" },
-  { label: "Cómo trabajamos", href: "/#proceso" },
-  { label: "Galería", href: "/#galeria" },
+  { label: "La noche", href: "/la-noche" },
   { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
   { label: "Mi reunión", href: "/#contacto" },
 ];
@@ -17,6 +16,7 @@ export const navItems: NavItem[] = [
 export const allNavItems: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Trabajos", href: "/trabajos" },
+  { label: "La noche de las clientas", href: "/la-noche" },
   { label: "Novias", href: "/trabajos/novias" },
   { label: "Quinceañeras", href: "/trabajos/quinceaneras" },
   { label: "Egresadas", href: "/trabajos/egresadas" },

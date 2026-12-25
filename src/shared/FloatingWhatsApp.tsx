@@ -33,13 +33,14 @@ export function FloatingWhatsApp({ number, message }: FloatingWhatsAppProps) {
   return (
     <a
       href={waHref}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label="Pedí tu entrevista por WhatsApp"
-      className="fixed bottom-4 right-4 z-50 flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#25d366] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:bottom-7 md:right-7 md:size-14 md:px-0"
+      className="fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg transition-transform hover:scale-105 md:bottom-7 md:right-7"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-6 md:size-7">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-7">
         <path d={WHATSAPP_ICON_PATH} />
       </svg>
-      <span className="md:hidden">Pedí tu entrevista</span>
     </a>
   );
 }

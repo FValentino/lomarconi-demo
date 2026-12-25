@@ -5,7 +5,7 @@ import { NavLinks } from "./NavLinks";
 
 const PANEL_ID = "nav-menu-panel";
 
-export function MobileMenu() {
+export function MobileMenu({ hiddenHrefs }: { hiddenHrefs?: string[] }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -69,7 +69,7 @@ export function MobileMenu() {
           open ? "is-open" : ""
         }`}
       >
-        <NavLinks layout="panel" onNavigate={() => setOpen(false)} />
+        <NavLinks layout="panel" hiddenHrefs={hiddenHrefs} onNavigate={() => setOpen(false)} />
       </div>
     </>
   );

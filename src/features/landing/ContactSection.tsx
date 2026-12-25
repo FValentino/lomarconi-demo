@@ -1,7 +1,5 @@
 import { Button } from "@/shared/Button";
-import { Reveal } from "@/shared/use-reveal";
-import { Section } from "@/shared/Section";
-import { businessInfoSection, finalCta } from "@/features/landing/data/copy";
+import { finalCta } from "@/features/landing/data/copy";
 import type { SocialLink } from "@/lib/business-info";
 import { getConfirmedBusinessHours } from "@/lib/public-business-details";
 import type { PublicFinalCta } from "@/features/landing/public-home-content";
@@ -11,65 +9,6 @@ interface ContactSectionProps {
   waHref: string | null;
   socialLinks: SocialLink[];
   content: PublicFinalCta;
-}
-
-type ContactIconName = "clock" | "pin" | "message";
-
-function ContactIcon({ name }: { name: ContactIconName }) {
-  const iconPaths: Record<ContactIconName, string> = {
-    clock: "M12 8v4l2.5 2.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
-    pin: "M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M12 10h.01",
-    message: "M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z",
-  };
-
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-6 text-[#765C3C]"
-      aria-hidden="true"
-    >
-      <path d={iconPaths[name]} />
-    </svg>
-  );
-}
-
-function removeRepeatedAvailabilityCopy(value: string): string {
-  const repeatedIntro =
-    "Trabajo con cupos limitados para acompañar cada vestido de principio a fin.";
-  const trimmed = value.trim();
-  return trimmed.startsWith(repeatedIntro) ? trimmed.slice(repeatedIntro.length).trim() : trimmed;
-}
-
-function ContactCard({
-  icon,
-  title,
-  children,
-}: {
-  icon: ContactIconName;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Reveal as="li" className="h-full">
-      <article className="h-full border border-[#E7DED4] bg-[#FBF9F5] p-6 sm:p-7">
-        <div className="inline-flex size-12 items-center justify-center border border-[#B8863B]/60 bg-[#F6F1EA]">
-          <ContactIcon name={icon} />
-        </div>
-        <div aria-hidden="true" className="mt-5 h-0.5 w-12 bg-[#B8863B]" />
-        <h3 className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-[#4A3728]">
-          {title}
-        </h3>
-        <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-[#3C2D26]">
-          {children}
-        </p>
-      </article>
-    </Reveal>
-  );
 }
 
 const INSTAGRAM_ICON = (
@@ -86,77 +25,33 @@ const WHATSAPP_ICON = (
   </svg>
 );
 
-export function ContactSection({
-  businessHours,
-  waHref,
-  socialLinks,
-  content,
-}: ContactSectionProps) {
+export function ContactSection({ businessHours, waHref, socialLinks, content }: ContactSectionProps) {
   const instagram = socialLinks.find((link) => link.label === "Instagram");
-  const confirmedHours = getConfirmedBusinessHours(businessHours);
-  const contactCopy = removeRepeatedAvailabilityCopy(content.contenido) || finalCta.subcopy;
-  const cardGridClassName = confirmedHours
-    ? "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
-    : "mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2 md:gap-7";
+  const hours = getConfirmedBusinessHours(businessHours);
 
   return (
-    <Section
-      id="contacto"
-      headingId="contact-heading"
-      eyebrow={businessInfoSection.eyebrow}
-      title={businessInfoSection.title}
-      lead={businessInfoSection.lead}
-      align="center"
-      className="bg-[#F6F1EA] !py-16 sm:!py-24 lg:!py-28 [&>div>div:last-child]:!mt-8 sm:[&>div>div:last-child]:!mt-10"
-    >
-      <ul className={cardGridClassName}>
-        {confirmedHours ? (
-          <ContactCard icon="clock" title="Horarios">
-            Atención con turno previo.
-            {"\n"}
-            {confirmedHours}
-          </ContactCard>
-        ) : null}
-        <ContactCard icon="pin" title="Dirección">
-          Te paso la dirección exacta al confirmar tu turno.
-        </ContactCard>
-        <ContactCard icon="message" title="Respuesta">
-          Escribime por WhatsApp para coordinar tu entrevista.
-        </ContactCard>
-      </ul>
-
-      <div className="mt-8 bg-[#E8DAD3] px-6 py-8 sm:mt-10 sm:px-9 sm:py-10 lg:px-12">
-        <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#4A3728]">Contacto</p>
-        <h3 className="mt-3 max-w-3xl font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
+    <section id="contacto" aria-labelledby="contact-heading" className="bg-secondary">
+      <div className="mx-auto w-full max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-16">
+        <h2 id="contact-heading" className="font-display text-4xl font-normal leading-tight text-ink sm:text-5xl">
           {content.titulo || finalCta.heading}
-        </h3>
-        {contactCopy ? (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3C2D26] sm:text-lg">
-            {contactCopy}
-          </p>
-        ) : null}
-        <Reveal className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-ink/85">{content.contenido || finalCta.subcopy}</p>
+        {hours ? <p className="mt-2 whitespace-pre-line text-sm text-ink/70">{hours}</p> : null}
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           {waHref ? (
-            <Button
-              href={waHref}
-              className="w-full !border-[#4A3728] !bg-[#4A3728] !text-white hover:!border-[#B8863B] hover:!bg-[#B8863B] hover:!text-[#2C211A] sm:w-auto"
-            >
+            <Button href={waHref}>
               {WHATSAPP_ICON}
               Pedí tu entrevista
             </Button>
           ) : null}
           {instagram ? (
-            <Button
-              variant="secondary"
-              href={instagram.href}
-              className="w-full !border-[#B8863B] !text-[#4A3728] hover:!bg-[#B8863B] hover:!text-[#2C211A] sm:w-auto"
-            >
+            <Button variant="secondary" href={instagram.href}>
               {INSTAGRAM_ICON}
               Instagram
             </Button>
           ) : null}
-        </Reveal>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

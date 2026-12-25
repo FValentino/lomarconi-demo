@@ -9,6 +9,7 @@ interface NavLinksProps {
   layout?: "bar" | "panel";
   /** invoked on link click; the mobile panel uses it to close itself */
   onNavigate?: () => void;
+  hiddenHrefs?: string[];
 }
 
 const baseLinkClasses =
@@ -21,7 +22,7 @@ function isCurrentLink(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
+export function NavLinks({ layout = "bar", onNavigate, hiddenHrefs = [] }: NavLinksProps) {
   const pathname = usePathname() ?? "/";
   const ulClasses =
     layout === "bar"
@@ -33,7 +34,7 @@ export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
 
   return (
     <ul className={ulClasses}>
-      {navItems.map((item) => {
+      {navItems.filter((item) => !hiddenHrefs.includes(item.href)).map((item) => {
         const current = currentHrefs.has(item.href);
         return (
           <li key={`${item.label}-${item.href}`}>

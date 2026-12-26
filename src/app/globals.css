@@ -187,3 +187,9 @@ button{
 .font-accent {
   font-style: italic;
 }
+@keyframes process-slide {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}

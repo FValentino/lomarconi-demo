@@ -1,26 +1,15 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Reveal } from "@/shared/use-reveal";
-import { Section } from "@/shared/Section";
-import { processSection } from "@/features/landing/data/copy";
-import type { PublicProcessStep } from "@/features/landing/public-home-content";
 
-interface ProcessProps {
-  steps: PublicProcessStep[];
-  waHref: string | null;
-}
-
-const STEP_DETAILS: Record<string, string> = {
-  entrevista: "1 hora, presencial",
-  diseno: "2 a 3 encuentros",
-  cotizacion: "Presupuesto a medida",
-  confeccion: "Con telas seleccionadas",
-  pruebas: "5 pruebas · cada 10 días",
-  entrega: "Lista 15 días antes",
-};
+const HOME_STEPS = [
+  { id: "entrevista", title: "Nos conocemos", detail: "1 hora, presencial" },
+  { id: "diseno", title: "Diseño y presupuesto", detail: "2 a 3 encuentros" },
+  { id: "pruebas", title: "Confección y pruebas", detail: "5 pruebas, cada 10 días" },
+  { id: "entrega", title: "Tu vestido listo", detail: "15 días antes del evento" },
+] as const;
 
 function StepIcon({ stepId }: { stepId: string }) {
-  const className = "h-10 w-10 text-[#765C3C] sm:h-11 sm:w-11";
+  const className = "h-5 w-5 text-ink sm:h-6 sm:w-6";
 
   const icons: Record<string, ReactNode> = {
     entrevista: (
@@ -36,24 +25,6 @@ function StepIcon({ stepId }: { stepId: string }) {
         <path d="M12 20h9" />
         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
         <path d="m15 5 3 3" />
-      </svg>
-    ),
-    cotizacion: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-        <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z" />
-        <path d="M14 2v5h5" />
-        <path d="M9 13h6" />
-        <path d="M9 17h4" />
-      </svg>
-    ),
-    confeccion: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-        <path d="M3 7h18" />
-        <path d="M6 3v4" />
-        <path d="M10 3v4" />
-        <path d="M14 3v4" />
-        <path d="M18 3v4" />
-        <path d="M5 7v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7" />
       </svg>
     ),
     pruebas: (
@@ -76,75 +47,45 @@ function StepIcon({ stepId }: { stepId: string }) {
   return icons[stepId] ?? icons.entrevista;
 }
 
-export function Process({ steps, waHref }: ProcessProps) {
+export function Process() {
   return (
-    <Section
-      id="proceso"
-      headingId="process-heading"
-      eyebrow={processSection.eyebrow}
-      title={processSection.title}
-      lead={processSection.lead}
-      align="center"
-      className="bg-secondary/20 !py-12 sm:!py-16 lg:!py-20 [&>div>div:last-child]:!mt-12"
-    >
-      <div className="relative pt-6 sm:pt-8">
-        <ol className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-10">
-          {steps.map((step, index) => (
-            <Reveal as="li" key={step.id} className="relative mx-auto w-full max-w-[22rem] lg:max-w-none">
-              {index % 3 < 2 && index < steps.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-[9.45rem] z-0 hidden h-px w-[calc(100%+2.5rem)] bg-[#B8863B]/65 lg:block"
-                />
-              ) : null}
-              <article className="flex h-full flex-col items-center border-t border-ink/15 pt-5 text-center">
-                <div className="relative inline-flex flex-col items-center">
-                  <p className="font-display text-6xl font-medium leading-none text-ink sm:text-7xl">{step.step}</p>
-                  <span aria-hidden="true" className="mt-1 h-0.5 w-12 bg-[#B8863B]" />
-                </div>
-                <div className="relative z-10 mt-4 inline-flex h-18 w-18 items-center justify-center border border-[#B8863B]/65 bg-[#F7F3EE]">
-                  <StepIcon stepId={step.id} />
-                </div>
-                <p className="mt-4 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ink/70">
-                  {STEP_DETAILS[step.id] ?? step.stepName}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[1.7rem]">
-                  {step.titulo}
+    <section id="proceso" aria-labelledby="process-heading" className="min-h-[30svh] bg-accent">
+      <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pb-3 pt-1 sm:px-6 lg:px-10 lg:pb-4 lg:pt-2">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="process-heading" className="font-display text-lg font-normal leading-tight tracking-[-0.02em] text-ink sm:text-xl">
+            Cómo trabajo, paso a paso
+          </h2>
+        </div>
+
+        <ol className="mx-auto mt-3 grid w-full max-w-5xl grid-cols-2 gap-x-3 gap-y-3 sm:mt-4 lg:grid-cols-4 lg:gap-x-6">
+          {HOME_STEPS.map((step, index) => (
+            <li key={step.id} className="flex items-center gap-2 text-left lg:flex-col lg:gap-1.5 lg:text-center">
+              <div className="flex shrink-0 items-center gap-1.5 lg:flex-col lg:gap-1">
+                <StepIcon stepId={step.id} />
+                <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-on-primary">
+                  {index + 1}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-display text-sm font-normal leading-tight tracking-[-0.01em] text-ink sm:text-base">
+                  {step.title}
                 </h3>
-                <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-ink/90">
-                  {step.contenido}
-                </p>
-                {index < steps.length - 1 ? (
-                  <div aria-hidden="true" className="mt-5 flex items-center gap-2 lg:hidden">
-                    <span className="h-px w-10 bg-[#B8863B]/60" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#B8863B]/70" />
-                  </div>
-                ) : null}
-              </article>
-            </Reveal>
+                <p className="mt-0.5 text-[10px] leading-snug text-ink/75 sm:text-[11px]">{step.detail}</p>
+              </div>
+            </li>
           ))}
         </ol>
-      </div>
 
-      <div className="mt-10 flex justify-center">
-        {waHref ? (
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center border border-ink/35 bg-ink px-6 py-3 text-sm font-medium tracking-[0.02em] text-background transition-colors duration-300 hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-          >
-            Agendar una entrevista
-          </a>
-        ) : (
+        <div className="mt-3 flex justify-center sm:mt-4">
           <Link
             href="/como-trabajamos"
-            className="inline-flex min-h-11 items-center justify-center border border-ink/35 bg-ink px-6 py-3 text-sm font-medium tracking-[0.02em] text-background transition-colors duration-300 hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="inline-flex min-h-8 items-center gap-2 text-[11px] font-medium tracking-[0.01em] text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink/70"
           >
-            Conocer el proceso
+            Ver el proceso completo
+            <span aria-hidden="true">→</span>
           </Link>
-        )}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

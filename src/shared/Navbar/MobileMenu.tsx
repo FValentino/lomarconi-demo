@@ -5,7 +5,7 @@ import { NavLinks } from "./NavLinks";
 
 const PANEL_ID = "nav-menu-panel";
 
-export function MobileMenu() {
+export function MobileMenu({ showGallery = true }: { showGallery?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -23,7 +23,7 @@ export function MobileMenu() {
 
   return (
     <>
-      <div className="flex items-center gap-2 md:hidden">
+      <div className="flex items-center gap-2 lg:hidden">
         <button
           ref={toggleRef}
           type="button"
@@ -34,28 +34,12 @@ export function MobileMenu() {
           className="nav-toggle size-11 items-center justify-center border border-ink/20 text-ink transition-colors hover:bg-secondary/60"
         >
           {open ? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="size-5"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true" className="size-5">
               <path d="M6 6l12 12" />
               <path d="M18 6L6 18" />
             </svg>
           ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="size-5"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true" className="size-5">
               <path d="M4 6.5h16" />
               <path d="M4 12h16" />
               <path d="M4 17.5h16" />
@@ -63,13 +47,8 @@ export function MobileMenu() {
           )}
         </button>
       </div>
-      <div
-        id={PANEL_ID}
-        className={`nav-panel mt-1 w-full border border-ink/10 bg-surface px-2 py-3 ${
-          open ? "is-open" : ""
-        }`}
-      >
-        <NavLinks layout="panel" onNavigate={() => setOpen(false)} />
+      <div id={PANEL_ID} className={`nav-panel mt-1 w-full border border-ink/10 bg-surface px-2 py-3 ${open ? "is-open" : ""}`}>
+        <NavLinks layout="panel" onNavigate={() => setOpen(false)} showGallery={showGallery} />
       </div>
     </>
   );

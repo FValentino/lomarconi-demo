@@ -80,7 +80,7 @@ export function PhotoLightbox({
             <span aria-hidden="true">‹</span>
           </button>
 
-          <figure className="min-w-0 rounded-sm border border-black/10 bg-surface p-2 pb-8 shadow-2xl sm:p-4 sm:pb-12">
+          <figure className="min-w-0 rounded-sm border border-ink/10 bg-surface p-2 pb-8 shadow-2xl sm:p-4 sm:pb-12">
             <LandingImage
               src={activeItem.src}
               alt={activeItem.alt}

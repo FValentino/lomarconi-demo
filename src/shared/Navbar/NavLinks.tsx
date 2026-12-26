@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 import { navItems } from "./nav-items";
 
 interface NavLinksProps {
-  /** "bar": horizontal inline list (desktop); "panel": stacked (mobile menu) */
   layout?: "bar" | "panel";
-  /** invoked on link click; the mobile panel uses it to close itself */
   onNavigate?: () => void;
+  showGallery?: boolean;
 }
 
 const baseLinkClasses =
@@ -21,19 +20,17 @@ function isCurrentLink(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavLinks({ layout = "bar", onNavigate }: NavLinksProps) {
+export function NavLinks({ layout = "bar", onNavigate, showGallery = true }: NavLinksProps) {
   const pathname = usePathname() ?? "/";
-  const ulClasses =
-    layout === "bar"
-      ? "ml-auto hidden items-center gap-0.5 lg:gap-1 md:flex"
-      : "flex flex-col gap-1";
+  const visibleItems = navItems.filter((item) => showGallery || item.href !== "/la-noche");
+  const ulClasses = layout === "bar" ? "ml-auto hidden items-center gap-0.5 lg:gap-1 md:flex" : "flex flex-col gap-1";
   const currentHrefs = new Set(
-    navItems.filter((item) => isCurrentLink(item.href, pathname)).map((item) => item.href),
+    visibleItems.filter((item) => isCurrentLink(item.href, pathname)).map((item) => item.href),
   );
 
   return (
     <ul className={ulClasses}>
-      {navItems.map((item) => {
+      {visibleItems.map((item) => {
         const current = currentHrefs.has(item.href);
         return (
           <li key={`${item.label}-${item.href}`}>

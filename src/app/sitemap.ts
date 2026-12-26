@@ -8,6 +8,7 @@ const STATIC_ROUTES = [
   "/trabajos",
   "/como-trabajamos",
   "/lorena",
+  "/la-noche",
   "/preguntas-frecuentes",
   "/mi-consulta",
 ];

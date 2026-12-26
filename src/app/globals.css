@@ -52,6 +52,12 @@
     scroll-padding-top: 5rem;
   }
 
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
   body {
     @apply bg-background font-sans text-ink antialiased;
     letter-spacing: 0.003em;

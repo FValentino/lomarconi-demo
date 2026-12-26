@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: CategoryRouteProps): Promise<
   const category = categoryFromSlug(categoria) ?? categoria;
   return {
     title: category,
-    description: `Trabajos de ${category.toLowerCase()} creados a medida por Lomarconi Alta Costura.`,
+    description: `Trabajos de ${category.toLowerCase()} creados a medida por Lo marconi Alta Costura.`,
     alternates: { canonical: new URL(`/trabajos/${categoria}`, siteUrl).toString() },
   };
 }

@@ -13,7 +13,7 @@ export function DressCategories({ products }: { products: Product[] }) {
       eyebrow="Vestidos a medida"
       title="Tres momentos, infinitas formas de ser vos."
       lead="Elegí por dónde empezar. Cada diseño es una referencia que conversamos y adaptamos en la entrevista."
-      className="bg-[#F7F3EE] !py-10 sm:!py-14 lg:!py-16 [&>div>div:last-child]:!mt-8"
+      className="bg-background !py-10 sm:!py-14 lg:!py-16 [&>div>div:last-child]:!mt-8"
     >
       <ul className="grid gap-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-7">
         {WORK_CATEGORIES.map((category, index) => {

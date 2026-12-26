@@ -12,32 +12,32 @@ export const DEMO_WHATSAPP_NUMBER = "5491100000000";
 
 const demoGalleryImages: Record<string, ProductGalleryImage> = {
   bruma: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM.jpeg",
+    src: "/images/recortes/bruma.jpg",
     alt: "Novia con vestido claro y bordado floral.",
     aspect: "4 / 5",
   },
   alba: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM(4).jpeg",
+    src: "/images/recortes/alba.jpg",
     alt: "Vestido claro de corte de gala con detalles luminosos.",
     aspect: "4 / 5",
   },
   cielo: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM(1).jpeg",
+    src: "/images/recortes/cielo.jpg",
     alt: "Vestido claro con falda amplia en un escenario nocturno.",
     aspect: "4 / 5",
   },
   luz: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM(2).jpeg",
+    src: "/images/recortes/luz.jpg",
     alt: "Vestido claro con detalles brillantes frente a luces urbanas.",
     aspect: "4 / 5",
   },
   noche: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM(5).jpeg",
+    src: "/images/recortes/noche.jpg",
     alt: "Vestido rosa claro con falda amplia y talle trabajado.",
     aspect: "4 / 5",
   },
   olivia: {
-    src: "/images/WhatsApp Image 2026-12-16 at 11.05.07 AM(3).jpeg",
+    src: "/images/recortes/olivia.jpg",
     alt: "Vestido dorado con bordado en un espacio exterior.",
     aspect: "4 / 5",
   },
@@ -45,7 +45,7 @@ const demoGalleryImages: Record<string, ProductGalleryImage> = {
 
 const demoDesign = resolveStoreDesign({
   brand: {
-    displayName: "Lomarconi Alta Costura",
+    displayName: "Lo marconi Alta Costura",
     tagline: "Vestidos a medida para momentos que se recuerdan.",
     faviconUrl: "/favicon.svg",
     ogImageUrl: "/og-image.svg",
@@ -57,7 +57,7 @@ const demoDesign = resolveStoreDesign({
     palette: {
       background: "#E9E8E8",
       foreground: "#000000",
-      primary: "#000000",
+      primary: "#6B1E33",
       secondary: "#DFC2B4",
       ink: "#000000",
       accent: "#FEE6C4",
@@ -70,12 +70,24 @@ const demoDesign = resolveStoreDesign({
     shadowSoft: "0 10px 28px rgb(0 0 0 / 0.06)",
     texture: "none",
   },
-  layout: { heroVariant: "split-photo" },
+  layout: {
+    heroVariant: "split-photo",
+    sectionOrder: [
+      "proceso",
+      "historia",
+      "destacados",
+      "promociones",
+      "testimonios",
+      "galeria",
+      "negocio",
+      "contacto",
+    ],
+  },
 });
 
 export const demoBusiness: PublicBusinessInfo = {
-  businessName: "Lomarconi Alta Costura",
-  brand: resolveBrand(demoDesign, "Lomarconi Alta Costura"),
+  businessName: "Lo marconi Alta Costura",
+  brand: resolveBrand(demoDesign, "Lo marconi Alta Costura"),
   design: demoDesign,
   whatsappNumber: null,
   socialLinks: [
@@ -111,7 +123,7 @@ export const demoProducts: Product[] = [
     aspect: "4 / 5",
     gallery: [demoGalleryImages.alba],
     whatsappMessage: "¡Hola Lorena! Me gustaría consultar por el diseño Alba.",
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: "vestido-cielo",
@@ -137,7 +149,7 @@ export const demoProducts: Product[] = [
     aspect: "4 / 5",
     gallery: [demoGalleryImages.luz],
     whatsappMessage: "¡Hola Lorena! Me gustaría consultar por el diseño Luz.",
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: "vestido-noche",
@@ -163,13 +175,13 @@ export const demoProducts: Product[] = [
     aspect: "4 / 5",
     gallery: [demoGalleryImages.olivia],
     whatsappMessage: "¡Hola Lorena! Me gustaría consultar por el diseño Olivia.",
-    isFeatured: false,
+    isFeatured: true,
   },
 ];
 
 export const demoHomeContent: PublicHomeContent = {
   hero: {
-    titulo: "Tu mejor versión no se compra. Se crea puntada a puntada.",
+    titulo: "Tu mejor versión no se compra.\nSe crea puntada a puntada.",
     contenido:
       "Trabajo vestidos a medida para novias, quinceañeras y egresadas. Cada diseño nace en una entrevista y se construye con tiempo, pruebas y cuidado.",
     image: {
@@ -179,9 +191,9 @@ export const demoHomeContent: PublicHomeContent = {
     },
   },
   brandStory: {
-    titulo: "Cada vestido empieza con una historia.",
+    titulo: "Quién está detrás",
     contenido:
-      "Estudié diseño de indumentaria y mi primera clienta fue una amiga que se casaba: su marido tuvo la idea de regalarle el vestido. Hacerlo de forma manual me encantó, y de ese primer vestido llegaron nuevas clientas. Desde 2013 acompaño a novias, quinceañeras y egresadas, y trabajo con pocas clientas a la vez para dedicarle a cada vestido el tiempo que merece.",
+      "Soy Lorena. Desde 2013 diseño vestidos a medida para novias, quinceañeras y egresadas, bajo la filosofía de que cada mujer merece un vestido que la haga sentir tan única como su evento.",
     image: {
       src: "/profile.jpeg",
       alt: "Lorena Marconi en su atelier",

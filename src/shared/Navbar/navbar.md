@@ -37,6 +37,8 @@ to match `next.config.ts`. The skip link ("Saltar al contenido") targets
 - `NavLinks`: `{ layout: "bar" | "panel"; onNavigate?: () => void }` — `bar` is
   the horizontal desktop list (hidden below `md`), `panel` stacks in the mobile
   menu and calls `onNavigate` on link click so the menu can close itself.
+  `NavItem.mobileOnly` keeps marked links, such as "Inicio", out of the desktop
+  bar while preserving them in the mobile panel.
 - `WaCtaLink`: `{ className?; label?: "full" | "short" }` — "full" renders
   "Consultar por WhatsApp" (desktop), "short" renders "WhatsApp" (panel). Both
   carry `aria-label="Consultar por WhatsApp"` per the whatsapp.md contract.

@@ -15,7 +15,7 @@ export function NosotrasPage() {
               sizes="(min-width: 1024px) 24vw, (min-width: 640px) 40vw, 72vw"
               className="object-cover"
             />
-            <p className="absolute bottom-0 inset-x-0 bg-black/55 px-4 py-3 text-xs text-on-primary">
+            <p className="absolute bottom-0 inset-x-0 bg-ink/55 px-4 py-3 text-xs text-on-primary">
               Imagen de referencia para esta demo
             </p>
           </div>

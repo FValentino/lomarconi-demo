@@ -9,7 +9,7 @@ import { getRequestSiteUrl } from "@/lib/request-site-url";
 export async function generateMetadata(): Promise<Metadata> {
   const [info, siteUrl] = await Promise.all([getStorefrontBusiness(), getRequestSiteUrl()]);
   const description =
-    info.brand.tagline?.trim() || "Trabajos de vestidos a medida de Lomarconi Alta Costura.";
+    info.brand.tagline?.trim() || "Trabajos de vestidos a medida de Lo marconi Alta Costura.";
   return {
     title: "Trabajos",
     description,
